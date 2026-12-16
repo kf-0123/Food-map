@@ -2,6 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -13,70 +14,68 @@
 :root{--ink:#3B5B73;--ink-d:#2A4458;--ink-l:#E8EFF4;--sage:#4D8076;--sage-d:#3C6A61;--sage-l:#E4EFEC;--bg:#F1F5F8;--card:#fff;--text:#1F3342;--sub:#6B8294;--line:#DCE5EC;--rose:#8A5566;--rose-l:#F4E9EC;--ease:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);padding-bottom:calc(90px + env(safe-area-inset-bottom));
-background-image:linear-gradient(rgba(59,91,115,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,91,115,.05) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);padding-bottom:calc(88px + env(safe-area-inset-bottom));
+background-image:linear-gradient(rgba(59,91,115,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(59,91,115,.045) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.ic.sm{width:14px;height:14px}.ic.lg{width:23px;height:23px}.ic.xl{width:28px;height:28px}
+.ic.sm{width:14px;height:14px}.ic.lg{width:22px;height:22px}.ic.xl{width:28px;height:28px}
 
 /* radar */
-.radar{position:relative;display:block;border-radius:50%;width:84px;height:84px;border:1.5px solid rgba(59,91,115,.3);background:repeating-radial-gradient(circle,transparent 0 13px,rgba(59,91,115,.16) 13px 14px);overflow:hidden;flex-shrink:0}
+.radar{position:relative;display:block;border-radius:50%;width:80px;height:80px;border:1.5px solid rgba(59,91,115,.3);background:repeating-radial-gradient(circle,transparent 0 13px,rgba(59,91,115,.16) 13px 14px);overflow:hidden;flex-shrink:0}
 .radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 290deg,rgba(77,128,118,.6) 360deg);animation:spin 2.6s linear infinite}
 .radar::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--sage)}
-.radar.sm{width:28px;height:28px;background:repeating-radial-gradient(circle,transparent 0 4px,rgba(59,91,115,.28) 4px 5px)}
+.radar.sm{width:26px;height:26px;background:repeating-radial-gradient(circle,transparent 0 4px,rgba(59,91,115,.28) 4px 5px)}
 .radar.sm::after{width:4px;height:4px;margin:-2px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.topbar{position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(241,245,248,.85);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(59,91,115,.1)}
+.topbar{position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(241,245,248,.88);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(59,91,115,.1)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.topbar h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;color:var(--ink-d);display:flex;align-items:center;gap:7px}
+.topbar h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.4px;color:var(--ink-d);display:flex;align-items:center;gap:7px}
 .container{padding:12px 16px;max-width:560px;margin:0 auto}
-.page{display:none}.page.active{display:block;animation:pageIn .32s ease}
-@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page{display:none}.page.active{display:block;animation:pageIn .28s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .grow{flex:1;min-width:0}
 
 input[type=text],select,input[type=time]{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--text);font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
-input[type=text]:focus,select:focus,input[type=time]:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(77,128,118,.16)}
+input[type=text]:focus,select:focus,input[type=time]:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(77,128,118,.15)}
 select{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B8294' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
 .field{position:relative}
 .field>.ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--sub);pointer-events:none;width:16px;height:16px}
 .field input,.field select{padding-left:34px}
 
-button{font-family:inherit;border:0;border-radius:12px;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .18s var(--ease),background .25s,color .25s,box-shadow .25s,border-color .25s}
-button:active{transform:scale(.93)}
-.btn-primary{background:linear-gradient(135deg,var(--ink),var(--ink-d));color:#fff;box-shadow:0 4px 12px rgba(59,91,115,.25)}
-.btn-sage{background:linear-gradient(135deg,var(--sage),var(--sage-d));color:#fff;box-shadow:0 4px 12px rgba(77,128,118,.28)}
+button{font-family:inherit;border:0;border-radius:12px;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .16s var(--ease),background .2s,color .2s,box-shadow .2s,border-color .2s}
+button:active{transform:scale(.94)}
+.btn-primary{background:linear-gradient(135deg,var(--ink),var(--ink-d));color:#fff;box-shadow:0 4px 12px rgba(59,91,115,.22)}
+.btn-sage{background:linear-gradient(135deg,var(--sage),var(--sage-d));color:#fff;box-shadow:0 4px 12px rgba(77,128,118,.25)}
 .btn-soft{background:var(--ink-l);color:var(--ink);border:1px solid #D3E0EA}
 .btn-outline{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .wide{width:100%;padding:13px;font-size:15px}
 
-/* 頂部兩段式切換膠囊 */
-.mode-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#E0E9F0;border-radius:14px;padding:3px;margin-bottom:10px}
-.mode-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/2);background:#fff;border-radius:11px;box-shadow:0 2px 8px rgba(42,68,88,.15);transition:transform .34s var(--ease)}
+/* 兩段切換膠囊 */
+.mode-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#E0E9F0;border-radius:13px;padding:3px;margin-bottom:10px}
+.mode-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/2);background:#fff;border-radius:10px;box-shadow:0 2px 6px rgba(42,68,88,.14);transition:transform .3s var(--ease)}
 .mode-seg[data-i="1"] .mode-thumb{transform:translateX(100%)}
-.mode-tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer;transition:color .25s;user-select:none}
+.mode-tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer;transition:color .2s;user-select:none}
 .mode-tab.active{color:var(--ink-d)}
 .mode-tab.active .ic{color:var(--sage)}
-
 .mode-pane{display:none}
-.mode-pane.active{display:block;animation:pageIn .22s ease}
+.mode-pane.active{display:block;animation:pageIn .2s ease}
 
-/* 任意地點主角按鈕 */
-.btn-gps-hero{width:100%;height:42px;font-size:13.5px;margin-bottom:8px;background:linear-gradient(135deg,var(--ink),var(--ink-d));color:#fff;box-shadow:0 4px 12px rgba(59,91,115,.22)}
+.btn-gps-hero{width:100%;height:42px;font-size:13.5px;margin-bottom:8px;background:linear-gradient(135deg,var(--ink),var(--ink-d));color:#fff;box-shadow:0 4px 12px rgba(59,91,115,.2)}
 
-/* 車站出口單行收合列與展開選單 */
-.station-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:13px;background:var(--ink-l);border:1.5px solid #C8D8E4;color:var(--ink-d);font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:8px;transition:background .2s}
+/* 車站選擇器 */
+.station-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:var(--ink-l);border:1.5px solid #C8D8E4;color:var(--ink-d);font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:8px}
 .station-bar:active{transform:scale(.98)}
 .station-bar-left{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .station-bar-right{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sage-d);font-weight:600;flex-shrink:0}
-.station-picker-body{display:none;background:rgba(241,245,248,.8);border:1px solid var(--line);border-radius:13px;padding:8px 9px;margin-bottom:8px}
+.station-picker-body{display:none;background:rgba(241,245,248,.85);border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:8px}
 .station-picker-body.open{display:block;animation:pageIn .2s ease}
-.rail-sub-row{margin-bottom:7px}
+.rail-sub-row{margin-bottom:8px}
 .rail-sub-row:last-child{margin-bottom:0}
 .rail-row-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:var(--sub);margin-bottom:4px}
 .rail-chips{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .rail-chips::-webkit-scrollbar{display:none}
-.rail-chips.wrap{flex-wrap:wrap;max-height:110px;overflow-y:auto}
-.r-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#fff;color:var(--text);border:1.5px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none;transition:transform .16s var(--ease),background .2s,color .2s,border-color .2s}
+.rail-chips.wrap{flex-wrap:wrap;max-height:130px;overflow-y:auto}
+.r-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#fff;color:var(--text);border:1.5px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
 .r-chip:active{transform:scale(.92)}
 .r-chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .r-chip.exit{color:var(--sage-d);border-color:#C5DDD7;padding:6px 11px;font-size:12.5px}
@@ -85,19 +84,14 @@ button:active{transform:scale(.93)}
 .pills-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-top:6px;scrollbar-width:none}
 .pills-row:empty{display:none}
 .pills-row::-webkit-scrollbar{display:none}
-.pill{display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;white-space:nowrap;cursor:pointer;transition:transform .18s var(--ease),background .25s,color .25s,border-color .25s}
-.pill:active{transform:scale(.92)}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;white-space:nowrap;cursor:pointer}
 .pill.active{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
 
-.panel{position:relative;overflow:visible;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:11px;margin-bottom:10px;box-shadow:0 6px 22px rgba(42,68,88,.06)}
-.panel-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
-.panel-bg::after{content:"";position:absolute;right:-46px;top:-46px;width:140px;height:140px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 16px,rgba(59,91,115,.06) 16px 17px)}
-.panel>*{position:relative;z-index:1}
-.panel .search-box{z-index:5}
+.panel{position:relative;overflow:visible;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:11px;margin-bottom:10px;box-shadow:0 6px 20px rgba(42,68,88,.05)}
+.panel .search-box{z-index:5;position:relative}
 .search-box{display:flex;gap:6px}
 .filter-divider{height:1px;background:var(--line);margin:8px 0}
 
-/* 精簡單排篩選 + 進階篩選折疊鈕 */
 .compact-filter-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center}
 .btn-adv{height:40px;padding:0 10px;border-radius:12px;background:#fff;color:var(--ink);border:1.5px solid var(--line);font-size:12px}
 .btn-adv.on{background:var(--sage-l);color:var(--sage-d);border-color:var(--sage)}
@@ -113,24 +107,24 @@ button:active{transform:scale(.93)}
 .gmaps-area-btn:hover{border-color:var(--sage);background:var(--sage-l);color:var(--sage-d)}
 
 .action-row{display:flex;gap:8px;margin-bottom:10px}
-.btn-random{flex:2.4;padding:13px 10px;font-size:15px;background:linear-gradient(135deg,var(--ink),var(--ink-d));color:#fff;box-shadow:0 6px 16px rgba(59,91,115,.26)}
-.btn-random.custom-pool{background:linear-gradient(135deg,var(--sage),var(--sage-d));box-shadow:0 6px 16px rgba(77,128,118,.3)}
+.btn-random{flex:2.4;padding:13px 10px;font-size:15px;background:linear-gradient(135deg,var(--ink),var(--ink-d));color:#fff;box-shadow:0 6px 16px rgba(59,91,115,.24)}
+.btn-random.custom-pool{background:linear-gradient(135deg,var(--sage),var(--sage-d));box-shadow:0 6px 16px rgba(77,128,118,.28)}
 .btn-shuffle{flex:1;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.select-bar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:12px;padding:7px 12px;margin-bottom:10px;font-size:12px;color:var(--sub)}
+.select-bar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:12px;padding:7px 12px;margin-bottom:10px;font-size:12px;color:var(--sub)}
 .select-bar>span:first-child{display:inline-flex;align-items:center;gap:6px}
 .link-btn{color:var(--sage-d);font-weight:700;cursor:pointer;margin-left:12px}
 .link-btn.mute{color:var(--sub)}
 
 /* cards */
-.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:11px;border:1.5px solid var(--line);box-shadow:0 1px 3px rgba(42,68,88,.05);transition:border-color .35s,background .35s,box-shadow .35s}
-.card.selected{border-color:var(--sage);background:linear-gradient(180deg,#EEF6F4,#fff 70%);box-shadow:0 0 0 3px rgba(77,128,118,.15),0 10px 24px rgba(77,128,118,.14)}
-.card.flash{animation:selFlash .55s var(--ease)}
-@keyframes selFlash{0%{transform:scale(.965)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;border:1.5px solid var(--line);box-shadow:0 1px 3px rgba(42,68,88,.04);transition:border-color .25s,background .25s}
+.card.selected{border-color:var(--sage);background:linear-gradient(180deg,#EEF6F4,#fff 70%);box-shadow:0 0 0 3px rgba(77,128,118,.14)}
+.card.flash{animation:selFlash .45s var(--ease)}
+@keyframes selFlash{0%{transform:scale(.97)}55%{transform:scale(1.01)}100%{transform:scale(1)}}
 .card-top{display:flex;align-items:flex-start;gap:10px}
-.pick-checkbox{appearance:none;-webkit-appearance:none;width:23px;height:23px;margin:1px 0 0;border-radius:8px;border:1.75px solid #B3C4D0;background:#fff;cursor:pointer;flex-shrink:0;position:relative;transition:background .25s,border-color .25s,transform .3s var(--ease)}
-.pick-checkbox:checked{background:var(--sage);border-color:var(--sage);transform:scale(1.1)}
-.pick-checkbox:checked::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
-.card-title{font-size:16.5px;font-weight:700;margin:0 0 6px;cursor:pointer;color:var(--ink-d);line-height:1.3}
+.pick-checkbox{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border-radius:7px;border:1.75px solid #B3C4D0;background:#fff;cursor:pointer;flex-shrink:0;position:relative}
+.pick-checkbox:checked{background:var(--sage);border-color:var(--sage)}
+.pick-checkbox:checked::after{content:"";position:absolute;left:6.5px;top:2.5px;width:5px;height:10px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
+.card-title{font-size:16px;font-weight:700;margin:0 0 6px;cursor:pointer;color:var(--ink-d);line-height:1.3}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:8px;background:#EDF2F6;color:var(--sub);margin:0 4px 4px 0}
 .badge-dist{background:var(--ink-l);color:var(--ink);font-weight:600}
 .badge-tag{background:var(--sage-l);color:var(--sage-d);font-weight:600}
@@ -143,90 +137,76 @@ button:active{transform:scale(.93)}
 .card-info span{display:inline-flex;align-items:center;gap:5px}
 .note-wrap{position:relative;margin-top:8px}
 .note-wrap .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--sub);width:14px;height:14px}
-.note-wrap input{border-style:dashed;padding:8px 10px 8px 31px;font-size:15px;background:#F7FAFC}
-.card-actions{display:flex;gap:6px;margin-top:11px}
-.card-actions button{height:42px}
-.btn-nav{flex:1;background:linear-gradient(135deg,var(--sage),var(--sage-d));color:#fff;font-size:14px}
-.btn-ic{width:42px;padding:0;background:var(--ink-l);color:var(--ink)}
+.note-wrap input{border-style:dashed;padding:8px 10px 8px 31px;font-size:14px;background:#F7FAFC}
+.card-actions{display:flex;gap:6px;margin-top:10px}
+.card-actions button{height:40px}
+.btn-nav{flex:1;background:linear-gradient(135deg,var(--sage),var(--sage-d));color:#fff;font-size:13.5px}
+.btn-ic{width:40px;padding:0;background:var(--ink-l);color:var(--ink)}
 .btn-fav.active{background:var(--sage-l);color:var(--sage-d)}
 .btn-fav.active .ic{fill:var(--sage)}
 .btn-block{background:var(--rose-l);color:var(--rose)}
 .btn-ic.on{background:var(--sage);color:#fff}
-.more-btn{width:100%;height:46px;margin:2px 0 12px}
+.more-btn{width:100%;height:44px;margin:2px 0 12px}
 
 /* segmented (fav) */
-.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#E0E9F0;border-radius:14px;padding:3px;margin-bottom:10px}
-.seg-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);background:#fff;border-radius:11px;box-shadow:0 2px 8px rgba(42,68,88,.14);transition:transform .38s var(--ease)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#E0E9F0;border-radius:13px;padding:3px;margin-bottom:10px}
+.seg-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);background:#fff;border-radius:10px;box-shadow:0 2px 6px rgba(42,68,88,.14);transition:transform .34s var(--ease)}
 .seg[data-i="1"] .seg-thumb{transform:translateX(100%)}.seg[data-i="2"] .seg-thumb{transform:translateX(200%)}
-.visit-tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 4px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;transition:color .25s}
+.visit-tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer}
 .visit-tab b{font-weight:700;font-size:11px;background:rgba(59,91,115,.1);border-radius:99px;padding:1px 7px}
 .visit-tab.active{color:var(--ink-d)}
 .visit-tab.active b{background:var(--sage);color:#fff}
 
 /* forms */
-.form-card{background:rgba(255,255,255,.92);border-radius:20px;padding:15px;border:1px solid var(--line);margin-bottom:12px;box-shadow:0 6px 22px rgba(42,68,88,.05)}
+.form-card{background:rgba(255,255,255,.94);border-radius:18px;padding:15px;border:1px solid var(--line);margin-bottom:12px;box-shadow:0 6px 20px rgba(42,68,88,.04)}
 .form-card.accent{background:linear-gradient(135deg,#E8F1EF,#E8EFF4);border-color:#C9DDD8}
 .form-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink-d);margin-bottom:10px}
 .form-title .ic{color:var(--sage)}
-.form-group{margin-bottom:13px}
+.form-group{margin-bottom:12px}
 .form-group label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
 .form-group label .ic{width:15px;height:15px;color:var(--sage)}
 .tag-picker{display:flex;flex-wrap:wrap;gap:7px}
-.tag-option{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:99px;font-size:12.5px;border:1.5px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;transition:transform .2s var(--ease),background .25s,color .25s,border-color .25s}
-.tag-option:active{transform:scale(.92)}
+.tag-option{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:99px;font-size:12.5px;border:1.5px solid var(--line);background:#fff;color:var(--sub);cursor:pointer}
 .tag-option.checked{background:var(--sage);color:#fff;border-color:var(--sage);font-weight:600}
 
 /* nav */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;display:flex;justify-content:center;gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-top:1px solid rgba(59,91,115,.12)}
-.nav-item{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px 5px;font-size:11px;font-weight:600;color:var(--sub);cursor:pointer;border-radius:16px;transition:color .25s,background .3s,transform .2s var(--ease)}
-.nav-item:active{transform:scale(.9)}
-.nav-ic{position:relative;display:grid;place-items:center;width:46px;height:28px;border-radius:99px;transition:background .3s}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;display:flex;justify-content:center;gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(59,91,115,.12)}
+.nav-item{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px 5px;font-size:11px;font-weight:600;color:var(--sub);cursor:pointer;border-radius:14px}
+.nav-ic{position:relative;display:grid;place-items:center;width:44px;height:26px;border-radius:99px;transition:background .25s}
 .nav-item.active{color:var(--ink-d)}
-.nav-item.active .nav-ic{background:var(--ink);color:#fff;animation:navPop .45s var(--ease)}
-@keyframes navPop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+.nav-item.active .nav-ic{background:var(--ink);color:#fff}
 .nb{position:absolute;top:-5px;right:-1px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--sage);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;font-style:normal}
 
 .status-msg{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:30px 12px;color:var(--sub);font-size:13.5px;line-height:1.6}
-.status-msg .radar{width:84px;height:84px}
 
 /* modal */
-.modal-backdrop{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:16px;background:rgba(31,51,66,.46);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-.modal-backdrop.show{display:flex;animation:fade .25s ease}
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:16px;background:rgba(31,51,66,.46);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal-backdrop.show{display:flex;animation:fade .2s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.modal{position:relative;background:#fff;border-radius:26px;padding:22px 18px 18px;width:100%;max-width:420px;text-align:center;box-shadow:0 24px 60px rgba(31,51,66,.35);background-image:linear-gradient(rgba(59,91,115,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(59,91,115,.045) 1px,transparent 1px);background-size:24px 24px}
-.modal-backdrop.show .modal{animation:pop .62s var(--ease)}
-@keyframes pop{0%{transform:scale(.55) translateY(40px);opacity:0}45%{opacity:1}100%{transform:none}}
+.modal{position:relative;background:#fff;border-radius:24px;padding:22px 18px 18px;width:100%;max-width:420px;text-align:center;box-shadow:0 24px 60px rgba(31,51,66,.32)}
 .modal-x{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;background:var(--ink-l);color:var(--ink);border-radius:50%}
-.rev{animation:rev .6s var(--ease)}
-@keyframes rev{0%{transform:scale(.6);opacity:0;filter:blur(8px)}100%{transform:none;opacity:1;filter:none}}
-.roll{animation:roll .85s var(--ease)}
-@keyframes roll{0%{transform:rotate(-300deg) scale(.3)}100%{transform:none}}
-.stage{position:relative;width:78px;height:78px;margin:0 auto 12px;display:grid;place-items:center}
-.stage-core{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--ink),var(--sage));box-shadow:0 8px 20px rgba(59,91,115,.35)}
-.ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--sage);opacity:0;animation:ping 1.9s ease-out infinite}
-.ring.r2{animation-delay:.95s}
-@keyframes ping{0%{transform:scale(.7);opacity:.75}100%{transform:scale(1.95);opacity:0}}
+.stage{position:relative;width:74px;height:74px;margin:0 auto 12px;display:grid;place-items:center}
+.stage-core{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--ink),var(--sage));box-shadow:0 8px 20px rgba(59,91,115,.3)}
 .pool{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--sage-d);background:var(--sage-l);padding:5px 12px;border-radius:99px;margin-bottom:8px}
-.modal h2{margin:4px 0 8px;font-size:23px;line-height:1.25;color:var(--ink-d)}
+.modal h2{margin:4px 0 8px;font-size:22px;line-height:1.25;color:var(--ink-d)}
 .mi-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 14px}
 .mi{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink);background:var(--ink-l);padding:5px 10px;border-radius:99px}
 .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.modal-grid button{height:46px;font-size:13.5px}
+.modal-grid button{height:44px;font-size:13.5px}
 .btn-exclude{background:var(--rose-l);color:var(--rose)}
 .skip-notice{display:none;justify-content:space-between;align-items:center;font-size:12px;color:var(--rose);background:var(--rose-l);padding:7px 12px;border-radius:10px;margin-bottom:10px}
 .skip-notice .link-btn{color:var(--rose);margin:0}
-.m-title{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;font-size:17.5px;color:var(--ink-d)}
+.m-title{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;font-size:17px;color:var(--ink-d)}
 .m-title .ic{color:var(--sage)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:10px}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;color:var(--sub);background:#fff;border:1.5px solid var(--line);cursor:pointer;transition:transform .2s var(--ease),background .25s,color .25s,border-color .25s}
-.chip:active{transform:scale(.9)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;color:var(--sub);background:#fff;border:1.5px solid var(--line);cursor:pointer}
 .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .tag-modal{text-align:left}
 .tag-modal .m-title{justify-content:flex-start}
 
-.suggest{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(42,68,88,.2);z-index:50;overflow:hidden}
-.suggest.show{display:block;animation:pageIn .2s ease}
+.suggest{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(42,68,88,.18);z-index:50;overflow:hidden}
+.suggest.show{display:block}
 .sg-item{display:flex;align-items:center;gap:6px;padding:11px 12px;font-size:14px;cursor:pointer;border-bottom:1px solid #EEF3F7}
 .sg-item:last-child{border-bottom:0}
 .sg-item.active,.sg-item:hover{background:var(--ink-l)}
@@ -238,18 +218,14 @@ button:active{transform:scale(.93)}
 .tgl.meal-btn{border-style:dashed}
 .tgl.meal-btn.on{border-style:solid}
 .backup-info{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin:-4px 0 12px}
-.tdx-stat{font-size:12px;color:var(--sage-d);background:var(--sage-l);padding:8px 11px;border-radius:11px;margin-bottom:10px;line-height:1.5}
+.tdx-stat{font-size:12.5px;color:var(--sage-d);background:var(--sage-l);padding:9px 12px;border-radius:11px;margin-bottom:10px;line-height:1.55;font-weight:600}
 .dlg{max-width:340px}
 .dlg-msg{white-space:pre-line;font-size:15px;line-height:1.6;color:var(--text);margin:6px 4px 18px}
 .dlg-actions{display:flex;gap:8px}
 .dlg-actions button{flex:1;height:44px}
-:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
-input[type=text]:focus-visible,select:focus-visible{outline:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<!-- SVG icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
 <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></symbol>
@@ -302,9 +278,6 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
   <!-- 分頁 1：探索 -->
   <div class="page active" id="page-explore">
     <section class="panel">
-      <div class="panel-bg"></div>
-
-      <!-- 頂部兩段切換：1.任意地點 / 2.車站出口 -->
       <div class="mode-seg" id="exploreModeSeg" data-i="0">
         <div class="mode-thumb"></div>
         <div class="mode-tab active" id="mtab-any" onclick="setExploreMode('any')"><i data-ic="map-pin" data-c="sm"></i>任意地點</div>
@@ -316,7 +289,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
         <button class="btn-gps-hero" onclick="useCurrentLocation()"><i data-ic="crosshair"></i>搜我目前所在位置</button>
         <div class="search-box">
           <div class="field grow"><i data-ic="search"></i>
-            <input type="text" id="placeInput" placeholder="輸入路名、學校、百貨、夜市或景點..." autocomplete="off" oninput="renderSuggest()" onfocus="renderSuggest()" onblur="hideSuggestSoon()" onkeydown="onPlaceKey(event)" />
+            <input type="text" id="placeInput" placeholder="輸入路名、學校、百貨、夜市或車站..." autocomplete="off" oninput="renderSuggest()" onfocus="renderSuggest()" onblur="hideSuggestSoon()" onkeydown="onPlaceKey(event)" />
             <div class="suggest" id="placeSuggest" role="listbox"></div>
           </div>
           <button class="btn-sage" onclick="searchByPlace()">搜尋</button>
@@ -324,7 +297,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
         <div class="pills-row" id="historyPills"></div>
       </div>
 
-      <!-- 模式 2：車站出口（已內建完整合併後的全台捷運 / 高鐵 / 台鐵資料） -->
+      <!-- 模式 2：車站出口（捷運） -->
       <div class="mode-pane" id="pane-station">
         <div class="station-bar" onclick="toggleStationPicker()">
           <div class="station-bar-left" id="stationSummaryText"></div>
@@ -341,7 +314,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
             <div class="rail-chips" id="railLineChips"></div>
           </div>
           <div class="rail-sub-row">
-            <div class="rail-row-label"><span>車站（點擊即選定並收合）</span><span id="railStationCount"></span></div>
+            <div class="rail-row-label"><span>車站（點擊即選定）</span><span id="railStationCount"></span></div>
             <div class="rail-chips wrap" id="railStationChips"></div>
           </div>
         </div>
@@ -351,7 +324,6 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
 
       <div class="filter-divider"></div>
 
-      <!-- 精簡單排：半徑 + 類別 + 進階篩選折疊鈕 -->
       <div class="compact-filter-row">
         <div class="field"><i data-ic="radar"></i>
           <select id="radiusSelect" onchange="reSearchIfReady()">
@@ -376,7 +348,6 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
         </button>
       </div>
 
-      <!-- 進階篩選（預設收合） -->
       <div class="adv-box" id="advFilterBox">
         <div class="field"><i data-ic="funnel"></i><input type="text" id="exploreKeyword" placeholder="關鍵字：牛肉麵、咖哩…" oninput="onExploreFilter();updateAdvBadge()" /></div>
         <div class="toggles">
@@ -389,7 +360,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
 
     <div class="loc-row">
       <div class="loc-label" id="currentLocationLabel"></div>
-      <button class="btn-soft btn-sm" id="refreshBtn" onclick="refreshSearch()" style="display:none;" aria-label="重新掃描"><i data-ic="refresh" data-c="sm"></i>重掃</button>
+      <button class="btn-soft btn-sm" id="refreshBtn" onclick="refreshSearch()" style="display:none;"><i data-ic="refresh" data-c="sm"></i>重掃</button>
     </div>
 
     <button class="gmaps-area-btn" id="gmapsAreaBtn" onclick="openAreaGoogleMaps()" style="display:none;">
@@ -398,7 +369,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
 
     <div class="action-row">
       <button class="btn-random" id="exploreRandomBtn" onclick="pickRandom('explore')"></button>
-      <button class="btn-shuffle" onclick="shuffleExplore()" aria-label="洗牌"><i data-ic="shuffle"></i>洗牌</button>
+      <button class="btn-shuffle" onclick="shuffleExplore()"><i data-ic="shuffle"></i>洗牌</button>
     </div>
 
     <div class="select-bar" id="exploreSelectBar" style="display:none;">
@@ -444,9 +415,9 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     </div>
     <div class="form-card">
       <div class="form-group"><label><i data-ic="utensils"></i>店名 *</label>
-        <input type="text" id="newPlaceName" placeholder="例如：台南國華街無名乾麵" /></div>
+        <input type="text" id="newPlaceName" placeholder="例如：忠孝新生巷口乾麵" /></div>
       <div class="form-group"><label><i data-ic="map-pin"></i>區域 / 車站</label>
-        <input type="text" id="newPlaceArea" placeholder="例如：忠孝新生站 3號出口、樹林車站" /></div>
+        <input type="text" id="newPlaceArea" placeholder="例如：忠孝新生站 4號出口、樹林車站" /></div>
       <div class="form-group"><label><i data-ic="check-circle"></i>造訪狀態</label>
         <select id="newPlaceVisited"><option value="false">還沒吃過</option><option value="true">已經吃過</option></select></div>
       <div class="form-group"><label><i data-ic="layers"></i>分類</label>
@@ -465,17 +436,11 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
   <!-- 分頁 4：管理 -->
   <div class="page" id="page-manage">
     <div class="form-card accent">
-      <div class="form-title"><i data-ic="train"></i>TDX 車站與出口資料整合器</div>
-      <div class="tdx-stat" id="tdxStatBox">目前載入車站數：-- 站</div>
-      <p style="font-size:12px;color:var(--sub);margin:0 0 10px;line-height:1.5;">
-        已內建你匯入的全台車站與出口資料庫。若日後要擴充其他縣市，可再匯入 TDX JSON 合併或重置為內建預設值。
+      <div class="form-title"><i data-ic="train"></i>內建車站與出口資料庫</div>
+      <div class="tdx-stat" id="tdxStatBox"></div>
+      <p style="font-size:12px;color:var(--sub);margin:0;line-height:1.5;">
+        目前內建雙北捷運全部路線（板南、文湖、松山新店、中和新蘆、淡水信義、環狀、三鶯），含車站與出口座標。
       </p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn-sage" style="flex:1.2;height:44px;" onclick="document.getElementById('tdxFilesInput').click()"><i data-ic="upload"></i>匯入並合併 TDX</button>
-        <button class="btn-outline" style="flex:1;height:44px;" onclick="exportCleanedStations()"><i data-ic="download"></i>匯出精簡陣列</button>
-        <button class="btn-soft" style="flex:1;height:44px;" onclick="resetStationsToBuiltIn()"><i data-ic="refresh"></i>載入最新內建</button>
-        <input type="file" id="tdxFilesInput" accept=".json" multiple style="display:none" onchange="handleTdxFilesUpload(event)" />
-      </div>
     </div>
 
     <div class="form-card">
@@ -505,8 +470,8 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
 <!-- 抽籤結果 -->
 <div class="modal-backdrop" id="randomModal" onclick="if(event.target===this) closeModal('randomModal')">
   <div class="modal">
-    <button class="modal-x" onclick="closeModal('randomModal')" aria-label="關閉"><i data-ic="x"></i></button>
-    <div class="stage"><span class="ring"></span><span class="ring r2"></span><div class="stage-core"><i data-ic="dice" data-c="xl"></i></div></div>
+    <button class="modal-x" onclick="closeModal('randomModal')"><i data-ic="x"></i></button>
+    <div class="stage"><div class="stage-core"><i data-ic="dice" data-c="xl"></i></div></div>
     <div id="randomResult">
       <div class="pool" id="modalPoolBadge"></div>
       <h2 id="modalTitle">店名</h2>
@@ -528,7 +493,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
 <!-- 標籤編輯 -->
 <div class="modal-backdrop" id="tagModal" onclick="if(event.target===this) closeModal('tagModal')">
   <div class="modal tag-modal">
-    <button class="modal-x" onclick="closeModal('tagModal')" aria-label="關閉"><i data-ic="x"></i></button>
+    <button class="modal-x" onclick="closeModal('tagModal')"><i data-ic="x"></i></button>
     <h3 class="m-title"><i data-ic="tag"></i>預算與情境</h3>
     <div class="tag-picker" id="tagModalPicker" style="margin-bottom:12px;"></div>
     <div class="field" style="margin-bottom:12px;"><i data-ic="plus-circle"></i><input type="text" id="tagCustomInput" placeholder="自訂標籤（逗號分隔）" /></div>
@@ -539,7 +504,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
 <!-- 用餐時間 -->
 <div class="modal-backdrop" id="mealModal" onclick="if(event.target===this) closeModal('mealModal')">
   <div class="modal tag-modal">
-    <button class="modal-x" onclick="closeModal('mealModal')" aria-label="關閉"><i data-ic="x"></i></button>
+    <button class="modal-x" onclick="closeModal('mealModal')"><i data-ic="x"></i></button>
     <h3 class="m-title"><i data-ic="clock"></i>用餐時間</h3>
     <div class="field" style="margin-bottom:10px;"><i data-ic="map-pin"></i>
       <select id="mealDay">
@@ -570,7 +535,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
 </div>
 
 <script>
-  // ---------- Android 獨立全螢幕 App Manifest ----------
+  // Android PWA Manifest
   (() => {
     const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#3B5B73"/><circle cx="256" cy="256" r="176" fill="none" stroke="#E8EFF4" stroke-opacity=".25" stroke-width="8"/><circle cx="256" cy="256" r="118" fill="none" stroke="#E8EFF4" stroke-opacity=".4" stroke-width="8"/><circle cx="256" cy="256" r="60" fill="none" stroke="#4D8076" stroke-width="10"/><path d="M256 256 L380 132" stroke="#E4EFEC" stroke-width="14" stroke-linecap="round"/><circle cx="256" cy="256" r="20" fill="#4D8076"/></svg>`;
     const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
@@ -590,513 +555,42 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     document.head.appendChild(link);
   })();
 
-  // ---------- 圖示工具 ----------
   const ic = (n, c = '') => `<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   document.querySelectorAll('i[data-ic]').forEach(e => { e.outerHTML = ic(e.dataset.ic, e.dataset.c || ''); });
 
   const PRESET_TAGS = ['💰 100元內', '🍚 飯類主食', '🍜 麵食小吃', '🔌 有插座不限時', '👤 一人友善', '🌙 宵夜可吃'];
   const TAG_ICON = { '💰 100元內': 'coins', '🍚 飯類主食': 'bowl', '🍜 麵食小吃': 'utensils', '🔌 有插座不限時': 'plug', '👤 一人友善': 'user', '🌙 宵夜可吃': 'moon' };
-  const tagText = t => String(t).replace(/^[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/u, '');
+  const tagText = t => String(t).replace(/^[\p{Extended_Pictographic}️‍]+\s*/u, '');
   const tagIcon = t => TAG_ICON[t] || 'tag';
 
   // ============================================================================
-  // 全台軌道交通資料（已寫死合併後的完整站點與出口）
+  // 捷運車站與出口座標（TDX）
   // ============================================================================
-  const DATA_VERSION = '2026-12-16-v1';
-  const DEFAULT_STATIONS = [
-    {
-      "system": "北捷",
-      "line": "板南線",
-      "name": "忠孝新生",
-      "lat": 25.0418,
-      "lon": 121.5328,
-      "exits": [
-        { "name": "1號出口（華山文創）", "lat": 25.0424, "lon": 121.5318 },
-        { "name": "2號出口（忠孝公園）", "lat": 25.0414, "lon": 121.5321 },
-        { "name": "3號出口（忠孝東路三段）", "lat": 25.0414, "lon": 121.5337 },
-        { "name": "4號出口（臺北科大）", "lat": 25.0423, "lon": 121.5338 },
-        { "name": "5號出口（新生南路一段）", "lat": 25.0405, "lon": 121.5327 },
-        { "name": "6號出口（濟南路二段）", "lat": 25.0398, "lon": 121.5328 }
-      ]
-    },
-    {
-      "system": "北捷",
-      "line": "板南線",
-      "name": "台北車站",
-      "lat": 25.0468,
-      "lon": 121.5177,
-      "exits": [
-        { "name": "M3 出口（天成飯店）", "lat": 25.046, "lon": 121.5186 },
-        { "name": "M6 出口（凱撒飯店）", "lat": 25.0461, "lon": 121.5171 },
-        { "name": "M8 出口（公園路）", "lat": 25.0454, "lon": 121.518 },
-        { "name": "Z2 出口（新光三越）", "lat": 25.0462, "lon": 121.5153 }
-      ]
-    },
-    {
-      "system": "北捷",
-      "line": "板南線",
-      "name": "西門",
-      "lat": 25.0422,
-      "lon": 121.5084,
-      "exits": [
-        { "name": "1號出口（西門紅樓）", "lat": 25.0419, "lon": 121.5076 },
-        { "name": "4號出口（衡陽路）", "lat": 25.0421, "lon": 121.5091 },
-        { "name": "6號出口（徒步區廣場）", "lat": 25.0427, "lon": 121.5078 }
-      ]
-    },
-    {
-      "system": "北捷",
-      "line": "板南線",
-      "name": "板橋",
-      "lat": 25.0143,
-      "lon": 121.4633,
-      "exits": [
-        { "name": "1號出口（文化路一段）", "lat": 25.0153, "lon": 121.4623 },
-        { "name": "2號出口（板橋公車站）", "lat": 25.0135, "lon": 121.4629 },
-        { "name": "3A 出口（新北市政府）", "lat": 25.0131, "lon": 121.4648 }
-      ]
-    },
-    { "system": "北捷", "line": "板南線", "name": "頂埔", "lat": 24.959351, "lon": 121.418744, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "永寧", "lat": 24.96682, "lon": 121.43613, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "土城", "lat": 24.97313, "lon": 121.44432, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "海山", "lat": 24.985705, "lon": 121.448823, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "亞東醫院", "lat": 24.99828, "lon": 121.452465, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "府中", "lat": 25.008465, "lon": 121.459276, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "新埔", "lat": 25.023736, "lon": 121.468363, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "江子翠", "lat": 25.030265, "lon": 121.47257, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "龍山寺", "lat": 25.03528, "lon": 121.500325, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "善導寺", "lat": 25.04468, "lon": 121.523885, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "忠孝復興", "lat": 25.041633, "lon": 121.543769, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "忠孝敦化", "lat": 25.041505, "lon": 121.55045, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "國父紀念館", "lat": 25.04137, "lon": 121.557815, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "市政府", "lat": 25.041135, "lon": 121.565685, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "永春", "lat": 25.040855, "lon": 121.5762, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "後山埤", "lat": 25.044715, "lon": 121.58227, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "昆陽", "lat": 25.050459, "lon": 121.593228, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "南港", "lat": 25.052035, "lon": 121.60697, "exits": [] },
-    { "system": "北捷", "line": "板南線", "name": "南港展覽館", "lat": 25.054919, "lon": 121.616861, "exits": [] },
-    {
-      "system": "北捷",
-      "line": "淡水信義線",
-      "name": "中山",
-      "lat": 25.0527,
-      "lon": 121.5202,
-      "exits": [
-        { "name": "1號出口（誠品南西）", "lat": 25.0524, "lon": 121.5201 },
-        { "name": "2號出口（新光三越）", "lat": 25.0524, "lon": 121.5209 },
-        { "name": "4號出口（心中山公園）", "lat": 25.0531, "lon": 121.5201 }
-      ]
-    },
-    {
-      "system": "北捷",
-      "line": "松山新店線",
-      "name": "公館",
-      "lat": 25.0149,
-      "lon": 121.5342,
-      "exits": [
-        { "name": "1號出口（水源市場）", "lat": 25.0138, "lon": 121.5346 },
-        { "name": "3號出口（臺灣大學）", "lat": 25.0158, "lon": 121.5343 },
-        { "name": "4號出口（東南亞秀泰）", "lat": 25.0151, "lon": 121.5337 }
-      ]
-    },
-    {
-      "system": "北捷",
-      "line": "中和新蘆線",
-      "name": "忠孝新生",
-      "lat": 25.0418,
-      "lon": 121.5328,
-      "exits": [
-        { "name": "1號出口（華山文創）", "lat": 25.0424, "lon": 121.5318 },
-        { "name": "4號出口（臺北科大）", "lat": 25.0423, "lon": 121.5338 },
-        { "name": "5號出口（新生南路一段）", "lat": 25.0405, "lon": 121.5327 }
-      ]
-    },
-    { "system": "北捷", "line": "文湖線", "name": "動物園", "lat": 24.998205, "lon": 121.579501, "exits": [] },
-    { "system": "北捷", "line": "文湖線", "name": "木柵", "lat": 24.99824, "lon": 121.573127, "exits": [] },
-    { "system": "北捷", "line": "文湖線", "name": "萬芳社區", "lat": 24.99857, "lon": 121.568088, "exits": [] },
-    { "system": "北捷", "line": "文湖線", "name": "萬芳醫院", "lat": 24.99932, "lon": 121.558092, "exits": [] },
-    { "system": "北捷", "line": "文湖線", "name": "辛亥", "lat": 25.005455, "lon": 121.557046, "exits": [] },
-    { "system": "北捷", "line": "文湖線", "name": "麟光", "lat": 25.018495, "lon": 121.558834, "exits": [] },
-    { "system": "北捷", "line": "文湖線", "name": "六張犁", "lat": 25.02381, "lon": 121.55302, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "頂埔", "lat": 24.959722, "lon": 121.419444, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "媽祖田", "lat": 24.953341, "lon": 121.411872, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "長壽山", "lat": 24.944376, "lon": 121.402946, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "橫溪", "lat": 24.937182, "lon": 121.390407, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "龍埔", "lat": 24.939689, "lon": 121.382542, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "三峽", "lat": 24.939323, "lon": 121.376066, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "台北大學", "lat": 24.93905, "lon": 121.367073, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "鶯歌車站", "lat": 24.953253, "lon": 121.356482, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "陶瓷老街", "lat": 24.952578, "lon": 121.349486, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "國華", "lat": 24.955342, "lon": 121.342194, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "永吉公園", "lat": 24.960838, "lon": 121.334432, "exits": [] },
-    { "system": "北捷", "line": "三鶯線", "name": "鶯桃福德", "lat": 24.966833, "lon": 121.329972, "exits": [] },
-    { "system": "新北捷", "line": "環狀線", "name": "大坪林", "lat": 24.98272, "lon": 121.54134, "exits": [] },
-    { "system": "新北捷", "line": "環狀線", "name": "十四張", "lat": 24.984333, "lon": 121.527698, "exits": [] },
-    { "system": "新北捷", "line": "環狀線", "name": "秀朗橋", "lat": 24.990549, "lon": 121.525051, "exits": [] },
-    { "system": "新北捷", "line": "環狀線", "name": "景平", "lat": 24.992143, "lon": 121.516386, "exits": [] },
-    {
-      "system": "新北捷",
-      "line": "環狀線",
-      "name": "景安",
-      "lat": 24.99392,
-      "lon": 121.505114,
-      "exits": [{ "name": "出口（景平路）", "lat": 24.9939, "lon": 121.5052 }]
-    },
-    { "system": "新北捷", "line": "環狀線", "name": "中和", "lat": 25.002382, "lon": 121.495978, "exits": [] },
-    { "system": "新北捷", "line": "環狀線", "name": "橋和", "lat": 25.004413, "lon": 121.490461, "exits": [] },
-    { "system": "新北捷", "line": "環狀線", "name": "中原", "lat": 25.00841, "lon": 121.484159, "exits": [] },
-    { "system": "新北捷", "line": "環狀線", "name": "板新", "lat": 25.014436, "lon": 121.472269, "exits": [] },
-    { "system": "新北捷", "line": "環狀線", "name": "板橋", "lat": 25.015156, "lon": 121.464825, "exits": [] },
-    {
-      "system": "新北捷",
-      "line": "環狀線",
-      "name": "新埔民生",
-      "lat": 25.026282,
-      "lon": 121.466831,
-      "exits": [{ "name": "出口（民生路三段）", "lat": 25.0261, "lon": 121.4668 }]
-    },
-    { "system": "新北捷", "line": "環狀線", "name": "頭前庄", "lat": 25.039862, "lon": 121.460479, "exits": [] },
-    { "system": "新北捷", "line": "環狀線", "name": "幸福", "lat": 25.049984, "lon": 121.45998, "exits": [] },
-    { "system": "新北捷", "line": "環狀線", "name": "新北產業園區", "lat": 25.061548, "lon": 121.459926, "exits": [] },
-    {
-      "system": "機捷",
-      "line": "機場捷運線",
-      "name": "A8 長庚醫院",
-      "lat": 25.0604,
-      "lon": 121.3698,
-      "exits": [{ "name": "1號出口（環球購物中心）", "lat": 25.0606, "lon": 121.3693 }]
-    },
-    {
-      "system": "中捷",
-      "line": "綠線",
-      "name": "市政府",
-      "lat": 24.1621,
-      "lon": 120.6493,
-      "exits": [{ "name": "1號出口（臺灣大道三段）", "lat": 24.1624, "lon": 120.6487 }]
-    },
-    {
-      "system": "高捷",
-      "line": "紅線",
-      "name": "美麗島",
-      "lat": 22.6314,
-      "lon": 120.3019,
-      "exits": [
-        { "name": "1號出口（六合夜市）", "lat": 22.6323, "lon": 120.3014 },
-        { "name": "11號出口（六合二路）", "lat": 22.6324, "lon": 120.3021 }
-      ]
-    },
-    { "system": "高鐵", "line": "台灣高鐵", "name": "南港", "lat": 25.053704, "lon": 121.60709, "exits": [] },
-    {
-      "system": "高鐵",
-      "line": "台灣高鐵",
-      "name": "台北",
-      "lat": 25.04767,
-      "lon": 121.516983,
-      "exits": [
-        { "name": "東出口", "lat": 25.0476, "lon": 121.518 },
-        { "name": "西出口", "lat": 25.0476, "lon": 121.5162 }
-      ]
-    },
-    {
-      "system": "高鐵",
-      "line": "台灣高鐵",
-      "name": "板橋",
-      "lat": 25.014214,
-      "lon": 121.4638,
-      "exits": [
-        { "name": "北出口（站前路）", "lat": 25.0151, "lon": 121.4636 },
-        { "name": "南出口（縣民大道二段）", "lat": 25.0136, "lon": 121.4638 }
-      ]
-    },
-    {
-      "system": "高鐵",
-      "line": "台灣高鐵",
-      "name": "桃園",
-      "lat": 25.012861,
-      "lon": 121.214729,
-      "exits": [
-        { "name": "1號出口（汽車/機車停車場）", "lat": 25.013122, "lon": 121.215356 },
-        { "name": "3號出口（公車站）", "lat": 25.01273038, "lon": 121.2150204 },
-        { "name": "4號出口（計程車轉乘區）", "lat": 25.01265392, "lon": 121.2148237 },
-        { "name": "5號出口（客運轉運站）", "lat": 25.01295094, "lon": 121.2144677 }
-      ]
-    },
-    { "system": "高鐵", "line": "台灣高鐵", "name": "新竹", "lat": 24.808441, "lon": 121.04026, "exits": [] },
-    { "system": "高鐵", "line": "台灣高鐵", "name": "苗栗", "lat": 24.605448, "lon": 120.825272, "exits": [] },
-    {
-      "system": "高鐵",
-      "line": "台灣高鐵",
-      "name": "台中",
-      "lat": 24.112484,
-      "lon": 120.615967,
-      "exits": [
-        { "name": "2號出口（站區一路）", "lat": 24.1126, "lon": 120.6153 },
-        { "name": "6號出口（高鐵一路）", "lat": 24.1116, "lon": 120.6161 }
-      ]
-    },
-    { "system": "高鐵", "line": "台灣高鐵", "name": "彰化", "lat": 23.874327, "lon": 120.574608, "exits": [] },
-    { "system": "高鐵", "line": "台灣高鐵", "name": "雲林", "lat": 23.736231, "lon": 120.416512, "exits": [] },
-    { "system": "高鐵", "line": "台灣高鐵", "name": "嘉義", "lat": 23.459507, "lon": 120.323257, "exits": [] },
-    { "system": "高鐵", "line": "台灣高鐵", "name": "台南", "lat": 22.925077, "lon": 120.286201, "exits": [] },
-    {
-      "system": "高鐵",
-      "line": "台灣高鐵",
-      "name": "左營",
-      "lat": 22.687391,
-      "lon": 120.307487,
-      "exits": [
-        { "name": "1號出口（高鐵路）", "lat": 22.687, "lon": 120.3081 },
-        { "name": "2號出口（新光三越左營店）", "lat": 22.6879, "lon": 120.308 }
-      ]
-    },
-    { "system": "台鐵", "line": "台鐵路線", "name": "基隆", "lat": 25.13191, "lon": 121.73837, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "三坑", "lat": 25.12305, "lon": 121.74202, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "八堵", "lat": 25.10838, "lon": 121.72904, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "七堵", "lat": 25.09294, "lon": 121.71415, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "百福", "lat": 25.07795, "lon": 121.69379, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "五堵", "lat": 25.07799, "lon": 121.66758, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "汐止", "lat": 25.0679, "lon": 121.66113, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "汐科", "lat": 25.06406, "lon": 121.65233, "exits": [] },
-    {
-      "system": "台鐵",
-      "line": "台鐵路線",
-      "name": "南港",
-      "lat": 25.05348,
-      "lon": 121.60706,
-      "exits": [
-        { "name": "北出口（南港路）", "lat": 25.05348, "lon": 121.60706 },
-        { "name": "南出口（南港路）", "lat": 25.05289856, "lon": 121.6071513 }
-      ]
-    },
-    { "system": "台鐵", "line": "台鐵路線", "name": "松山", "lat": 25.04927, "lon": 121.57906, "exits": [] },
-    {
-      "system": "台鐵",
-      "line": "台鐵路線",
-      "name": "臺北",
-      "lat": 25.04775,
-      "lon": 121.51711,
-      "exits": [
-        { "name": "東 1（北平西路）", "lat": 25.0480691, "lon": 121.5179955 },
-        { "name": "東 2（北平西路）", "lat": 25.0476691, "lon": 121.5179055 },
-        { "name": "東 3（北平西路）", "lat": 25.0472691, "lon": 121.5178155 },
-        { "name": "北 1（市民大道）", "lat": 25.0481891, "lon": 121.5177255 },
-        { "name": "北 2（市民大道）", "lat": 25.04831, "lon": 121.51724 },
-        { "name": "北 3（市民大道）", "lat": 25.04837, "lon": 121.51683 },
-        { "name": "南 1（忠孝西路）", "lat": 25.0470691, "lon": 121.5175055 },
-        { "name": "南 2（忠孝西路）", "lat": 25.0471491, "lon": 121.5170455 },
-        { "name": "南 3（忠孝西路）", "lat": 25.0472191, "lon": 121.5165855 },
-        { "name": "西 1（承德路）", "lat": 25.0481691, "lon": 121.5164155 },
-        { "name": "西 2（承德路）", "lat": 25.0478391, "lon": 121.5163555 },
-        { "name": "西 3（承德路）", "lat": 25.0475091, "lon": 121.5162855 }
-      ]
-    },
-    { "system": "台鐵", "line": "台鐵路線", "name": "萬華", "lat": 25.03339, "lon": 121.49996, "exits": [] },
-    {
-      "system": "台鐵",
-      "line": "台鐵路線",
-      "name": "板橋",
-      "lat": 25.01434,
-      "lon": 121.46377,
-      "exits": [
-        { "name": "東 1（新站路）", "lat": 25.01483982, "lon": 121.4644661 },
-        { "name": "東 2（新站路）", "lat": 25.01462751, "lon": 121.4647298 },
-        { "name": "北 1（站前路）", "lat": 25.0149135, "lon": 121.4640792 },
-        { "name": "北 2（站前路）", "lat": 25.01448993, "lon": 121.4633801 },
-        { "name": "北 3（站前路）", "lat": 25.01367105, "lon": 121.4630779 },
-        { "name": "南 1（縣民大道）", "lat": 25.01409371, "lon": 121.4643877 },
-        { "name": "南 2（縣民大道）", "lat": 25.01393031, "lon": 121.4640993 },
-        { "name": "南 3（縣民大道）", "lat": 25.01371412, "lon": 121.4638656 },
-        { "name": "西出口（新府路）", "lat": 25.01348318, "lon": 121.4632247 }
-      ]
-    },
-    { "system": "台鐵", "line": "台鐵路線", "name": "浮洲", "lat": 25.00419, "lon": 121.44477, "exits": [] },
-    {
-      "system": "台鐵",
-      "line": "台鐵路線",
-      "name": "樹林",
-      "lat": 24.99123,
-      "lon": 121.42442,
-      "exits": [
-        { "name": "前站出口（鎮前街 / 博愛街夜市）", "lat": 24.9915, "lon": 121.4249 },
-        { "name": "後站出口（中山路一段）", "lat": 24.9909, "lon": 121.424 }
-      ]
-    },
-    { "system": "台鐵", "line": "台鐵路線", "name": "南樹林", "lat": 24.98044, "lon": 121.40884, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "山佳", "lat": 24.97273, "lon": 121.39254, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "鶯歌", "lat": 24.95455, "lon": 121.35517, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "鳳鳴", "lat": 24.97268, "lon": 121.33658, "exits": [] },
-    {
-      "system": "台鐵",
-      "line": "台鐵路線",
-      "name": "桃園",
-      "lat": 24.98888,
-      "lon": 121.31449,
-      "exits": [
-        { "name": "前站出口（中正路商圈）", "lat": 24.9897, "lon": 121.3138 },
-        { "name": "後站出口（延平路）", "lat": 24.9885, "lon": 121.3131 }
-      ]
-    },
-    { "system": "台鐵", "line": "台鐵路線", "name": "內壢", "lat": 24.97281, "lon": 121.25826, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "中壢", "lat": 24.95374, "lon": 121.22589, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "平鎮", "lat": 24.94301, "lon": 121.21481, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "埔心", "lat": 24.91939, "lon": 121.18363, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "楊梅", "lat": 24.91427, "lon": 121.14637, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "富岡", "lat": 24.93436, "lon": 121.08309, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "新富", "lat": 24.93109, "lon": 121.06751, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "北湖", "lat": 24.92218, "lon": 121.05575, "exits": [] },
-    { "system": "台鐵", "line": "台鐵路線", "name": "湖口", "lat": 24.90303, "lon": 121.04412, "exits": [] },
-    {
-      "system": "台鐵",
-      "line": "山線",
-      "name": "台中",
-      "lat": 24.1368,
-      "lon": 120.685,
-      "exits": [
-        { "name": "前站出口（臺灣大道一段）", "lat": 24.1374, "lon": 120.6844 },
-        { "name": "後站出口（復興路四段）", "lat": 24.1361, "lon": 120.6858 }
-      ]
-    },
-    {
-      "system": "台鐵",
-      "line": "縱貫線",
-      "name": "台南",
-      "lat": 22.9971,
-      "lon": 120.2126,
-      "exits": [
-        { "name": "前站出口（北門路二段）", "lat": 22.9972, "lon": 120.2121 },
-        { "name": "後站出口（大學路西段 / 成大）", "lat": 22.997, "lon": 120.2133 }
-      ]
-    }
-  ];
+  const stationData = [{"system":"北捷","line":"板南線","name":"頂埔","lat":24.959351,"lon":121.418744,"exits":[{"name":"出口1（中央路4段約100號旁）","lat":24.959327,"lon":121.418336},{"name":"出口2（中央路4段，近鴻海精密工業）","lat":24.95931,"lon":121.419},{"name":"出口3（中央路4段，近嵿埔之星科技廣場）","lat":24.959503,"lon":121.41928},{"name":"出口4（中央路4段62號旁）","lat":24.96039,"lon":121.4201}]},{"system":"北捷","line":"板南線","name":"永寧","lat":24.96682,"lon":121.43613,"exits":[{"name":"出口1（中央路3段98巷口）","lat":24.966714,"lon":121.435254},{"name":"出口2（中央路3段、承天路口）","lat":24.966019,"lon":121.435795},{"name":"出口3（中央路3段、近89巷口）","lat":24.967252,"lon":121.437111},{"name":"出口4（中央路3段60號）","lat":24.967191,"lon":121.436412}]},{"system":"北捷","line":"板南線","name":"土城","lat":24.97313,"lon":121.44432,"exits":[{"name":"出口1（金城路1段、近金城公園）","lat":24.973251,"lon":121.444173},{"name":"出口2（金城路1段、和平路交叉口、近土城區戶政事務所）","lat":24.972663,"lon":121.443671},{"name":"出口3（金城路1段）","lat":24.973714,"lon":121.445266}]},{"system":"北捷","line":"板南線","name":"海山","lat":24.985705,"lon":121.448823,"exits":[{"name":"出口1（海山路、樂利國小旁）","lat":24.985402,"lon":121.448642},{"name":"出口2（海山路、新北高工運動場旁）","lat":24.985367,"lon":121.448983},{"name":"出口3（裕民路92巷22弄3號）","lat":24.98609,"lon":121.449127}]},{"system":"北捷","line":"板南線","name":"亞東醫院","lat":24.99828,"lon":121.452465,"exits":[{"name":"出口1（南雅南路2段120號）","lat":24.998933,"lon":121.452581},{"name":"出口2（南雅南路2段122號）","lat":24.998252,"lon":121.452388},{"name":"出口3（南雅南路2段、高爾富路口）","lat":24.998875,"lon":121.45287}]},{"system":"北捷","line":"板南線","name":"府中","lat":25.008465,"lon":121.459276,"exits":[{"name":"出口1（縣民大道1段193號、近板橋農會）","lat":25.008486,"lon":121.459077},{"name":"出口2（縣民大道、府中路口）","lat":25.008943,"lon":121.459501},{"name":"出口3（府中路30號、近板橋區公所）","lat":25.009147,"lon":121.458961}]},{"system":"北捷","line":"板南線","name":"板橋","lat":25.014098,"lon":121.462671,"exits":[{"name":"出口1（站前路、新府路口、新板萬坪都會公園旁）","lat":25.013377,"lon":121.461797},{"name":"出口2（縣民大道、新府路口、板橋公車站旁）","lat":25.013221,"lon":121.462603},{"name":"出口3（站前路5號、板橋火車站對面）","lat":25.014545,"lon":121.462661}]},{"system":"北捷","line":"板南線","name":"新埔","lat":25.023736,"lon":121.468363,"exits":[{"name":"出口1（民生路3段15號、新埔市場旁）","lat":25.023095,"lon":121.467553},{"name":"出口2（民生路2段251號）","lat":25.0222,"lon":121.468176},{"name":"出口3（民生路2段234巷口）","lat":25.022942,"lon":121.468562},{"name":"出口4（文化路1段360號）","lat":25.023638,"lon":121.468728},{"name":"出口5（民生路3段6號）","lat":25.024163,"lon":121.468138}]},{"system":"北捷","line":"板南線","name":"江子翠","lat":25.030265,"lon":121.47257,"exits":[{"name":"出口1（雙十路3段10巷口、近板橋農村公園）","lat":25.030298,"lon":121.471914},{"name":"出口2（文化路2段313號）","lat":25.029782,"lon":121.471903},{"name":"出口3（文化路2段296號）","lat":25.029459,"lon":121.472156},{"name":"出口4（雙十路2段178號、近松柏街）","lat":25.029763,"lon":121.472719},{"name":"出口5（文化路2段384號、近仁化街口）","lat":25.031027,"lon":121.473609},{"name":"出口6（文化路2段383巷口、近江翠國小）","lat":25.031095,"lon":121.473126}]},{"system":"北捷","line":"板南線","name":"龍山寺","lat":25.03528,"lon":121.500325,"exits":[{"name":"出口1（和平西路3段、西園路1段路口）","lat":25.035484,"lon":121.49953},{"name":"出口2（和平西路3段、近萬華區公所）","lat":25.035109,"lon":121.499798},{"name":"出口3（和平西路3段81巷口、近康定路）","lat":25.035421,"lon":121.501622}]},{"system":"北捷","line":"板南線","name":"西門","lat":25.042274,"lon":121.508511,"exits":[{"name":"出口1（漢中街、成都路口、近西門紅樓）","lat":25.042137,"lon":121.507566},{"name":"出口2（中華路1段59號、近台北市憲兵隊）","lat":25.041545,"lon":121.508435},{"name":"出口3（中華路1段、寶慶路口）","lat":25.041789,"lon":121.508888},{"name":"出口4（中華路1段、衡陽路口）","lat":25.042203,"lon":121.509006},{"name":"出口5（中華路1段、秀山街口）","lat":25.042935,"lon":121.508789},{"name":"出口6（漢中街、成都路口）","lat":25.042573,"lon":121.507602}]},{"system":"北捷","line":"板南線","name":"台北車站","lat":25.04631,"lon":121.517415,"exits":[{"name":"台北車站M1（台鐵台北車站北一門旁）","lat":25.048232,"lon":121.518193},{"name":"台北車站M2（市民大道1段209號對面、近國父史蹟紀念館）","lat":25.048159,"lon":121.51908},{"name":"台北車站M3（忠孝西路1段45號）","lat":25.046337,"lon":121.517882},{"name":"台北車站M4（忠孝西路1段38號對面）","lat":25.046485,"lon":121.517345},{"name":"台北車站M5（忠孝西路1段66號對面）","lat":25.046755,"lon":121.516246},{"name":"台北車站M6（忠孝西路1段38號）","lat":25.046234,"lon":121.516787},{"name":"台北車站M7（忠孝西路1段33號）","lat":25.046077,"lon":121.518643},{"name":"台北車站M8（公園路13號）","lat":25.045876,"lon":121.517555}]},{"system":"北捷","line":"板南線","name":"善導寺","lat":25.04468,"lon":121.523885,"exits":[{"name":"出口1（忠孝東路1段與林森北路交叉口、近警政署）","lat":25.045097,"lon":121.523009},{"name":"出口2（忠孝東路1段與林森南路交叉口）","lat":25.044721,"lon":121.522997},{"name":"出口3（忠孝東路1段70號巷口）","lat":25.044568,"lon":121.523734},{"name":"出口4（忠孝東路1段84號巷口、近青島國宅）","lat":25.044111,"lon":121.524217},{"name":"出口5（忠孝東路1段與紹興南街交叉口、近華山市場）","lat":25.044256,"lon":121.52482},{"name":"出口6（忠孝東路1段與紹興北街交叉口、近善導寺）","lat":25.044632,"lon":121.524898}]},{"system":"北捷","line":"板南線","name":"忠孝新生","lat":25.042383,"lon":121.532886,"exits":[{"name":"出口1（忠孝東路2段101號、近忠孝國小）","lat":25.042784,"lon":121.531829},{"name":"出口2（忠孝東路2段134巷、近忠孝公園）","lat":25.042103,"lon":121.532065},{"name":"出口3（忠孝東路3段10巷）","lat":25.041783,"lon":121.53368},{"name":"出口4（忠孝東路3段與新生南路1段交叉口、近台北科技大學）","lat":25.042458,"lon":121.533213},{"name":"出口5（新生南路1段56巷口，近濟南路）","lat":25.041214,"lon":121.532232},{"name":"出口6（新生南路1段、濟南路口）","lat":25.040791,"lon":121.533068},{"name":"出口7（新生南路1段、忠孝東路3段口）","lat":25.041729,"lon":121.533068}]},{"system":"北捷","line":"板南線","name":"忠孝復興","lat":25.041633,"lon":121.543769,"exits":[{"name":"出口1（忠孝東路3段291號與安東街交叉口）","lat":25.041797,"lon":121.543143},{"name":"出口2（忠孝東路3段與復興南路1段交叉口，近SOGO百貨復興館）","lat":25.041458,"lon":121.543479},{"name":"出口3（忠孝東路4段52號、SOGO百貨忠孝館對面）","lat":25.041467,"lon":121.544806},{"name":"出口4（忠孝東路4段47號、近SOGO百貨忠孝館）","lat":25.041772,"lon":121.54506},{"name":"出口5（復興南路1段153號）","lat":25.041907,"lon":121.543948}]},{"system":"北捷","line":"板南線","name":"忠孝敦化","lat":25.041505,"lon":121.55045,"exits":[{"name":"出口1（忠孝東路4段175號）","lat":25.041642,"lon":121.550578},{"name":"出口2（忠孝東路4段203號）","lat":25.041632,"lon":121.551694},{"name":"出口3（忠孝東路4段182號）","lat":25.041294,"lon":121.55158},{"name":"出口4（忠孝東路4段166號）","lat":25.04135,"lon":121.550567},{"name":"出口5（忠孝東路4段148號）","lat":25.041238,"lon":121.549824},{"name":"出口6（敦化南路1段219號）","lat":25.041029,"lon":121.549174},{"name":"出口7（忠孝東路4段151號）","lat":25.041661,"lon":121.549913},{"name":"出口8（敦化南路1段209號）","lat":25.041928,"lon":121.549194}]},{"system":"北捷","line":"板南線","name":"國父紀念館","lat":25.04137,"lon":121.557815,"exits":[{"name":"出口1（忠孝東路4段327號、近中華電視公司）","lat":25.041707,"lon":121.556678},{"name":"出口2（忠孝東路4段304號、近觀光局）","lat":25.041029,"lon":121.556704},{"name":"出口3（忠孝東路4段400號與光復南路交叉口、近光復國小）","lat":25.041129,"lon":121.558041},{"name":"出口4（忠孝東路4段、光復國小側門旁）","lat":25.04117,"lon":121.558539},{"name":"出口5（忠孝東路4段與光復南路交叉口、光復國小對面）","lat":25.041513,"lon":121.558043}]},{"system":"北捷","line":"板南線","name":"市政府","lat":25.041135,"lon":121.565685,"exits":[{"name":"出口1（忠孝東路5段15巷口、市府轉運站對面）","lat":25.041408,"lon":121.565459},{"name":"出口2（忠孝東路5段2號、近市府轉運站）","lat":25.040971,"lon":121.565062},{"name":"出口3（忠孝東路5段與松仁路交叉口、近台北市政府消防局）","lat":25.040903,"lon":121.567149},{"name":"出口4（忠孝東路5段71巷口）","lat":25.041263,"lon":121.567181}]},{"system":"北捷","line":"板南線","name":"永春","lat":25.040855,"lon":121.5762,"exits":[{"name":"出口1（忠孝東路5段與423巷口）","lat":25.040995,"lon":121.57512},{"name":"出口2（忠孝東路5段420號）","lat":25.040709,"lon":121.575316},{"name":"出口3（忠孝東路5段446號）","lat":25.040704,"lon":121.576155},{"name":"出口4（忠孝東路5段464號與虎林街交叉口、台北永春郵局前）","lat":25.040699,"lon":121.576574},{"name":"出口5（忠孝東路5段455號與虎林街交叉口、近永春市場）","lat":25.040961,"lon":121.576622}]},{"system":"北捷","line":"板南線","name":"後山埤","lat":25.044715,"lon":121.58227,"exits":[{"name":"出口1（忠孝東路5段743巷與中坡北路交叉口、近五分埔）","lat":25.044422,"lon":121.58141},{"name":"出口2（忠孝東路5段790巷口、中坡南路口）","lat":25.043703,"lon":121.581854},{"name":"出口3（忠孝東路6段6號、玉成街140巷對面、近聯合醫院忠孝院區）","lat":25.045232,"lon":121.583277},{"name":"出口4（玉成街98巷口、永吉路591號、近合作金庫銀行）","lat":25.045589,"lon":121.582456}]},{"system":"北捷","line":"板南線","name":"昆陽","lat":25.050459,"lon":121.593228,"exits":[{"name":"出口1（忠孝東路6段403巷口）","lat":25.050319,"lon":121.592726},{"name":"出口2（忠孝東路6段403巷1弄）","lat":25.050402,"lon":121.592825},{"name":"出口3（忠孝東路6段403巷1弄、近昆陽街側）","lat":25.050599,"lon":121.59363},{"name":"出口4（忠孝東路6段445號與昆陽街交叉口）","lat":25.050572,"lon":121.593799}]},{"system":"北捷","line":"板南線","name":"南港","lat":25.052035,"lon":121.60697,"exits":[{"name":"出口1（忠孝東路7段380號、近台鐵南港站）","lat":25.051911,"lon":121.606357},{"name":"出口2（忠孝東路7段、近國家文官學院）","lat":25.052025,"lon":121.60743}]},{"system":"北捷","line":"板南線","name":"南港展覽館","lat":25.054919,"lon":121.616861,"exits":[{"name":"出口1（經貿二路、南港展覽館旁）","lat":25.055959,"lon":121.617208},{"name":"出口2（南港路1段32號與經貿二路交叉口）","lat":25.055308,"lon":121.616984},{"name":"出口2A（南港路1段與經貿二路交叉口）","lat":25.05524,"lon":121.617043},{"name":"出口3（南港路1段與經貿一路交叉口）","lat":25.055123,"lon":121.618239},{"name":"出口4（經貿一路、南港展覽館旁）","lat":25.055377,"lon":121.618286},{"name":"出口5（南港路1段與研究院路1段交叉口）","lat":25.054917,"lon":121.616861},{"name":"出口6（南港路1段與經貿一路交叉口）","lat":25.054739,"lon":121.618183},{"name":"出口7（富康街1巷16弄、近誠正國中）","lat":25.054035,"lon":121.618148}]},{"system":"北捷","line":"文湖線","name":"動物園","lat":24.998205,"lon":121.579501,"exits":[{"name":"出口1（新光路2段(臨動物園)）","lat":24.998299,"lon":121.579942},{"name":"出口2（新光路2段(臨貓空纜車)）","lat":24.997971,"lon":121.579321}]},{"system":"北捷","line":"文湖線","name":"木柵","lat":24.99824,"lon":121.573127,"exits":[{"name":"出口（木柵路4段135號）","lat":24.998174,"lon":121.573417}]},{"system":"北捷","line":"文湖線","name":"萬芳社區","lat":24.99857,"lon":121.568088,"exits":[{"name":"出口（萬芳路與萬和街交叉口）","lat":24.99864,"lon":121.568452}]},{"system":"北捷","line":"文湖線","name":"萬芳醫院","lat":24.99932,"lon":121.558092,"exits":[{"name":"出口（興隆路3段113號）","lat":24.999383,"lon":121.557737}]},{"system":"北捷","line":"文湖線","name":"辛亥","lat":25.005455,"lon":121.557046,"exits":[{"name":"出口（辛亥路4段128號）","lat":25.005119,"lon":121.557021}]},{"system":"北捷","line":"文湖線","name":"麟光","lat":25.018495,"lon":121.558834,"exits":[{"name":"出口（和平東路3段410號）","lat":25.018554,"lon":121.558606}]},{"system":"北捷","line":"文湖線","name":"六張犁","lat":25.02381,"lon":121.55302,"exits":[{"name":"出口（和平東路3段與基隆路2段交叉口）","lat":25.023852,"lon":121.552737}]},{"system":"北捷","line":"文湖線","name":"科技大樓","lat":25.02612,"lon":121.543462,"exits":[{"name":"出口（近復興南路2段與和平東路2段交叉口）","lat":25.026154,"lon":121.543636}]},{"system":"北捷","line":"文湖線","name":"大安","lat":25.033311,"lon":121.54237,"exits":[{"name":"出口1（信義路3段147-1號、近147巷口、近台北農會信義大樓）","lat":25.033619,"lon":121.541982},{"name":"出口2（信義路3段145號、師大附中旁）","lat":25.033667,"lon":121.541763},{"name":"出口3（信義路3段180號、近166巷口）","lat":25.033241,"lon":121.54233},{"name":"出口4（信義路4段2號與復興南路2段交叉口）","lat":25.033172,"lon":121.544012},{"name":"出口5（信義路4段與復興南路2段交叉、近信義路4段30巷8弄口）","lat":25.032867,"lon":121.54386},{"name":"出口6（復興南路1段317號、美侖大飯店旁）","lat":25.034137,"lon":121.5438}]},{"system":"北捷","line":"文湖線","name":"忠孝復興","lat":25.041104,"lon":121.543703,"exits":[{"name":"出口1（忠孝東路3段291號與安東街交叉口）","lat":25.041797,"lon":121.543143},{"name":"出口2（忠孝東路3段與復興南路1段交叉口，近SOGO百貨復興館）","lat":25.041458,"lon":121.543479},{"name":"出口3（忠孝東路4段52號、SOGO百貨忠孝館對面）","lat":25.041467,"lon":121.544806},{"name":"出口4（忠孝東路4段47號、近SOGO百貨忠孝館）","lat":25.041772,"lon":121.54506},{"name":"出口5（復興南路1段153號）","lat":25.041907,"lon":121.543948}]},{"system":"北捷","line":"文湖線","name":"南京復興","lat":25.052044,"lon":121.544303,"exits":[{"name":"出口1（遼寧街與遼寧街155巷口）","lat":25.052709,"lon":121.542323},{"name":"出口2（南京東路3段與遼寧街口西南隅）","lat":25.051748,"lon":121.541863},{"name":"出口3（南京東路3段與復興北路口西南隅、近南京東路3段194巷）","lat":25.051719,"lon":121.543237},{"name":"出口4（南京東路3段與復興北路口西南隅、近南京東路3段216巷）","lat":25.051719,"lon":121.543237},{"name":"出口5（南京東路3段與復興北路口東南隅、近南京東路3段256巷）","lat":25.051687,"lon":121.544594},{"name":"出口6（南京東路3段(北側)、近兄弟飯店）","lat":25.052057,"lon":121.544908},{"name":"出口7（南京東路3段與復興北路口東北隅(臨慶城街)、兄弟飯店旁）","lat":25.052252,"lon":121.544371},{"name":"出口8（南京東路3段與復興北路口西北隅）","lat":25.052018,"lon":121.543819}]},{"system":"北捷","line":"文湖線","name":"中山國中","lat":25.06085,"lon":121.544215,"exits":[{"name":"出口（近民權東路3段與復興北路交叉口）","lat":25.060889,"lon":121.544031}]},{"system":"北捷","line":"文湖線","name":"松山機場","lat":25.063111,"lon":121.55162,"exits":[{"name":"出口1（松山機場東側）","lat":25.063631,"lon":121.552043},{"name":"出口2（松山機場西側）","lat":25.063535,"lon":121.550987},{"name":"出口3（松山機場正前方約40公尺）","lat":25.063006,"lon":121.551717}]},{"system":"北捷","line":"文湖線","name":"大直","lat":25.07943,"lon":121.54679,"exits":[{"name":"出口1（大直街(大直婦女中心)）","lat":25.080361,"lon":121.546926},{"name":"出口2（北安路與大直街交叉口）","lat":25.079584,"lon":121.546823},{"name":"出口3（北安路與大直街交叉口(臨海基會)）","lat":25.07931,"lon":121.546901}]},{"system":"北捷","line":"文湖線","name":"劍南路","lat":25.08483,"lon":121.555582,"exits":[{"name":"出口1（北安路811巷）","lat":25.085174,"lon":121.555226},{"name":"出口2（北安路798號）","lat":25.084754,"lon":121.555097},{"name":"出口3（北安路798號）","lat":25.084484,"lon":121.556098}]},{"system":"北捷","line":"文湖線","name":"西湖","lat":25.08216,"lon":121.567227,"exits":[{"name":"出口1（內湖路1段(西湖市場旁)）","lat":25.082339,"lon":121.566647},{"name":"出口2（內湖路1段(臨基湖路)）","lat":25.082023,"lon":121.567141}]},{"system":"北捷","line":"文湖線","name":"港墘","lat":25.08007,"lon":121.57516,"exits":[{"name":"出口1（臨內湖路1段667巷）","lat":25.080152,"lon":121.57556},{"name":"出口2（內湖路1段(臨內湖高工)）","lat":25.080065,"lon":121.574704}]},{"system":"北捷","line":"文湖線","name":"文德","lat":25.078567,"lon":121.584973,"exits":[{"name":"出口1（文德路(內湖高中對面)）","lat":25.078832,"lon":121.585713},{"name":"出口2（文德路(內湖高中旁)）","lat":25.078408,"lon":121.58447}]},{"system":"北捷","line":"文湖線","name":"內湖","lat":25.083675,"lon":121.594363,"exits":[{"name":"出口1（臨成功路4段182巷）","lat":25.083745,"lon":121.594266},{"name":"出口2（臨成功路4段167巷）","lat":25.083636,"lon":121.594612}]},{"system":"北捷","line":"文湖線","name":"大湖公園","lat":25.083805,"lon":121.602214,"exits":[{"name":"出口1（成功路5段(大湖山莊街)）","lat":25.083894,"lon":121.602377},{"name":"出口2（成功路5段(大湖公園)）","lat":25.083675,"lon":121.60221}]},{"system":"北捷","line":"文湖線","name":"葫洲","lat":25.07271,"lon":121.607146,"exits":[{"name":"出口1（康寧路3段39號旁）","lat":25.07251,"lon":121.608068},{"name":"出口2（康寧路3段16巷側）","lat":25.072534,"lon":121.607197}]},{"system":"北捷","line":"文湖線","name":"東湖","lat":25.067455,"lon":121.611535,"exits":[{"name":"出口1（康寧路3段(臨康寧公園)）","lat":25.067202,"lon":121.610979},{"name":"出口2（康寧路3段(臨南湖高中)）","lat":25.067111,"lon":121.611239},{"name":"出口3（康寧路3段(臨安康公園)）","lat":25.067053,"lon":121.611724}]},{"system":"北捷","line":"文湖線","name":"南港軟體園區","lat":25.059946,"lon":121.615908,"exits":[{"name":"出口1（臨經貿二路185巷）","lat":25.060373,"lon":121.615875},{"name":"出口2（臨經貿二路185巷）","lat":25.059883,"lon":121.616091}]},{"system":"北捷","line":"文湖線","name":"南港展覽館","lat":25.054919,"lon":121.616861,"exits":[{"name":"出口1（經貿二路、南港展覽館旁）","lat":25.055784,"lon":121.617074},{"name":"出口2（南港路1段32號與經貿二路交叉口）","lat":25.055308,"lon":121.616984},{"name":"出口2A（南港路1段與經貿二路交叉口）","lat":25.05524,"lon":121.617043},{"name":"出口3（南港路1段與經貿一路交叉口）","lat":25.055123,"lon":121.618239},{"name":"出口4（經貿一路、南港展覽館旁）","lat":25.055377,"lon":121.618286},{"name":"出口5（南港路1段與研究院路1段交叉口）","lat":25.054917,"lon":121.616861},{"name":"出口6（南港路1段與經貿一路交叉口）","lat":25.054739,"lon":121.618183},{"name":"出口7（富康街1巷16弄、近誠正國中）","lat":25.054035,"lon":121.618148}]},{"system":"北捷","line":"松山新店線","name":"新店","lat":24.958181,"lon":121.5377,"exits":[{"name":"出口（北新路1段與北宜路1段交叉口）","lat":24.958212,"lon":121.53773}]},{"system":"北捷","line":"松山新店線","name":"新店區公所","lat":24.96744,"lon":121.5413,"exits":[{"name":"出口1（北新路1段295號與中華路交叉口）","lat":24.967393,"lon":121.541124},{"name":"出口2（北新路1段與北新路88巷交叉口）","lat":24.967986,"lon":121.541845}]},{"system":"北捷","line":"松山新店線","name":"七張","lat":24.975036,"lon":121.543129,"exits":[{"name":"出口1（北新路2段150號）","lat":24.975025,"lon":121.543068},{"name":"出口2（北新路2段、鄰近明德路口、近新店郵局）","lat":24.97691,"lon":121.542641}]},{"system":"北捷","line":"松山新店線","name":"大坪林","lat":24.98272,"lon":121.54134,"exits":[{"name":"出口1（民權路27號、北新路三段與民權路路口）","lat":24.982754,"lon":121.540874},{"name":"出口2（北新路3段142巷口）","lat":24.982051,"lon":121.541619},{"name":"出口3（北新路3段190號、北新路三段與民權路路口、鄰近消防署）","lat":24.983165,"lon":121.541602},{"name":"出口4（北新路3段200號、鄰近景美橋）","lat":24.983539,"lon":121.541405},{"name":"出口5（中興路三段與民權路路口西南隅）","lat":24.982775,"lon":121.543136}]},{"system":"北捷","line":"松山新店線","name":"景美","lat":24.992824,"lon":121.540697,"exits":[{"name":"出口1（羅斯福路6段401巷口、景美郵局旁）","lat":24.992133,"lon":121.540693},{"name":"出口2（景中街1號與景美街交叉口、文山二分局斜對面）","lat":24.993069,"lon":121.541517},{"name":"出口3（羅斯福路6段218號與景福街交叉口、臺灣銀行旁）","lat":24.992744,"lon":121.540546}]},{"system":"北捷","line":"松山新店線","name":"萬隆","lat":25.001978,"lon":121.539008,"exits":[{"name":"出口1（羅斯福路5段238號）","lat":25.001367,"lon":121.538896},{"name":"出口2（羅斯福路5段245號）","lat":25.001435,"lon":121.539434},{"name":"出口3（羅斯福路5段215號）","lat":25.002215,"lon":121.539195},{"name":"出口4（羅斯福路5段214號）","lat":25.002676,"lon":121.538572}]},{"system":"北捷","line":"松山新店線","name":"公館","lat":25.014781,"lon":121.534358,"exits":[{"name":"出口1（羅斯福路4段74號）","lat":25.01442,"lon":121.53435},{"name":"出口2（羅斯福路4段舟山路口）","lat":25.014718,"lon":121.534721},{"name":"出口3（羅斯福路4段台灣大學）","lat":25.015421,"lon":121.534025},{"name":"出口4（羅斯福路4段44號）","lat":25.015148,"lon":121.533623}]},{"system":"北捷","line":"松山新店線","name":"台電大樓","lat":25.020733,"lon":121.528143,"exits":[{"name":"出口1（辛亥路1段、羅斯福路3段142巷口）","lat":25.01962,"lon":121.528577},{"name":"出口2（羅斯福路3段與辛亥路1段交叉口、古亭國小旁）","lat":25.020192,"lon":121.529093},{"name":"出口3（羅斯福路3段177號）","lat":25.021245,"lon":121.527902},{"name":"出口4（羅斯福路3段100號、師大路130巷口）","lat":25.021018,"lon":121.527297},{"name":"出口5（羅斯福路3段126號）","lat":25.020758,"lon":121.527739}]},{"system":"北捷","line":"松山新店線","name":"古亭","lat":25.026373,"lon":121.522868,"exits":[{"name":"出口1（羅斯福路 2 段 136 號）","lat":25.025976,"lon":121.522973},{"name":"出口2（羅斯福路 2 段 168 號）","lat":25.025502,"lon":121.523353},{"name":"出口3（羅斯福路 2 段 79 號）","lat":25.026078,"lon":121.523353},{"name":"出口4（羅斯福路 2 段 69 號）","lat":25.026547,"lon":121.523037},{"name":"出口5（和平東路 1 段 17 號）","lat":25.027231,"lon":121.522731},{"name":"出口6（羅斯福路 2 段 43 號）","lat":25.027537,"lon":121.522297},{"name":"出口7（羅斯福路 2 段 50 號、近郵政醫院、婦幼醫院）","lat":25.02742,"lon":121.521937},{"name":"出口8（和平西路 1 段 60 號）","lat":25.027114,"lon":121.521828},{"name":"出口9（羅斯福路 2 段 100 號）","lat":25.026798,"lon":121.522404}]},{"system":"北捷","line":"松山新店線","name":"中正紀念堂","lat":25.032767,"lon":121.518273,"exits":[{"name":"出口1（羅斯福路1段、近勞保局）","lat":25.033034,"lon":121.517764},{"name":"出口2（羅斯福路1段8之1號、近南門市場、中正區公所）","lat":25.032406,"lon":121.518261},{"name":"出口3（羅斯福路1段、近金華街口）","lat":25.032281,"lon":121.519},{"name":"出口4（羅斯福路1段7號）","lat":25.033525,"lon":121.51796},{"name":"出口5（愛國東路、中山南路口、近中正紀念堂）","lat":25.035149,"lon":121.517125},{"name":"出口6（愛國西路、中山南路口、市立大學附設小學、國家圖書館）","lat":25.03588,"lon":121.516543},{"name":"出口7（愛國西路2號、 近財政部財務大樓）","lat":25.034565,"lon":121.515983}]},{"system":"北捷","line":"松山新店線","name":"小南門","lat":25.03531,"lon":121.511097,"exits":[{"name":"出口1（愛國西路、臺北市後勤指揮部旁）","lat":25.036434,"lon":121.509752},{"name":"出口2（愛國西路30號）","lat":25.035736,"lon":121.509865},{"name":"出口3（愛國西路、博愛路口、近植物園）","lat":25.035309,"lon":121.510988},{"name":"出口4（愛國西路22號、近臺灣菸酒公司）","lat":25.035226,"lon":121.511455}]},{"system":"北捷","line":"松山新店線","name":"西門","lat":25.042274,"lon":121.508511,"exits":[{"name":"出口1（漢中街、成都路口、近西門紅樓）","lat":25.042137,"lon":121.507566},{"name":"出口2（中華路1段59號、近台北市憲兵隊）","lat":25.041545,"lon":121.508435},{"name":"出口3（中華路1段、寶慶路口）","lat":25.041789,"lon":121.508888},{"name":"出口4（中華路1段、衡陽路口）","lat":25.042203,"lon":121.509006},{"name":"出口5（中華路1段、秀山街口）","lat":25.042935,"lon":121.508789},{"name":"出口6（漢中街、成都路口）","lat":25.042573,"lon":121.507602}]},{"system":"北捷","line":"松山新店線","name":"北門","lat":25.049554,"lon":121.510184,"exits":[{"name":"出口1（塔城街與忠孝西路2段路口西北隅（於塔城街上））","lat":25.048861,"lon":121.509986},{"name":"出口2（塔城街東側）","lat":25.049408,"lon":121.510589},{"name":"出口3（塔城街與鄭州路口西南隅（於鄭州路上））","lat":25.049943,"lon":121.510227}]},{"system":"北捷","line":"松山新店線","name":"中山","lat":25.052621,"lon":121.520364,"exits":[{"name":"出口1（南京西路16號）","lat":25.052414,"lon":121.520303},{"name":"出口2（南京西路12號旁、近中山北路1段）","lat":25.052382,"lon":121.521063},{"name":"出口3（南京西路11號旁、近中山北路2段）","lat":25.052611,"lon":121.521154},{"name":"出口4（南京西路27號旁）","lat":25.052858,"lon":121.520306},{"name":"出口5（南京西路55號、近南京西路與赤峰街路口東北隅）","lat":25.053037,"lon":121.519329},{"name":"出口6（南京西路與赤峰街路口東南隅，南京西路64巷旁）","lat":25.052833,"lon":121.519007}]},{"system":"北捷","line":"松山新店線","name":"松江南京","lat":25.052693,"lon":121.53285,"exits":[{"name":"出口1（松江路與南京東路口西南隅（於南京東路上））","lat":25.051842,"lon":121.532388},{"name":"出口2（松江路與南京東路口東南隅（於松江路上）、松江路108巷旁）","lat":25.051323,"lon":121.532721},{"name":"出口3（松江路與南京東路口西南隅（於松江路上）、近松江公園）","lat":25.051103,"lon":121.532723},{"name":"出口4（松江路與南京東路口東南隅（於松江路上））","lat":25.051624,"lon":121.53324},{"name":"出口5（松江路與南京東路口東南隅（於南京東路上））","lat":25.051882,"lon":121.534081},{"name":"出口6（松江路與南京東路口東北隅（於南京東路上））","lat":25.052192,"lon":121.533736},{"name":"出口7（松江路與南京東路口東北隅（於松江路上）、近四平街）","lat":25.05247,"lon":121.533195},{"name":"出口8（松江路與南京東路口西北隅（於松江路上））","lat":25.052785,"lon":121.532708}]},{"system":"北捷","line":"松山新店線","name":"南京復興","lat":25.052044,"lon":121.544303,"exits":[{"name":"出口1（遼寧街與遼寧街155巷口）","lat":25.052709,"lon":121.542323},{"name":"出口2（南京東路3段與遼寧街口西南隅）","lat":25.051748,"lon":121.541863},{"name":"出口3（南京東路3段與復興北路口西南隅、近南京東路3段194巷）","lat":25.051719,"lon":121.543237},{"name":"出口4（南京東路3段與復興北路口西南隅、近南京東路3段216巷）","lat":25.051719,"lon":121.543237},{"name":"出口5（南京東路3段與復興北路口東南隅、近南京東路3段256巷）","lat":25.051686,"lon":121.544502},{"name":"出口6（南京東路3段(北側)、近兄弟飯店）","lat":25.052057,"lon":121.544908},{"name":"出口7（南京東路3段與復興北路口東北隅(臨慶城街)、兄弟飯店旁）","lat":25.052487,"lon":121.544592},{"name":"出口8（南京東路3段與復興北路口西北隅）","lat":25.052017,"lon":121.543668}]},{"system":"北捷","line":"松山新店線","name":"台北小巨蛋","lat":25.05152,"lon":121.552549,"exits":[{"name":"出口1（南京東路4段(北側)、近南京東路4段53巷）","lat":25.051836,"lon":121.55153},{"name":"出口2（南京東路4段(南側)、近台北小巨蛋）","lat":25.051571,"lon":121.550715},{"name":"出口3（南京東路4段與北寧路口西南隅、近臺北體育館）","lat":25.05152,"lon":121.552549},{"name":"出口4（南京東路4段與北寧路口東南隅）","lat":25.051498,"lon":121.553021},{"name":"出口5（南京東路4段與健康路口西北隅）","lat":25.051838,"lon":121.552069}]},{"system":"北捷","line":"松山新店線","name":"南京三民","lat":25.051588,"lon":121.56471,"exits":[{"name":"出口1（南京東路5段與三民路口西北隅）","lat":25.051678,"lon":121.563199},{"name":"出口2（南京東路5段與三民路口西南隅）","lat":25.051215,"lon":121.563073},{"name":"出口3（南京東路5段與三民路口東南隅）","lat":25.051262,"lon":121.564414},{"name":"出口4（南京東路5段、近南京東路與三民路口東北隅）","lat":25.051588,"lon":121.56471}]},{"system":"北捷","line":"松山新店線","name":"松山","lat":25.050118,"lon":121.577706,"exits":[{"name":"出口1（八德路4段與松山路口西北隅、近饒河街觀光夜市）","lat":25.050171,"lon":121.577022},{"name":"出口2（八德路4段北側、近松山市場）","lat":25.050171,"lon":121.576244},{"name":"出口3（八德路4段與松山路口西南隅、近松山區行政中心）","lat":25.049939,"lon":121.577533},{"name":"出口4（八德路4段與松山路口東南隅、近五分埔商圈）","lat":25.049799,"lon":121.577971},{"name":"出口5（八德路4段與松山路口東北隅、近松山國小）","lat":25.050497,"lon":121.577965}]},{"system":"北捷","line":"松山新店線","name":"小碧潭","lat":24.97188,"lon":121.53058,"exits":[{"name":"出口1（環河路與中央路交叉口）","lat":24.971684,"lon":121.530311},{"name":"出口2（中央路與中央三街交叉口）","lat":24.973176,"lon":121.530137}]},{"system":"北捷","line":"中和新蘆線","name":"南勢角","lat":24.990065,"lon":121.509237,"exits":[{"name":"出口1（捷運路18號、近南山路399巷）","lat":24.990694,"lon":121.507773},{"name":"出口2（捷運路16號）","lat":24.990288,"lon":121.508593},{"name":"出口3（捷運路12號）","lat":24.990152,"lon":121.508906},{"name":"出口4（捷運路6號、近興南路1段）","lat":24.989678,"lon":121.509947}]},{"system":"北捷","line":"中和新蘆線","name":"景安","lat":24.99392,"lon":121.505114,"exits":[{"name":"出口（景平路486號、近景平路、景安路口）","lat":24.993731,"lon":121.504632}]},{"system":"北捷","line":"中和新蘆線","name":"永安市場","lat":25.002895,"lon":121.511225,"exits":[{"name":"出口（中和路388號）","lat":25.002375,"lon":121.510962}]},{"system":"北捷","line":"中和新蘆線","name":"頂溪","lat":25.01343,"lon":121.515412,"exits":[{"name":"出口1（永和路2段168號）","lat":25.012895,"lon":121.515414},{"name":"出口2（永和路2段233號）","lat":25.014222,"lon":121.515446}]},{"system":"北捷","line":"中和新蘆線","name":"古亭","lat":25.026373,"lon":121.522868,"exits":[{"name":"出口1（羅斯福路 2 段 136 號）","lat":25.025976,"lon":121.522973},{"name":"出口2（羅斯福路 2 段 168 號）","lat":25.025502,"lon":121.523353},{"name":"出口3（羅斯福路 2 段 79 號）","lat":25.026078,"lon":121.523353},{"name":"出口4（羅斯福路 2 段 69 號）","lat":25.026547,"lon":121.523037},{"name":"出口5（和平東路 1 段 17 號）","lat":25.027231,"lon":121.522731},{"name":"出口6（羅斯福路 2 段 43 號）","lat":25.027537,"lon":121.522297},{"name":"出口7（羅斯福路 2 段 50 號、近郵政醫院、婦幼醫院）","lat":25.02742,"lon":121.521937},{"name":"出口8（和平西路 1 段 60 號）","lat":25.027114,"lon":121.521828},{"name":"出口9（羅斯福路 2 段 100 號）","lat":25.026798,"lon":121.522404}]},{"system":"北捷","line":"中和新蘆線","name":"東門","lat":25.033894,"lon":121.528766,"exits":[{"name":"出口1（信義路2段、近臨沂街口）","lat":25.034157,"lon":121.527994},{"name":"出口2（信義路2段與金山南路1段路口）","lat":25.03422,"lon":121.527565},{"name":"出口3（信義路2段114巷口）","lat":25.033676,"lon":121.527854},{"name":"出口4（信義路2段148巷口、近淡江大學臺北校區）","lat":25.033646,"lon":121.528879},{"name":"出口5（信義路2段166號、近永康公園）","lat":25.033564,"lon":121.529506},{"name":"出口6（信義路2段、近連雲街口）","lat":25.033924,"lon":121.529957},{"name":"出口7（近信義路2段191號）","lat":25.033962,"lon":121.529678},{"name":"出口8（信義路2段163號、東門郵局旁）","lat":25.034074,"lon":121.528965}]},{"system":"北捷","line":"中和新蘆線","name":"忠孝新生","lat":25.042383,"lon":121.532886,"exits":[{"name":"出口1（忠孝東路2段101號、近忠孝國小）","lat":25.042784,"lon":121.531829},{"name":"出口2（忠孝東路2段134巷、近忠孝公園）","lat":25.042103,"lon":121.532065},{"name":"出口3（忠孝東路3段10巷）","lat":25.041783,"lon":121.53368},{"name":"出口4（忠孝東路3段與新生南路1段交叉口、近台北科技大學）","lat":25.042458,"lon":121.533213},{"name":"出口5（新生南路1段56巷口，近濟南路）","lat":25.041214,"lon":121.532232},{"name":"出口6（新生南路1段、濟南路口）","lat":25.040791,"lon":121.533068},{"name":"出口7（新生南路1段、忠孝東路3段口）","lat":25.041729,"lon":121.533068}]},{"system":"北捷","line":"中和新蘆線","name":"松江南京","lat":25.052693,"lon":121.53285,"exits":[{"name":"出口1（松江路與南京東路口西南隅（於南京東路上））","lat":25.051842,"lon":121.532388},{"name":"出口2（松江路與南京東路口東南隅（於松江路上）、松江路108巷旁）","lat":25.051323,"lon":121.532721},{"name":"出口3（松江路與南京東路口西南隅（於松江路上）、近松江公園）","lat":25.051103,"lon":121.532723},{"name":"出口4（松江路與南京東路口東南隅（於松江路上））","lat":25.051624,"lon":121.53324},{"name":"出口5（松江路與南京東路口東南隅（於南京東路上））","lat":25.051882,"lon":121.534081},{"name":"出口6（松江路與南京東路口東北隅（於南京東路上））","lat":25.052192,"lon":121.533736},{"name":"出口7（松江路與南京東路口東北隅（於松江路上）、近四平街）","lat":25.05247,"lon":121.533195},{"name":"出口8（松江路與南京東路口西北隅（於松江路上））","lat":25.052785,"lon":121.532708}]},{"system":"北捷","line":"中和新蘆線","name":"行天宮","lat":25.05924,"lon":121.53315,"exits":[{"name":"出口1（松江路218號）","lat":25.058316,"lon":121.533004},{"name":"出口2（松江路235巷口）","lat":25.058792,"lon":121.533342},{"name":"出口3（松江路273號、近錦州街口）","lat":25.059868,"lon":121.533393},{"name":"出口4（松江路318號、近錦州街口）","lat":25.060479,"lon":121.532873}]},{"system":"北捷","line":"中和新蘆線","name":"中山國小","lat":25.062665,"lon":121.526609,"exits":[{"name":"出口1（民權東路1段、林森北路口，近中山國小）","lat":25.06284,"lon":121.526095},{"name":"出口2（民權東路1段、林森北路口，近新興國中）","lat":25.062461,"lon":121.526148},{"name":"出口3（民權東路1段、新生北路2段口，近新興國中）","lat":25.062476,"lon":121.527114},{"name":"出口4（民權東路1段、新生北路3段口，近中山國小）","lat":25.062835,"lon":121.526835}]},{"system":"北捷","line":"中和新蘆線","name":"民權西路","lat":25.06235,"lon":121.519585,"exits":[{"name":"出口1（民權西路72號）","lat":25.062641,"lon":121.519454},{"name":"出口2（成淵高中後方）","lat":25.061865,"lon":121.519611},{"name":"出口3（天祥路16巷口）","lat":25.061704,"lon":121.51983},{"name":"出口4（天祥路48巷35號對面）","lat":25.061936,"lon":121.519867},{"name":"出口5（承德路3段、撫順街口）","lat":25.063122,"lon":121.518558},{"name":"出口6（承德路2段、民權西路口，近台灣銀行）","lat":25.062693,"lon":121.51853},{"name":"出口7（民權西路58、60號前）","lat":25.06267,"lon":121.520092},{"name":"出口8（民權西路、天祥路口，近民權西路48號）","lat":25.06266,"lon":121.520602},{"name":"出口9（民權西路、天祥路口，近民權西路53號）","lat":25.063027,"lon":121.520744},{"name":"出口10（民權西路67、69號前）","lat":25.063063,"lon":121.519791}]},{"system":"北捷","line":"中和新蘆線","name":"大橋頭","lat":25.06322,"lon":121.513003,"exits":[{"name":"出口1（民權西路225巷口）","lat":25.06318,"lon":121.512319},{"name":"出口1A（民權西路、延平北路3段口）","lat":25.063366,"lon":121.511598},{"name":"出口2（民權西路、重慶北路3段口）","lat":25.063195,"lon":121.513258},{"name":"出口3（重慶北路3段、大橋國小旁）","lat":25.063739,"lon":121.51344}]},{"system":"北捷","line":"中和新蘆線","name":"台北橋","lat":25.063075,"lon":121.500575,"exits":[{"name":"出口（重新路1段108號）","lat":25.062966,"lon":121.500281}]},{"system":"北捷","line":"中和新蘆線","name":"菜寮","lat":25.05987,"lon":121.491512,"exits":[{"name":"出口1（重新路3段115巷旁、近三重簡易庭）","lat":25.05971,"lon":121.490673},{"name":"出口2（重新路3段150號、近光明路）","lat":25.059287,"lon":121.491106},{"name":"出口3（重新路3段、近新北大道1段）","lat":25.060556,"lon":121.492111}]},{"system":"北捷","line":"中和新蘆線","name":"三重","lat":25.05571,"lon":121.48422,"exits":[{"name":"出口1（捷運路36號、近疏洪東路1段）","lat":25.055264,"lon":121.48318},{"name":"出口2（捷運路、近捷運路22巷口）","lat":25.055524,"lon":121.484513},{"name":"出口3（捷運路、近捷運路19巷口）","lat":25.056101,"lon":121.484933}]},{"system":"北捷","line":"中和新蘆線","name":"先嗇宮","lat":25.04632,"lon":121.47165,"exits":[{"name":"出口1（重新路5段515號、近光復路1段）","lat":25.046497,"lon":121.471319},{"name":"出口2（重新路5段、近中興南街）","lat":25.046094,"lon":121.471372},{"name":"出口3（重新路5段、近光復路1段路口）","lat":25.046239,"lon":121.471801}]},{"system":"北捷","line":"中和新蘆線","name":"頭前庄","lat":25.039862,"lon":121.460479,"exits":[{"name":"出口1（思源路20號、近中正路口）","lat":25.039586,"lon":121.460798},{"name":"出口2（中正路81巷口、近大漢橋）","lat":25.039068,"lon":121.460931},{"name":"出口3（中正路、近中正路61巷）","lat":25.039853,"lon":121.462247},{"name":"出口4（中正路、近中正路56巷）","lat":25.040334,"lon":121.462321}]},{"system":"北捷","line":"中和新蘆線","name":"新莊","lat":25.03608,"lon":121.45218,"exits":[{"name":"出口1（中正路138號、近中華路1段、新莊區衛生所旁）","lat":25.036314,"lon":121.452461},{"name":"出口2（中正路、近新莊國中校門旁）","lat":25.036014,"lon":121.4525}]},{"system":"北捷","line":"中和新蘆線","name":"輔大","lat":25.03279,"lon":121.435735,"exits":[{"name":"出口1（中正路510之1號、近輔大校門）","lat":25.032932,"lon":121.435264},{"name":"出口2（福營路、近建國一路、福營派出所）","lat":25.032315,"lon":121.435277},{"name":"出口3（中正路、中油加油站對面）","lat":25.032776,"lon":121.436541},{"name":"出口4（中正路、中油加油站旁）","lat":25.033016,"lon":121.436534}]},{"system":"北捷","line":"中和新蘆線","name":"丹鳳","lat":25.029073,"lon":121.422422,"exits":[{"name":"出口1（中正路624之1號）","lat":25.028962,"lon":121.422182},{"name":"出口2（中正路、近民安路口）","lat":25.028742,"lon":121.422615}]},{"system":"北捷","line":"中和新蘆線","name":"迴龍","lat":25.022107,"lon":121.411757,"exits":[{"name":"出口1（中正路758號、近樂生療養院）","lat":25.021829,"lon":121.411195},{"name":"出口2（中正路、近中正路929巷）","lat":25.021032,"lon":121.41094},{"name":"出口3（中正路、近中正路746巷）","lat":25.022479,"lon":121.412455}]},{"system":"北捷","line":"中和新蘆線","name":"三重國小","lat":25.070275,"lon":121.49701,"exits":[{"name":"出口（三和路3段、仁愛街口，近三重國小）","lat":25.070668,"lon":121.496785}]},{"system":"北捷","line":"中和新蘆線","name":"三和國中","lat":25.076794,"lon":121.486455,"exits":[{"name":"出口1（三和路4段218巷口，近三和國中正門）","lat":25.076586,"lon":121.486398},{"name":"出口2（三和路4段107號）","lat":25.076984,"lon":121.486484}]},{"system":"北捷","line":"中和新蘆線","name":"徐匯中學","lat":25.080485,"lon":121.479945,"exits":[{"name":"出口1（中山一路3號，近徐匯中學）","lat":25.080303,"lon":121.47988},{"name":"出口2（三和路4段、永安北路口）","lat":25.080332,"lon":121.480583}]},{"system":"北捷","line":"中和新蘆線","name":"三民高中","lat":25.085425,"lon":121.473365,"exits":[{"name":"出口1（三民路、復興路口，近三民停車場）","lat":25.085494,"lon":121.472542},{"name":"出口2（三民路、復興路口，近三民高中）","lat":25.085791,"lon":121.473739}]},{"system":"北捷","line":"中和新蘆線","name":"蘆洲","lat":25.09152,"lon":121.46471,"exits":[{"name":"出口1（三民路386號，近中正路口）","lat":25.091327,"lon":121.464733},{"name":"出口2（捷運廣場）","lat":25.091684,"lon":121.46489},{"name":"出口3（三民路、中正路口，近中正路側）","lat":25.09187,"lon":121.464262}]},{"system":"北捷","line":"淡水信義線","name":"廣慈/奉天宮","lat":25.037488,"lon":121.582475,"exits":[{"name":"出口1（福德街86號，福德街派出所旁）","lat":25.037434,"lon":121.581772},{"name":"出口2（大道路116號，廣慈衛福大樓）","lat":25.038349,"lon":121.583362}]},{"system":"北捷","line":"淡水信義線","name":"象山","lat":25.032871,"lon":121.570029,"exits":[{"name":"出口1（信義路5段與松勇路口）","lat":25.033025,"lon":121.569394},{"name":"出口2（信義路5段150巷口、近中強公園、信義快速道路）","lat":25.050402,"lon":121.592825},{"name":"出口3（信義路5段、近91巷、信義快速道路）","lat":25.03302,"lon":121.570408}]},{"system":"北捷","line":"淡水信義線","name":"台北101/世貿","lat":25.032953,"lon":121.563401,"exits":[{"name":"出口1（信義路5段與莊敬路口、世貿一館旁）","lat":25.033107,"lon":121.561671},{"name":"出口2（信義路5段與莊敬路口、世貿一館對面）","lat":25.033259,"lon":121.562324},{"name":"出口3（信義路5段20號）","lat":25.032742,"lon":121.563646},{"name":"出口4（信義路5段7號B1、台北101B1廣場）","lat":25.033267,"lon":121.564272},{"name":"出口5（信義路5段與市府路口、世貿一館旁）","lat":25.033102,"lon":121.563292}]},{"system":"北捷","line":"淡水信義線","name":"信義安和","lat":25.03331,"lon":121.55265,"exits":[{"name":"出口1（信義路4段與安和路1段路口）","lat":25.033377,"lon":121.552602},{"name":"出口2（信義路4段與安和路2段路口、安和路派出所前）","lat":25.033032,"lon":121.552332},{"name":"出口2A（信義路4段與安和路2段路口）","lat":25.03284,"lon":121.552582},{"name":"出口3（信義路4段236號與通安街口）","lat":25.033022,"lon":121.553282},{"name":"出口4（信義路4段248號與通安街口）","lat":25.033027,"lon":121.553507},{"name":"出口5（信義路4段239巷口）","lat":25.033326,"lon":121.553526}]},{"system":"北捷","line":"淡水信義線","name":"大安","lat":25.033311,"lon":121.54237,"exits":[{"name":"出口1（信義路3段147-1號、近147巷口、近台北農會信義大樓）","lat":25.033619,"lon":121.541982},{"name":"出口2（信義路3段145號、師大附中旁）","lat":25.033667,"lon":121.541763},{"name":"出口3（信義路3段180號、近166巷口）","lat":25.033241,"lon":121.54233},{"name":"出口4（信義路4段2號與復興南路2段交叉口）","lat":25.033172,"lon":121.544012},{"name":"出口5（信義路4段與復興南路2段交叉、近信義路4段30巷8弄口）","lat":25.032867,"lon":121.54386},{"name":"出口6（復興南路1段317號、美侖大飯店旁）","lat":25.034137,"lon":121.5438}]},{"system":"北捷","line":"淡水信義線","name":"大安森林公園","lat":25.033225,"lon":121.536151,"exits":[{"name":"出口1（信義路3段、信義路3段31巷口）","lat":25.033853,"lon":121.534446},{"name":"出口2（信義路3段、近新生南路2段）","lat":25.033391,"lon":121.534487},{"name":"出口3（信義路3段、西側光塔）","lat":25.033396,"lon":121.534882},{"name":"出口4（信義路3段、東側光塔）","lat":25.033391,"lon":121.535292},{"name":"出口5（信義路3段、近建國南路2段）","lat":25.033369,"lon":121.535989},{"name":"出口6（信義路3段、仁愛路3段24巷口、近經濟部產業發展署）","lat":25.033894,"lon":121.536034}]},{"system":"北捷","line":"淡水信義線","name":"東門","lat":25.033894,"lon":121.528766,"exits":[{"name":"出口1（信義路2段、近臨沂街口）","lat":25.034157,"lon":121.527994},{"name":"出口2（信義路2段與金山南路1段路口）","lat":25.03422,"lon":121.527565},{"name":"出口3（信義路2段114巷口）","lat":25.033676,"lon":121.527854},{"name":"出口4（信義路2段148巷口、近淡江大學臺北校區）","lat":25.033646,"lon":121.528879},{"name":"出口5（信義路2段166號、近永康公園）","lat":25.033564,"lon":121.529506},{"name":"出口6（信義路2段、近連雲街口）","lat":25.033924,"lon":121.529957},{"name":"出口7（近信義路2段191號）","lat":25.033962,"lon":121.529678},{"name":"出口8（信義路2段163號、東門郵局旁）","lat":25.034074,"lon":121.528965}]},{"system":"北捷","line":"淡水信義線","name":"中正紀念堂","lat":25.032767,"lon":121.518273,"exits":[{"name":"出口1（羅斯福路1段、近勞保局）","lat":25.033034,"lon":121.517764},{"name":"出口2（羅斯福路1段8之1號、近南門市場、中正區公所）","lat":25.032406,"lon":121.518261},{"name":"出口3（羅斯福路1段、近金華街口）","lat":25.032281,"lon":121.519},{"name":"出口4（羅斯福路1段7號）","lat":25.033525,"lon":121.51796},{"name":"出口5（愛國東路、中山南路口、近中正紀念堂）","lat":25.035149,"lon":121.517125},{"name":"出口6（愛國西路、中山南路口、市立大學附設小學、國家圖書館）","lat":25.03588,"lon":121.516543},{"name":"出口7（愛國西路2號、 近財政部財務大樓）","lat":25.034565,"lon":121.515983}]},{"system":"北捷","line":"淡水信義線","name":"台大醫院","lat":25.041399,"lon":121.51602,"exits":[{"name":"出口1（公園路52號、近總統府）","lat":25.040913,"lon":121.515731},{"name":"出口2（常德街1號、臺大醫院舊館大門旁）","lat":25.041224,"lon":121.516589},{"name":"出口3（公園路、臺大醫院復健部旁）","lat":25.042808,"lon":121.516632},{"name":"出口4（公園路、近國立台灣博物館）","lat":25.042876,"lon":121.516299}]},{"system":"北捷","line":"淡水信義線","name":"台北車站","lat":25.04631,"lon":121.517415,"exits":[{"name":"台北車站M1（台鐵台北車站北一門旁）","lat":25.048232,"lon":121.518193},{"name":"台北車站M2（市民大道1段209號對面、近國父史蹟紀念館）","lat":25.048159,"lon":121.51908},{"name":"台北車站M3（忠孝西路1段45號）","lat":25.046337,"lon":121.517882},{"name":"台北車站M4（忠孝西路1段38號對面）","lat":25.046485,"lon":121.517345},{"name":"台北車站M5（忠孝西路1段66號對面）","lat":25.046755,"lon":121.516246},{"name":"台北車站M6（忠孝西路1段38號）","lat":25.046234,"lon":121.516787},{"name":"台北車站M7（忠孝西路1段33號）","lat":25.046077,"lon":121.518643},{"name":"台北車站M8（公園路13號）","lat":25.045874,"lon":121.517551}]},{"system":"北捷","line":"淡水信義線","name":"中山","lat":25.052621,"lon":121.520364,"exits":[{"name":"出口1（南京西路16號）","lat":25.052414,"lon":121.520303},{"name":"出口2（南京西路12號旁、近中山北路1段）","lat":25.052382,"lon":121.521063},{"name":"出口3（南京西路11號旁、近中山北路2段）","lat":25.052611,"lon":121.521154},{"name":"出口4（南京西路27號旁）","lat":25.052858,"lon":121.520306},{"name":"出口5（南京西路55號、近南京西路與赤峰街路口東北隅）","lat":25.053037,"lon":121.519329},{"name":"出口6（南京西路與赤峰街路口東南隅，南京西路64巷旁）","lat":25.052833,"lon":121.519007}]},{"system":"北捷","line":"淡水信義線","name":"雙連","lat":25.057575,"lon":121.520685,"exits":[{"name":"出口1（民生西路72號旁）","lat":25.057499,"lon":121.520588},{"name":"出口2（民生西路47號）","lat":25.057825,"lon":121.520615}]},{"system":"北捷","line":"淡水信義線","name":"民權西路","lat":25.06235,"lon":121.519585,"exits":[{"name":"出口1（民權西路72號）","lat":25.062641,"lon":121.519454},{"name":"出口2（成淵高中後方）","lat":25.06187,"lon":121.519613},{"name":"出口3（天祥路16巷口）","lat":25.061704,"lon":121.51983},{"name":"出口4（天祥路48巷35號對面）","lat":25.061936,"lon":121.519867},{"name":"出口5（承德路3段、撫順街口）","lat":25.063122,"lon":121.518558},{"name":"出口6（承德路2段、民權西路口，近台灣銀行）","lat":25.062693,"lon":121.51853},{"name":"出口7（民權西路58、60號前）","lat":25.06267,"lon":121.520092},{"name":"出口8（民權西路、天祥路口，近民權西路48號）","lat":25.06266,"lon":121.520602},{"name":"出口9（民權西路、天祥路口，近民權西路53號）","lat":25.063027,"lon":121.520744},{"name":"出口10（民權西路67、69號前）","lat":25.063063,"lon":121.519791}]},{"system":"北捷","line":"淡水信義線","name":"圓山","lat":25.071409,"lon":121.520074,"exits":[{"name":"出口1（酒泉街與玉門街）","lat":25.070785,"lon":121.520033},{"name":"出口2（庫倫街）","lat":25.071776,"lon":121.520108}]},{"system":"北捷","line":"淡水信義線","name":"劍潭","lat":25.084201,"lon":121.524955,"exits":[{"name":"出口1（中山北路5段65號）","lat":25.08503,"lon":121.525175},{"name":"出口2（基河路22號對面）","lat":25.083273,"lon":121.524751},{"name":"出口3（劍潭路）","lat":25.084467,"lon":121.524978}]},{"system":"北捷","line":"淡水信義線","name":"士林","lat":25.093492,"lon":121.52623,"exits":[{"name":"出口1（中正路247巷旁）","lat":25.094106,"lon":121.525966},{"name":"出口2（福德路1號）","lat":25.092914,"lon":121.526543}]},{"system":"北捷","line":"淡水信義線","name":"芝山","lat":25.102718,"lon":121.522546,"exits":[{"name":"出口1（福國路70號）","lat":25.102046,"lon":121.522636},{"name":"出口2（福華路162巷口對面）","lat":25.103801,"lon":121.522242}]},{"system":"北捷","line":"淡水信義線","name":"明德","lat":25.109815,"lon":121.518785,"exits":[{"name":"出口1（明德路95號、明德國中斜對面）","lat":25.109298,"lon":121.519153},{"name":"出口2（東華街一段378號對面）","lat":25.110008,"lon":121.518728},{"name":"出口3（西安街一段175號對面）","lat":25.109964,"lon":121.518538}]},{"system":"北捷","line":"淡水信義線","name":"石牌","lat":25.114455,"lon":121.515572,"exits":[{"name":"出口1（石牌路1段、2段與東華街、西安街交叉口、近市立石牌國中）","lat":25.114963,"lon":121.515254},{"name":"出口2（西安街1段329號對面）","lat":25.11352,"lon":121.51625}]},{"system":"北捷","line":"淡水信義線","name":"唭哩岸","lat":25.120852,"lon":121.506234,"exits":[{"name":"出口1（西安街2段279號）","lat":25.120843,"lon":121.506192},{"name":"出口2（西安街2段347號）","lat":25.120854,"lon":121.50589}]},{"system":"北捷","line":"淡水信義線","name":"奇岩","lat":25.12547,"lon":121.50114,"exits":[{"name":"出口（北投路1段與三合街2段交叉口）","lat":25.126169,"lon":121.50096}]},{"system":"北捷","line":"淡水信義線","name":"北投","lat":25.131819,"lon":121.498648,"exits":[{"name":"出口1（育仁路與光明路交叉口）","lat":25.132327,"lon":121.498119},{"name":"出口2（近大興街）","lat":25.131025,"lon":121.499194}]},{"system":"北捷","line":"淡水信義線","name":"復興崗","lat":25.137474,"lon":121.485457,"exits":[{"name":"出口1（中央北路3段53巷內）","lat":25.137665,"lon":121.485373},{"name":"出口2（捷運北投機廠）","lat":25.13737,"lon":121.485232}]},{"system":"北捷","line":"淡水信義線","name":"忠義","lat":25.131041,"lon":121.473293,"exits":[{"name":"出口1（中央北路4段301號）","lat":25.131056,"lon":121.473169},{"name":"出口2（近和信醫院）","lat":25.130985,"lon":121.473646}]},{"system":"北捷","line":"淡水信義線","name":"關渡","lat":25.12563,"lon":121.4671,"exits":[{"name":"出口1（大度路3段296巷51號）","lat":25.125431,"lon":121.467215},{"name":"出口2（中央北路4段583巷11弄內、近關渡國小）","lat":25.12547,"lon":121.466861}]},{"system":"北捷","line":"淡水信義線","name":"竹圍","lat":25.1369,"lon":121.45955,"exits":[{"name":"出口1（民權路與民族路交叉口、近馬偕醫院）","lat":25.136949,"lon":121.459713},{"name":"出口2（民權一街16號）","lat":25.136854,"lon":121.459383}]},{"system":"北捷","line":"淡水信義線","name":"紅樹林","lat":25.15399,"lon":121.4588,"exits":[{"name":"出口1（中正東路2段68號）","lat":25.154137,"lon":121.459039},{"name":"出口2（自行車步道紅樹林段、近紅樹林教育館）","lat":25.153328,"lon":121.458719}]},{"system":"北捷","line":"淡水信義線","name":"淡水","lat":25.167745,"lon":121.445805,"exits":[{"name":"出口1（中正東路、近英專路）","lat":25.168306,"lon":121.445361},{"name":"出口2（中正東路、近學府路）","lat":25.167731,"lon":121.445797},{"name":"出口3（近金色水岸）","lat":25.167464,"lon":121.445737}]},{"system":"北捷","line":"淡水信義線","name":"新北投","lat":25.136931,"lon":121.502595,"exits":[{"name":"出口1（大業路與光明路交叉口、近北投公園）","lat":25.136968,"lon":121.503524},{"name":"出口2（近七星街）","lat":25.136834,"lon":121.502455}]},{"system":"新北捷","line":"三鶯線","name":"頂埔","lat":24.959722,"lon":121.419444,"exits":[{"name":"出口3（新北市土城區頂埔里中央路四段51之7號）","lat":24.959531,"lon":121.419571}]},{"system":"新北捷","line":"三鶯線","name":"媽祖田","lat":24.953341,"lon":121.411872,"exits":[{"name":"出口1（新北市土城區頂新里中央路四段412號）","lat":24.953516,"lon":121.411889},{"name":"出口2（新北市土城區頂新里中央路四段412號）","lat":24.953765,"lon":121.412454}]},{"system":"新北捷","line":"三鶯線","name":"長壽山","lat":24.944376,"lon":121.402946,"exits":[{"name":"出口1（新北市三峽區溪北里介壽路三段190號）","lat":24.944754,"lon":121.403217},{"name":"出口2（新北市三峽區溪北里介壽路三段190號）","lat":24.944195,"lon":121.402836}]},{"system":"新北捷","line":"三鶯線","name":"橫溪","lat":24.937182,"lon":121.390407,"exits":[{"name":"出口（新北市三峽區佳興路360號）","lat":24.937707,"lon":121.391584}]},{"system":"新北捷","line":"三鶯線","name":"龍埔","lat":24.939689,"lon":121.382542,"exits":[{"name":"出口（新北市三峽區龍埔里龍埔路399號）","lat":24.93981,"lon":121.38443}]},{"system":"新北捷","line":"三鶯線","name":"三峽","lat":24.939323,"lon":121.376066,"exits":[{"name":"出口1（新北市三峽區龍恩里國慶路100號）","lat":24.939029,"lon":121.376603},{"name":"出口2（新北市三峽區龍恩里國慶路100號）","lat":24.938416,"lon":121.376725}]},{"system":"新北捷","line":"三鶯線","name":"台北大學","lat":24.93905,"lon":121.367073,"exits":[{"name":"出口1（新北市三峽區鳶山里復興路280號）","lat":24.939276,"lon":121.367233},{"name":"出口2（新北市三峽區鳶山里復興路280號）","lat":24.938628,"lon":121.367129}]},{"system":"新北捷","line":"三鶯線","name":"鶯歌車站","lat":24.953253,"lon":121.356482,"exits":[{"name":"出口1（新北市鶯歌區東鶯里館前路299號）","lat":24.953189,"lon":121.356141},{"name":"出口2（新北市鶯歌區東鶯里館前路299號）","lat":24.952769,"lon":121.355853},{"name":"出口3（新北市鶯歌區東鶯里館前路299號）","lat":24.952671,"lon":121.356477},{"name":"出口4（新北市鶯歌區東鶯里館前路299號）","lat":24.95312,"lon":121.356537}]},{"system":"新北捷","line":"三鶯線","name":"陶瓷老街","lat":24.952578,"lon":121.349486,"exits":[{"name":"出口1（新北市鶯歌區南靖里重慶街28之2號）","lat":24.952489,"lon":121.350033},{"name":"出口2（新北市鶯歌區南靖里重慶街28之2號）","lat":24.952741,"lon":121.349172}]},{"system":"新北捷","line":"三鶯線","name":"國華","lat":24.955342,"lon":121.342194,"exits":[{"name":"出口1（新北市鶯歌區建國里國華路66號）","lat":24.95485,"lon":121.34245},{"name":"出口2（新北市鶯歌區建國里國華路66號）","lat":24.954407,"lon":121.342622}]},{"system":"新北捷","line":"三鶯線","name":"永吉公園","lat":24.960838,"lon":121.334432,"exits":[{"name":"出口1（新北市鶯歌區永吉里鶯桃路296號）","lat":24.960746,"lon":121.33436},{"name":"出口2（新北市鶯歌區永吉里鶯桃路296號）","lat":24.96078,"lon":121.334713}]},{"system":"新北捷","line":"三鶯線","name":"鶯桃福德","lat":24.966833,"lon":121.329972,"exits":[{"name":"出口1（新北市鶯歌區福德一路1之1號）","lat":24.9669,"lon":121.330188},{"name":"出口2（新北市鶯歌區福德一路1之1號）","lat":24.966687,"lon":121.329686}]},{"system":"新北捷","line":"環狀線","name":"大坪林","lat":24.98272,"lon":121.54134,"exits":[{"name":"出口1（民權路27號、北新路三段與民權路路口）","lat":24.982754,"lon":121.540874},{"name":"出口2（北新路3段142巷口）","lat":24.982051,"lon":121.541619},{"name":"出口3（北新路3段190號、北新路三段與民權路路口、鄰近消防署）","lat":24.982982,"lon":121.541572},{"name":"出口4（北新路3段200號、鄰近景美橋）","lat":24.983539,"lon":121.541405},{"name":"出口5（中興路三段與民權路路口西南隅）","lat":24.982728,"lon":121.54311}]},{"system":"新北捷","line":"環狀線","name":"十四張","lat":24.984333,"lon":121.527698,"exits":[{"name":"出口（溪園路與民權路東南隅）","lat":24.984467,"lon":121.527701}]},{"system":"新北捷","line":"環狀線","name":"秀朗橋","lat":24.990549,"lon":121.525051,"exits":[{"name":"出口1（成功路與景平路東南隅）","lat":24.990499,"lon":121.525287},{"name":"出口2（景平路2號）","lat":24.990549,"lon":121.525051}]},{"system":"新北捷","line":"環狀線","name":"景平","lat":24.992143,"lon":121.516386,"exits":[{"name":"出口（景平路121號）","lat":24.991975,"lon":121.516359}]},{"system":"新北捷","line":"環狀線","name":"景安","lat":24.99392,"lon":121.505114,"exits":[{"name":"出口（景平路486號、近景平路、景安路口）","lat":24.993731,"lon":121.504632}]},{"system":"新北捷","line":"環狀線","name":"中和","lat":25.002382,"lon":121.495978,"exits":[{"name":"出口（中山路二段與景平路西南隅）","lat":25.002385,"lon":121.496251}]},{"system":"新北捷","line":"環狀線","name":"橋和","lat":25.004413,"lon":121.490461,"exits":[{"name":"出口（板南路430號）","lat":25.004413,"lon":121.490461}]},{"system":"新北捷","line":"環狀線","name":"中原","lat":25.00841,"lon":121.484159,"exits":[{"name":"出口（板南路510號）","lat":25.00841,"lon":121.484159}]},{"system":"新北捷","line":"環狀線","name":"板新","lat":25.014436,"lon":121.472269,"exits":[{"name":"出口（板新路109號）","lat":25.014491,"lon":121.472212}]},{"system":"新北捷","line":"環狀線","name":"板橋","lat":25.015156,"lon":121.464825,"exits":[{"name":"出口4（新站路與縣民大道二段口）","lat":25.015105,"lon":121.464938},{"name":"出口5（新站路與站前路口）","lat":25.015502,"lon":121.464312}]},{"system":"新北捷","line":"環狀線","name":"新埔民生","lat":25.026282,"lon":121.466831,"exits":[{"name":"出口（民生路3段70號）","lat":25.026125,"lon":121.466839}]},{"system":"新北捷","line":"環狀線","name":"頭前庄","lat":25.039862,"lon":121.460479,"exits":[{"name":"出口1（思源路20號、近中正路口）","lat":25.039844,"lon":121.460303},{"name":"出口2（中正路81巷口、近大漢橋）","lat":25.039068,"lon":121.460931},{"name":"出口3（中正路、近中正路61巷）","lat":25.039853,"lon":121.462247},{"name":"出口4（中正路、近中正路56巷）","lat":25.03986,"lon":121.46037}]},{"system":"新北捷","line":"環狀線","name":"幸福","lat":25.049984,"lon":121.45998,"exits":[{"name":"出口1（思源路與思源路296巷交叉口）","lat":25.050126,"lon":121.460146},{"name":"出口2（思源路與幸福東路交叉口）","lat":25.049545,"lon":121.460593}]},{"system":"新北捷","line":"環狀線","name":"新北產業園區","lat":25.061548,"lon":121.459926,"exits":[{"name":"出口（五工路35號）","lat":25.06132,"lon":121.45976}]}];
 
-  // ---------- TDX JSON 自動清洗與合併核心 ----------
-  function parseAndMergeTDXJsonList(parsedFiles) {
-    const stationsMap = new Map();
-    const exitsByStation = new Map();
-    const linesByStation = new Map();
+  const RAIL_PLACES = [["台鐵","基隆",25.13191,121.73837],["台鐵","三坑",25.12305,121.74202],["台鐵","八堵",25.10838,121.72904],["台鐵","七堵",25.09294,121.71415],["台鐵","百福",25.07795,121.69379],["台鐵","五堵",25.07799,121.66758],["台鐵","汐止",25.0679,121.66113],["台鐵","汐科",25.06406,121.65233],["台鐵","南港",25.05348,121.60706],["台鐵","松山",25.04927,121.57906],["台鐵","台北",25.04775,121.51711],["台鐵","萬華",25.03339,121.49996],["台鐵","板橋",25.01434,121.46377],["台鐵","浮洲",25.00419,121.44477],["台鐵","樹林",24.99123,121.42442],["台鐵","南樹林",24.98044,121.40884],["台鐵","山佳",24.97273,121.39254],["台鐵","鶯歌",24.95455,121.35517],["台鐵","鳳鳴",24.97268,121.33658],["台鐵","桃園",24.98888,121.31449],["台鐵","內壢",24.97281,121.25826],["台鐵","中壢",24.95374,121.22589],["台鐵","平鎮",24.94301,121.21481],["台鐵","埔心",24.91939,121.18363],["台鐵","楊梅",24.91427,121.14637],["台鐵","富岡",24.93436,121.08309],["台鐵","新富",24.93109,121.06751],["台鐵","北湖",24.92218,121.05575],["台鐵","湖口",24.90303,121.04412],["高鐵","南港",25.053704,121.60709],["高鐵","台北",25.04767,121.516983],["高鐵","板橋",25.014214,121.4638],["高鐵","桃園",25.012861,121.214729],["高鐵","新竹",24.808441,121.04026],["高鐵","苗栗",24.605448,120.825272],["高鐵","台中",24.112484,120.615967],["高鐵","彰化",23.874327,120.574608],["高鐵","雲林",23.736231,120.416512],["高鐵","嘉義",23.459507,120.323257],["高鐵","台南",22.925077,120.286201],["高鐵","左營",22.687391,120.307487]];
+  const SYS_ORDER = ['北捷', '新北捷'];
+  const SYS_COLOR = { '北捷': '#0070bd', '新北捷': '#F8B61C' };
 
-    const detectSystem = (item, fileName = '') => {
-      const fn = fileName.toUpperCase();
-      const op = String(item.OperatorID || item.AuthorityCode || '').toUpperCase();
-      const sid = String(item.StationID || '');
-      if (fn.includes('THSR') || op === 'THSR') return '高鐵';
-      if (fn.includes('TRA') || op === 'TRA') return '台鐵';
-      if (fn.includes('NTMC') || op === 'NTMC') return '新北捷';
-      if (fn.includes('TYMC') || op === 'TYMC') return '機捷';
-      if (fn.includes('TMRT') || op === 'TMRT') return '中捷';
-      if (fn.includes('KRTC') || op === 'KRTC') return '高捷';
-      if (fn.includes('TRTC') || op === 'TRTC') return '北捷';
-      if (/^(BL|BR|G|O|R|LB)\d/.test(sid)) return '北捷';
-      if (/^(Y|V|K)\d/.test(sid)) return '新北捷';
-      if (/^\d{4}$/.test(sid)) return '台鐵';
-      return '北捷';
-    };
-
-    const extractArray = (raw) => {
-      if (Array.isArray(raw)) return raw;
-      if (raw && typeof raw === 'object') {
-        for (const k of ['Stations', 'StationExits', 'StationOfLines', 'Data', 'data']) {
-          if (Array.isArray(raw[k])) return raw[k];
-        }
-      }
-      return [];
-    };
-
-    for (const { fileName, data } of parsedFiles) {
-      const arr = extractArray(data);
-      if (!arr.length) continue;
-
-      for (const row of arr) {
-        const sys = detectSystem(row, fileName);
-
-        if (Array.isArray(row.Stations) && (row.LineName || row.LineID)) {
-          const lineName = (row.LineName && row.LineName.Zh_tw) || row.LineName || row.LineID;
-          for (const st of row.Stations) {
-            if (!st.StationID) continue;
-            const key = `${sys}_${st.StationID}`;
-            if (!linesByStation.has(key)) linesByStation.set(key, new Set());
-            linesByStation.get(key).add(lineName);
-          }
-          continue;
-        }
-
-        if (row.StationID && (row.ExitID !== undefined || row.ExitPosition || row.ExitName)) {
-          const key = `${sys}_${row.StationID}`;
-          const pos = row.ExitPosition || row.Position || {};
-          const lat = Number(pos.PositionLat);
-          const lon = Number(pos.PositionLon);
-          if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-          const rawExitName = (row.ExitName && row.ExitName.Zh_tw) || row.ExitName || `出口 ${row.ExitID || ''}`.trim();
-          const desc = row.LocationDescription ? `（${row.LocationDescription.slice(0, 14)}）` : '';
-          if (!exitsByStation.has(key)) exitsByStation.set(key, []);
-          exitsByStation.get(key).push({
-            name: desc && !rawExitName.includes('（') ? `${rawExitName}${desc}` : rawExitName,
-            lat,
-            lon
-          });
-          continue;
-        }
-
-        if (row.StationID && row.StationPosition) {
-          const key = `${sys}_${row.StationID}`;
-          const lat = Number(row.StationPosition.PositionLat);
-          const lon = Number(row.StationPosition.PositionLon);
-          if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-          const stName = (row.StationName && row.StationName.Zh_tw) || row.StationName || row.StationID;
-          stationsMap.set(key, {
-            system: sys,
-            name: stName,
-            lat,
-            lon,
-            fallbackLine: row.LineName?.Zh_tw || (sys === '高鐵' ? '台灣高鐵' : sys === '台鐵' ? '台鐵路線' : '主線')
-          });
-        }
-      }
-    }
-
-    const merged = [];
-    for (const [key, st] of stationsMap.entries()) {
-      const exits = exitsByStation.get(key) || [];
-      const lineSet = linesByStation.get(key);
-      const lines = lineSet && lineSet.size ? Array.from(lineSet) : [st.fallbackLine];
-      for (const line of lines) {
-        merged.push({ system: st.system, line, name: st.name, lat: st.lat, lon: st.lon, exits });
-      }
-    }
-    return merged;
-  }
+  const sn = name => (name === '台北車站' || name === '台北' || name === '臺北') ? '台北' : name.replace(/（.*?）/g, '').replace(/(火車站|車站|站)$/, '');
+  const normQ = q => q.replace(/\s+/g, '').replace(/臺/g, '台').replace(/(火車站|車站|站)$/, '');
 
   function loadJSON(key, fallback) {
     try { const v = JSON.parse(localStorage.getItem(key)); return v === null || v === undefined ? fallback : v; } catch (e) { return fallback; }
   }
 
-  // 若版本號更新，自動載入最新寫死的 DEFAULT_STATIONS
-  if (localStorage.getItem('food_tdx_ver') !== DATA_VERSION) {
-    try {
-      localStorage.setItem('food_tdx_stations', JSON.stringify(DEFAULT_STATIONS));
-      localStorage.setItem('food_tdx_ver', DATA_VERSION);
-    } catch (e) {}
-  }
-
-  let stationData = loadJSON('food_tdx_stations', null);
-  if (!Array.isArray(stationData) || !stationData.length) stationData = DEFAULT_STATIONS;
-
-  const SYS_ORDER = ['北捷', '新北捷', '機捷', '中捷', '高捷', '高鐵', '台鐵'];
-  const SYS_COLOR = { '北捷': '#0070bd', '新北捷': '#F8B61C', '機捷': '#8246af', '中捷': '#00a650', '高捷': '#e20a16', '台鐵': '#2B547E', '高鐵': '#E66C2C' };
-
-  const sn = name => (name === '台北車站' || name === '台北' || name === '臺北') ? '台北' : name.replace(/（.*?）/g, '').replace(/(火車站|車站|站)$/, '');
-  const normQ = q => q.replace(/\s+/g, '').replace(/臺/g, '台').replace(/(火車站|車站|站)$/, '');
-
   const PAGE = 30;
   let activePage = 'explore';
-  let exploreMode = 'any'; // 'any' | 'station'
+  let exploreMode = 'any';
   let stationPickerOpen = false;
   let advFilterOpen = false;
 
   let currentCoords = null;
   let currentSearchLabel = '';
 
-  const railState = { sys: '北捷', line: '板南線', stIdx: 0, exitIdx: -1 };
+  // 預設停在北捷 板南線 忠孝新生
+  const defaultZxIdx = Math.max(0, stationData.filter(s => s.system === '北捷' && s.line === '板南線').findIndex(s => s.name === '忠孝新生'));
+  const railState = { sys: '北捷', line: '板南線', stIdx: defaultZxIdx, exitIdx: -1 };
 
   let fetchedPlaces = [];
   let selectedExploreIds = new Set();
@@ -1115,7 +609,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
 
   let favList = loadJSON('food_fav', {});
   let blockList = loadJSON('food_block', {});
-  let searchHistory = loadJSON('food_history', ['忠孝新生', '板橋大遠百', '台南國華街']);
+  let searchHistory = loadJSON('food_history', ['忠孝新生', '板橋車站', '樹林車站']);
   let drawnLog = loadJSON('food_drawn', {});
   if (!favList || typeof favList !== 'object' || Array.isArray(favList)) favList = {};
   if (!blockList || typeof blockList !== 'object' || Array.isArray(blockList)) blockList = {};
@@ -1123,7 +617,6 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
 
   const typeMap = { restaurant: '餐廳', fast_food: '速食 / 小吃', cafe: '咖啡廳', beverage: '飲料店', ice_cream: '冰品甜點' };
 
-  function replay(el, c = 'rev') { if (!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
   function escapeHtml(str) { return str ? String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])) : ''; }
   function setLoc(text) {
     document.getElementById('currentLocationLabel').innerHTML = text ? ic('map-pin', 'sm') + escapeHtml(text) : '';
@@ -1288,73 +781,11 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     fetchNearbyFood(lat, lon);
   }
 
-  // ---------- TDX JSON 管理 ----------
-  async function resetStationsToBuiltIn() {
-    if (!(await uiConfirm('確定要還原為程式內建的最新車站與出口資料庫嗎？', '還原'))) return;
-    stationData = DEFAULT_STATIONS;
-    try {
-      localStorage.setItem('food_tdx_stations', JSON.stringify(stationData));
-      localStorage.setItem('food_tdx_ver', DATA_VERSION);
-    } catch (e) {}
-    updateTdxStatUI();
-    renderRailPanel();
-    await uiAlert(`已還原為內建完整資料庫（共 ${stationData.length} 站）。`);
-  }
-
-  async function handleTdxFilesUpload(event) {
-    const files = Array.from(event.target.files || []);
-    if (!files.length) return;
-    const parsedFiles = [];
-    for (const f of files) {
-      try {
-        const txt = await f.text();
-        parsedFiles.push({ fileName: f.name, data: JSON.parse(txt) });
-      } catch (e) {
-        await uiAlert(`檔案「${f.name}」無法解析為 JSON，已略過。`);
-      }
-    }
-    event.target.value = '';
-    if (!parsedFiles.length) return;
-
-    const merged = parseAndMergeTDXJsonList(parsedFiles);
-    if (!merged.length) {
-      await uiAlert('未能從上傳的 JSON 中解析出有效車站資料。');
-      return;
-    }
-
-    const map = new Map();
-    for (const item of [...stationData, ...merged]) {
-      const k = `${item.system}|${item.line}|${item.name}`;
-      if (!map.has(k)) {
-        map.set(k, { ...item, exits: [...(item.exits || [])] });
-      } else {
-        const prev = map.get(k);
-        if (item.exits && item.exits.length) prev.exits = item.exits;
-        prev.lat = item.lat;
-        prev.lon = item.lon;
-      }
-    }
-    stationData = Array.from(map.values());
-    try { localStorage.setItem('food_tdx_stations', JSON.stringify(stationData)); } catch (e) {}
-    updateTdxStatUI();
-    renderRailPanel();
-    await uiAlert(`合併完成！目前共收錄 ${stationData.length} 筆路線站點。`);
-  }
-
-  function exportCleanedStations() {
-    const blob = new Blob([JSON.stringify(stationData, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `全台車站與出口精簡資料_${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  }
-
   function updateTdxStatUI() {
-    const counts = { '北捷': 0, '新北捷': 0, '台鐵': 0, '高鐵': 0 };
+    const counts = { '北捷': 0, '新北捷': 0 };
     stationData.forEach(s => { if (counts[s.system] !== undefined) counts[s.system]++; });
     document.getElementById('tdxStatBox').innerText =
-      `目前載入：共 ${stationData.length} 站（北捷 ${counts['北捷']}｜新北捷 ${counts['新北捷']}｜台鐵 ${counts['台鐵']}｜高鐵 ${counts['高鐵']}）`;
+      `已內建：共 ${stationData.length} 筆路線站點（北捷 ${counts['北捷']}｜新北捷 ${counts['新北捷']}）`;
   }
 
   // ---------- 儲存 / 備份 ----------
@@ -1414,7 +845,8 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
       try { parsed = JSON.parse(e.target.result); } catch (err) { await uiAlert('檔案格式錯誤'); return; }
       const fav = cleanMap(parsed && parsed.favList), blk = cleanMap(parsed && parsed.blockList);
       if (!parsed || (!Object.keys(fav).length && !Object.keys(blk).length && !(parsed.favList || parsed.blockList))) { await uiAlert('檔案格式錯誤'); return; }
-      const choice = await uiDialog(`備份內容：口袋 ${Object.keys(fav).length} 間、黑名單 ${Object.keys(blk).length} 間\n要如何還原？`, [
+      const choice = await uiDialog(`備份內容：口袋 ${Object.keys(fav).length} 間、黑名單 ${Object.keys(blk).length} 間
+要如何還原？`, [
         { label: '取消', value: null },
         { label: '合併', value: 'merge', cls: 'btn-soft' },
         { label: '覆蓋', value: 'replace', cls: 'btn-exclude' }
@@ -1437,14 +869,14 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     event.target.value = '';
   }
 
-  // ---------- 頁面 ----------
+  // ---------- 頁面切換 ----------
   function switchPage(page) {
     activePage = page;
     ['explore', 'fav', 'add', 'manage'].forEach(p => {
       document.getElementById('page-' + p).classList.toggle('active', p === page);
       document.getElementById('nav-' + p).classList.toggle('active', p === page);
     });
-    const titles = { explore: ['compass', '全台美食探索'], fav: ['bookmark', '口袋名單'], add: ['plus-circle', '新增私房'], manage: ['sliders', 'TDX 資料與備份'] };
+    const titles = { explore: ['compass', '全台美食探索'], fav: ['bookmark', '口袋名單'], add: ['plus-circle', '新增私房'], manage: ['sliders', '資料與備份'] };
     document.getElementById('pageTitle').innerHTML = ic(titles[page][0], 'lg') + titles[page][1];
     window.scrollTo({ top: 0 });
     if (page === 'fav') { favShown = PAGE; renderFav(); }
@@ -1582,7 +1014,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     else if (e.key === 'Enter') { e.preventDefault(); if (shown && suggestActive >= 0) pickSuggest(suggestActive); else searchByPlace(); }
   }
 
-  // ---------- Overpass API 搜尋與 Google Maps 區域總覽 ----------
+  // ---------- Overpass API 搜尋 ----------
   async function fetchT(url, opts = {}, ms = 15000) {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), ms);
@@ -1623,7 +1055,14 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     if (!query) return;
 
     const nq = normQ(query);
-    const exact = stationData.find(st => sn(st.name) === nq || st.name === query || `${st.system}${st.name}` === nq);
+    let exact = stationData.find(st => sn(st.name) === nq || st.name === query || `${st.system}${st.name}` === nq);
+    // 台鐵／高鐵：不列在車站選單，只供地點搜尋使用
+    const want = /高鐵/.test(query) ? '高鐵' : /台鐵|臺鐵|火車/.test(query) ? '台鐵' : '';
+    if (want || (!exact && /站$/.test(query))) {
+      const key = normQ(query.replace(/高鐵|台鐵|臺鐵|火車/g, ''));
+      const r = RAIL_PLACES.find(x => x[1] === key && (!want || x[0] === want));
+      if (r) exact = { system: r[0], line: '車站', name: r[1], lat: r[2], lon: r[3] };
+    }
     if (exact) {
       const stFullName = exact.name.endsWith('站') ? exact.name : `${exact.name}站`;
       currentCoords = { lat: exact.lat, lon: exact.lon };
@@ -1650,10 +1089,13 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     let lat = null, lon = null, resolvedName = query;
     try {
       for (const q of candidates) {
-        const res1 = await fetchT(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&bbox=119.3,21.8,122.1,25.4&limit=1`, {}, 6000);
-        const data1 = await res1.json();
+        let data1 = null;
+        try {
+          const res1 = await fetchT(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&bbox=119.3,21.8,122.1,25.4&limit=1`, {}, 6000);
+          if (res1.ok) data1 = await res1.json();
+        } catch (e) {}
         if (my !== reqId) return;
-        if (data1.features && data1.features.length > 0) {
+        if (data1 && data1.features && data1.features.length > 0) {
           [lon, lat] = data1.features[0].geometry.coordinates;
           const p = data1.features[0].properties || {};
           resolvedName = p.name || query;
@@ -1689,7 +1131,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     if (currentCoords) fetchNearbyFood(currentCoords.lat, currentCoords.lon);
   }
 
-  const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
   const AMEN = 'restaurant|fast_food|cafe|beverage|ice_cream';
   const isChainTags = t => !!(t.brand || t['brand:wikidata'] || t['brand:zh'] || t['brand:en']);
 
@@ -1727,13 +1169,18 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
 
     const overpassQuery = `[out:json][timeout:20];(node["amenity"~"${AMEN}"]["name"](around:${radius},${lat},${lon});way["amenity"~"${AMEN}"]["name"](around:${radius},${lat},${lon}););out center;`;
 
-    for (let ep of OVERPASS) {
+    const fails = [];
+    for (const ep of OVERPASS) {
       try {
-        const res = await fetchT(ep, { method: 'POST', body: 'data=' + encodeURIComponent(overpassQuery) }, 24000);
-        if (!res.ok) continue;
+        const res = await fetchT(ep, { method: 'POST', body: new URLSearchParams({ data: overpassQuery }), referrerPolicy: 'strict-origin-when-cross-origin' }, 22000);
+        if (my !== reqId) return;
+        if (!res.ok) { fails.push(res.status); continue; }
         const json = await res.json();
         if (my !== reqId) return;
-        fetchedPlaces = (json.elements || [])
+        const elements = json.elements || [];
+        // 伺服器逾時或記憶體不足時仍回 200，需改用下一台
+        if (!elements.length && /error/i.test(json.remark || '')) { fails.push('逾時'); continue; }
+        fetchedPlaces = elements
           .filter(el => el.tags && (el.tags['name:zh'] || el.tags.name))
           .map(el => toPlace(el, lat, lon, currentSearchLabel))
           .sort((a, b) => a.dist - b.dist);
@@ -1741,9 +1188,14 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
         exploreShown = PAGE;
         renderExplore();
         return;
-      } catch (e) { if (my !== reqId) return; }
+      } catch (e) {
+        if (my !== reqId) return;
+        fails.push(e.name === 'AbortError' ? '逾時' : '連線失敗');
+      }
     }
-    if (my === reqId) setExploreStatus(`無法連線地圖伺服器${retryBtn()}`);
+    const hint = location.protocol === 'file:' ? '直接開啟本機檔案無法搜尋，請改用 GitHub Pages 網址開啟。'
+      : fails.includes(429) ? '查詢太頻繁，請等 30 秒再試。' : '無法連線地圖伺服器，請稍後再試。';
+    setExploreStatus(`${hint}<br><small>(${fails.join(' / ')})</small><br>${retryBtn()}`);
   }
 
   function calcDistance(lat1, lon1, lat2, lon2) {
@@ -1834,7 +1286,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     let openToday = false, carry = false, any = false;
     for (const raw of s.split(';')) {
       const rule = raw.trim();
-      if (!rule || /^(PH|SH)\b/i.test(rule)) continue;
+      if (!rule || /^(PH|SH)/i.test(rule)) continue;
       const mm = rule.match(re); if (!mm) return null;
       const days = parseDays(mm[1]); if (!days) return null;
       any = true;
@@ -2186,7 +1638,8 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
   }
 
   async function blockPlace(id, name) {
-    if (await uiConfirm(`將「${name}」加入黑名單？\n以後搜尋會自動隱藏。`, '加入黑名單', true)) {
+    if (await uiConfirm(`將「${name}」加入黑名單？
+以後搜尋會自動隱藏。`, '加入黑名單', true)) {
       blockList[id] = { id, name };
       delete favList[id];
       selectedExploreIds.delete(id);
@@ -2285,8 +1738,6 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     document.getElementById('modalExcludeBtn').onclick = () => { sessionSkippedIds.add(chosen.id); pickRandom(mode); };
     document.getElementById('modalRedrawBtn').onclick = () => pickRandom(mode);
     document.getElementById('randomModal').classList.add('show');
-    replay(document.getElementById('randomResult'));
-    replay(document.querySelector('#randomModal .stage-core'), 'roll');
   }
 
   function resetSessionSkips() {
@@ -2294,7 +1745,6 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     pickRandom(activeRandomMode);
   }
 
-  // ---------- Google Maps 店家資訊連結與區域總覽連結 ----------
   function openGoogleMaps(name, area) {
     const locationStr = area || currentSearchLabel || '';
     const keyword = locationStr ? `${name} ${locationStr}` : name;
@@ -2318,7 +1768,6 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
   function closeModal(id) { document.getElementById(id).classList.remove('show'); }
   function setExploreStatus(msg) { document.getElementById('exploreList').innerHTML = `<div class="status-msg"><span class="radar"></span><div>${msg}</div></div>`; }
 
-  // ---------- 無障礙：鍵盤與焦點 ----------
   const A11Y_SEL = '.nav-item,.mode-tab,.visit-tab,.pill,.chip,.r-chip,.station-bar,.link-btn,.tag-option,.card-title,.sg-item';
   function a11y(root) {
     if (!root.querySelectorAll) return;
@@ -2334,7 +1783,7 @@ input[type=text]:focus-visible,select:focus-visible{outline:none}
     }
   });
 
-  // ---------- 初始化 ----------
+  // 初始化
   a11y(document.body);
   refreshMealUI();
   saveStorage();
