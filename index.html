@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="美食雷達" />
+<meta name="theme-color" content="#3B5B73" />
+<title>全台美食雷達</title>
+<style>
+:root{--ink:#3B5B73;--ink-d:#2A4458;--ink-l:#E8EFF4;--sage:#4D8076;--sage-d:#3C6A61;--sage-l:#E4EFEC;--bg:#F1F5F8;--card:#fff;--text:#1F3342;--sub:#6B8294;--line:#DCE5EC;--rose:#8A5566;--rose-l:#F4E9EC;--ease:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);padding-bottom:calc(92px + env(safe-area-inset-bottom));
+background-image:linear-gradient(rgba(59,91,115,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,91,115,.05) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ic.sm{width:14px;height:14px}.ic.lg{width:23px;height:23px}.ic.xl{width:28px;height:28px}
+
+/* radar */
+.radar{position:relative;display:block;border-radius:50%;width:84px;height:84px;border:1.5px solid rgba(59,91,115,.3);background:repeating-radial-gradient(circle,transparent 0 13px,rgba(59,91,115,.16) 13px 14px);overflow:hidden;flex-shrink:0}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 290deg,rgba(77,128,118,.6) 360deg);animation:spin 2.6s linear infinite}
+.radar::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--sage)}
+.radar.sm{width:28px;height:28px;background:repeating-radial-gradient(circle,transparent 0 4px,rgba(59,91,115,.28) 4px 5px)}
+.radar.sm::after{width:4px;height:4px;margin:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.topbar{position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(241,245,248,.85);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(59,91,115,.1)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;color:var(--ink-d);display:flex;align-items:center;gap:7px}
+.container{padding:14px 16px;max-width:560px;margin:0 auto}
+.page{display:none}.page.active{display:block;animation:pageIn .38s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grow{flex:1;min-width:0}
+
+input[type=text],select,input[type=time]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--text);font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus,select:focus,input[type=time]:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(77,128,118,.16)}
+select{appearance:none;-webkit-appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B8294' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.field{position:relative}
+.field>.ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--sub);pointer-events:none;width:17px;height:17px}
+.field input,.field select{padding-left:37px}
+
+button{font-family:inherit;border:0;border-radius:12px;padding:10px 13px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .18s var(--ease),background .25s,color .25s,box-shadow .25s,border-color .25s}
+button:active{transform:scale(.92)}
+.btn-primary{background:linear-gradient(135deg,var(--ink),var(--ink-d));color:#fff;box-shadow:0 4px 12px rgba(59,91,115,.25)}
+.btn-sage{background:linear-gradient(135deg,var(--sage),var(--sage-d));color:#fff;box-shadow:0 4px 12px rgba(77,128,118,.28)}
+.btn-soft{background:var(--ink-l);color:var(--ink);border:1px solid #D3E0EA}
+.btn-outline{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-icon{padding:0;width:42px;height:42px;flex-shrink:0}
+.wide{width:100%;padding:13px;font-size:15px}
+
+/* 首頁主角列：目前位置 + 雙北捷運輔助 */
+.hero-loc-bar{display:flex;gap:8px;margin-bottom:10px}
+.btn-gps-hero{flex:1;height:44px;font-size:14px;background:linear-gradient(135deg,var(--ink),var(--ink-d));color:#fff;box-shadow:0 4px 12px rgba(59,91,115,.22)}
+.btn-mrt-aux{height:44px;padding:0 13px;font-size:13px;background:var(--sage-l);color:var(--sage-d);border:1px solid #C5DDD7}
+
+.pills-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-top:8px;scrollbar-width:none}
+.pills-row:empty{display:none}
+.pills-row::-webkit-scrollbar{display:none}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12px;white-space:nowrap;cursor:pointer;transition:transform .18s var(--ease),background .25s,color .25s,border-color .25s}
+.pill:active{transform:scale(.92)}
+.pill.active{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+
+.panel{position:relative;overflow:visible;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:12px;margin-bottom:12px;box-shadow:0 8px 28px rgba(42,68,88,.07)}
+.panel-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.panel-bg::after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 16px,rgba(59,91,115,.07) 16px 17px)}
+.panel>*{position:relative;z-index:1}
+.panel>.search-box{z-index:5}
+.search-box{display:flex;gap:6px;margin-bottom:8px}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.loc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.loc-label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--sage-d);margin:0;font-weight:600;min-width:0;flex:1}
+.loc-label:empty{display:none}
+.btn-sm{padding:6px 10px;font-size:12px}
+
+.action-row{display:flex;gap:8px;margin-bottom:10px}
+.btn-random{flex:2.4;padding:14px 10px;font-size:15px;background:linear-gradient(135deg,var(--ink),var(--ink-d));color:#fff;box-shadow:0 6px 16px rgba(59,91,115,.28)}
+.btn-random.custom-pool{background:linear-gradient(135deg,var(--sage),var(--sage-d));box-shadow:0 6px 16px rgba(77,128,118,.32)}
+.btn-shuffle{flex:1;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.select-bar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:var(--sub)}
+.select-bar>span:first-child{display:inline-flex;align-items:center;gap:6px}
+.link-btn{color:var(--sage-d);font-weight:700;cursor:pointer;margin-left:12px}
+.link-btn.mute{color:var(--sub)}
+
+/* cards */
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;border:1.5px solid var(--line);box-shadow:0 1px 3px rgba(42,68,88,.05);transition:border-color .35s,background .35s,box-shadow .35s}
+.card.selected{border-color:var(--sage);background:linear-gradient(180deg,#EEF6F4,#fff 70%);box-shadow:0 0 0 3px rgba(77,128,118,.15),0 10px 24px rgba(77,128,118,.14)}
+.card.flash{animation:selFlash .55s var(--ease)}
+@keyframes selFlash{0%{transform:scale(.965)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+.card-top{display:flex;align-items:flex-start;gap:10px}
+.pick-checkbox{appearance:none;-webkit-appearance:none;width:23px;height:23px;margin:1px 0 0;border-radius:8px;border:1.75px solid #B3C4D0;background:#fff;cursor:pointer;flex-shrink:0;position:relative;transition:background .25s,border-color .25s,transform .3s var(--ease)}
+.pick-checkbox:checked{background:var(--sage);border-color:var(--sage);transform:scale(1.1)}
+.pick-checkbox:checked::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
+.card-title{font-size:16.5px;font-weight:700;margin:0 0 6px;cursor:pointer;color:var(--ink-d);line-height:1.3}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:8px;background:#EDF2F6;color:var(--sub);margin:0 4px 4px 0}
+.badge-dist{background:var(--ink-l);color:var(--ink);font-weight:600}
+.badge-tag{background:var(--sage-l);color:var(--sage-d);font-weight:600}
+.badge-unvisited{background:#fff;color:var(--ink);border:1px dashed #9FB4C4;font-weight:600}
+.badge-visited{background:var(--sage);color:#fff;font-weight:600}
+.badge-open{background:var(--sage-l);color:var(--sage-d);font-weight:600}
+.badge-closed{background:#EDF2F6;color:#8A9AA8;font-weight:600}
+.card-info{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--sub);margin:4px 0 2px}
+.card-info:empty{display:none}
+.card-info span{display:inline-flex;align-items:center;gap:5px}
+.note-wrap{position:relative;margin-top:8px}
+.note-wrap .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--sub);width:14px;height:14px}
+.note-wrap input{border-style:dashed;padding:8px 10px 8px 31px;font-size:15px;background:#F7FAFC}
+.card-actions{display:flex;gap:6px;margin-top:11px}
+.card-actions button{height:42px}
+.btn-nav{flex:1;background:linear-gradient(135deg,var(--sage),var(--sage-d));color:#fff;font-size:14px}
+.btn-ic{width:42px;padding:0;background:var(--ink-l);color:var(--ink)}
+.btn-fav.active{background:var(--sage-l);color:var(--sage-d)}
+.btn-fav.active .ic{fill:var(--sage)}
+.btn-block{background:var(--rose-l);color:var(--rose)}
+.btn-ic.on{background:var(--sage);color:#fff}
+.more-btn{width:100%;height:46px;margin:2px 0 12px}
+
+/* segmented */
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#E0E9F0;border-radius:14px;padding:3px;margin-bottom:10px}
+.seg-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);background:#fff;border-radius:11px;box-shadow:0 2px 8px rgba(42,68,88,.14);transition:transform .38s var(--ease)}
+.seg[data-i="1"] .seg-thumb{transform:translateX(100%)}.seg[data-i="2"] .seg-thumb{transform:translateX(200%)}
+.visit-tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 4px;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;transition:color .25s}
+.visit-tab b{font-weight:700;font-size:11px;background:rgba(59,91,115,.1);border-radius:99px;padding:1px 7px}
+.visit-tab.active{color:var(--ink-d)}
+.visit-tab.active b{background:var(--sage);color:#fff}
+
+/* forms */
+.form-card{background:rgba(255,255,255,.92);border-radius:20px;padding:15px;border:1px solid var(--line);margin-bottom:12px;box-shadow:0 6px 22px rgba(42,68,88,.05)}
+.form-card.accent{background:linear-gradient(135deg,#E8F1EF,#E8EFF4);border-color:#C9DDD8}
+.form-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink-d);margin-bottom:10px}
+.form-title .ic{color:var(--sage)}
+.form-group{margin-bottom:13px}
+.form-group label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.form-group label .ic{width:15px;height:15px;color:var(--sage)}
+.tag-picker{display:flex;flex-wrap:wrap;gap:7px}
+.tag-option{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:99px;font-size:12.5px;border:1.5px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;transition:transform .2s var(--ease),background .25s,color .25s,border-color .25s}
+.tag-option:active{transform:scale(.92)}
+.tag-option.checked{background:var(--sage);color:#fff;border-color:var(--sage);font-weight:600}
+
+/* nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;display:flex;justify-content:center;gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-top:1px solid rgba(59,91,115,.12)}
+.nav-item{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px 5px;font-size:11px;font-weight:600;color:var(--sub);cursor:pointer;border-radius:16px;transition:color .25s,background .3s,transform .2s var(--ease)}
+.nav-item:active{transform:scale(.9)}
+.nav-ic{position:relative;display:grid;place-items:center;width:46px;height:28px;border-radius:99px;transition:background .3s}
+.nav-item.active{color:var(--ink-d)}
+.nav-item.active .nav-ic{background:var(--ink);color:#fff;animation:navPop .45s var(--ease)}
+@keyframes navPop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+.nb{position:absolute;top:-5px;right:-1px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--sage);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;font-style:normal}
+
+.status-msg{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:34px 12px;color:var(--sub);font-size:13.5px;line-height:1.6}
+.status-msg .radar{width:92px;height:92px}
+
+/* modal */
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:16px;background:rgba(31,51,66,.46);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.modal-backdrop.show{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{position:relative;background:#fff;border-radius:26px;padding:22px 18px 18px;width:100%;max-width:390px;text-align:center;box-shadow:0 24px 60px rgba(31,51,66,.35);background-image:linear-gradient(rgba(59,91,115,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(59,91,115,.045) 1px,transparent 1px);background-size:24px 24px}
+.modal-backdrop.show .modal{animation:pop .62s var(--ease)}
+@keyframes pop{0%{transform:scale(.55) translateY(40px);opacity:0}45%{opacity:1}100%{transform:none}}
+.modal-x{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;background:var(--ink-l);color:var(--ink);border-radius:50%}
+.rev{animation:rev .6s var(--ease)}
+@keyframes rev{0%{transform:scale(.6);opacity:0;filter:blur(8px)}100%{transform:none;opacity:1;filter:none}}
+.roll{animation:roll .85s var(--ease)}
+@keyframes roll{0%{transform:rotate(-300deg) scale(.3)}100%{transform:none}}
+.stage{position:relative;width:78px;height:78px;margin:0 auto 12px;display:grid;place-items:center}
+.stage-core{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--ink),var(--sage));box-shadow:0 8px 20px rgba(59,91,115,.35)}
+.ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--sage);opacity:0;animation:ping 1.9s ease-out infinite}
+.ring.r2{animation-delay:.95s}
+@keyframes ping{0%{transform:scale(.7);opacity:.75}100%{transform:scale(1.95);opacity:0}}
+.pool{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--sage-d);background:var(--sage-l);padding:5px 12px;border-radius:99px;margin-bottom:8px}
+.modal h2{margin:4px 0 8px;font-size:23px;line-height:1.25;color:var(--ink-d)}
+.mi-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 14px}
+.mi{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink);background:var(--ink-l);padding:5px 10px;border-radius:99px}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modal-grid button{height:46px;font-size:13.5px}
+.btn-exclude{background:var(--rose-l);color:var(--rose)}
+.skip-notice{display:none;justify-content:space-between;align-items:center;font-size:12px;color:var(--rose);background:var(--rose-l);padding:7px 12px;border-radius:10px;margin-bottom:10px}
+.skip-notice .link-btn{color:var(--rose);margin:0}
+.m-title{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;font-size:18px;color:var(--ink-d)}
+.m-title .ic{color:var(--sage)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;color:var(--sub);background:#fff;border:1.5px solid var(--line);cursor:pointer;transition:transform .2s var(--ease),background .25s,color .25s,border-color .25s}
+.chip:active{transform:scale(.9)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.mrt-card{position:relative;overflow:hidden;border-radius:20px;padding:20px 16px;margin-bottom:12px;background:linear-gradient(145deg,#E8EFF4,#E4EFEC);border:1px solid #CFDDE6}
+.mrt-card .radar{position:absolute;right:-14px;top:-14px;width:92px;height:92px;opacity:.55}
+.mrt-body{position:relative}
+#mrtLineBadge{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:99px;font-size:11px;font-weight:600;color:#fff;background:#0070bd}
+#mrtStationName{font-size:23px;font-weight:800;margin:8px 0 3px;color:var(--ink-d)}
+#mrtStationArea{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--sub)}
+.tag-modal{text-align:left}
+.tag-modal .m-title{justify-content:flex-start}
+
+.mrt-modal{max-height:92vh;overflow-y:auto}
+.mrt-hint{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub);margin-bottom:6px}
+.mrt-hint span:first-child{display:inline-flex;align-items:center;gap:5px}
+.mrt-chips-wrap{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow-y:auto;padding:10px;background:rgba(241,245,248,.85);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;text-align:left}
+.mrt-chip{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:99px;font-size:12px;background:#fff;color:var(--text);border:1.5px solid var(--line);cursor:pointer;user-select:none;transition:transform .2s var(--ease),background .25s,color .25s,border-color .25s}
+.mrt-chip:active{transform:scale(.9)}
+.mrt-chip.checked{background:var(--sage);color:#fff;border-color:var(--sage);font-weight:600;animation:selFlash .45s var(--ease)}
+
+.suggest{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(42,68,88,.2);z-index:50;overflow:hidden}
+.suggest.show{display:block;animation:pageIn .2s ease}
+.sg-item{display:flex;align-items:center;gap:6px;padding:11px 12px;font-size:14px;cursor:pointer;border-bottom:1px solid #EEF3F7}
+.sg-item:last-child{border-bottom:0}
+.sg-item.active,.sg-item:hover{background:var(--ink-l)}
+.sg-name{font-weight:600;color:var(--ink-d);margin-left:2px}
+.sg-line{margin-left:auto;font-size:11px;color:var(--sub);white-space:nowrap}
+.toggles{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tgl{padding:7px 12px;border-radius:99px;background:#fff;color:var(--sub);border:1.5px solid var(--line);font-size:12px}
+.tgl.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tgl.meal-btn{border-style:dashed}
+.tgl.meal-btn.on{border-style:solid}
+.backup-info{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin:-4px 0 12px}
+.dlg{max-width:340px}
+.dlg-msg{white-space:pre-line;font-size:15px;line-height:1.6;color:var(--text);margin:6px 4px 18px}
+.dlg-actions{display:flex;gap:8px}
+.dlg-actions button{flex:1;height:44px}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+input[type=text]:focus-visible,select:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+<symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-circle-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34M4 6h.01M2.29 9.62A10 10 0 1 0 21.31 8.35M16.24 7.76A6 6 0 1 0 8.23 16.67M12 18h.01M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
+<symbol id="i-funnel" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/></symbol>
+<symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0Z"/><path d="M8 8c0-1.5 1-1.5 1-3M13 8c0-1.5 1-1.5 1-3"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+</defs></svg>
+
+<header class="topbar">
+  <div class="brand"><span class="radar sm"></span><h1 id="pageTitle"></h1></div>
+</header>
+
+<div class="container">
+  <!-- 分頁 1：探索（全台地點＋目前定位為主軸） -->
+  <div class="page active" id="page-explore">
+    <section class="panel">
+      <div class="panel-bg"></div>
+      <div class="hero-loc-bar">
+        <button class="btn-gps-hero" onclick="useCurrentLocation()"><i data-ic="crosshair"></i>搜我目前所在位置</button>
+        <button class="btn-mrt-aux" onclick="openMrtModal()" title="雙北捷運沿線輔助"><i data-ic="train"></i>雙北捷運</button>
+      </div>
+      <div class="search-box">
+        <div class="field grow"><i data-ic="search"></i>
+          <input type="text" id="placeInput" placeholder="輸入全台地點、夜市、景點或車站..." autocomplete="off" oninput="renderSuggest()" onfocus="renderSuggest()" onblur="hideSuggestSoon()" onkeydown="onPlaceKey(event)" />
+          <div class="suggest" id="placeSuggest" role="listbox"></div>
+        </div>
+        <button class="btn-sage" onclick="searchByPlace()">搜尋</button>
+      </div>
+      <div class="filter-grid">
+        <div class="field"><i data-ic="radar"></i>
+          <select id="radiusSelect" onchange="reSearchIfReady()">
+            <option value="300">300m · 4 分</option>
+            <option value="500" selected>500m · 7 分</option>
+            <option value="800">800m · 10 分</option>
+            <option value="2500">整個行政區</option>
+          </select></div>
+        <div class="field"><i data-ic="utensils"></i>
+          <select id="categoryFilter" onchange="onExploreFilter()">
+            <option value="main_meal" selected>只看正餐</option>
+            <option value="all">全部類別</option>
+            <option value="cafe">咖啡 / 甜點</option>
+            <option value="restaurant">一般餐廳</option>
+            <option value="fast_food">速食 / 小吃</option>
+            <option value="beverage">飲料 / 冰品</option>
+          </select></div>
+      </div>
+      <div class="field"><i data-ic="funnel"></i><input type="text" id="exploreKeyword" placeholder="關鍵字：牛肉麵、咖哩…" oninput="onExploreFilter()" /></div>
+      <div class="toggles">
+        <button class="tgl meal-btn" onclick="openMealModal()"></button>
+        <button class="tgl" data-k="closed" onclick="toggleFlag('closed')" aria-pressed="false"><i data-ic="clock" data-c="sm"></i>隱藏休息中</button>
+        <button class="tgl" data-k="chain" onclick="toggleFlag('chain')" aria-pressed="false"><i data-ic="building" data-c="sm"></i>隱藏連鎖</button>
+      </div>
+      <div class="pills-row" id="historyPills"></div>
+    </section>
+
+    <div class="loc-row">
+      <div class="loc-label" id="currentLocationLabel"></div>
+      <button class="btn-soft btn-sm" id="refreshBtn" onclick="refreshSearch()" style="display:none;" aria-label="重新掃描"><i data-ic="refresh" data-c="sm"></i>重掃</button>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-random" id="exploreRandomBtn" onclick="pickRandom('explore')"></button>
+      <button class="btn-shuffle" onclick="shuffleExplore()" aria-label="洗牌"><i data-ic="shuffle"></i>洗牌</button>
+    </div>
+
+    <div class="select-bar" id="exploreSelectBar" style="display:none;">
+      <span id="exploreSelectedLabel"></span>
+      <div><span class="link-btn" onclick="selectAllExplore()">全選</span><span class="link-btn mute" onclick="clearSelectedExplore()">清空</span></div>
+    </div>
+
+    <div id="exploreList"></div>
+  </div>
+
+  <!-- 分頁 2：口袋 -->
+  <div class="page" id="page-fav">
+    <div class="seg" id="visitSeg" data-i="0">
+      <div class="seg-thumb"></div>
+      <div class="visit-tab active" id="vtab-all" onclick="setVisitFilter('all')"><i data-ic="layers" data-c="sm"></i>全部<b id="vcount-all">0</b></div>
+      <div class="visit-tab" id="vtab-unvisited" onclick="setVisitFilter('unvisited')"><i data-ic="circle-dot" data-c="sm"></i>未造訪<b id="vcount-unvisited">0</b></div>
+      <div class="visit-tab" id="vtab-visited" onclick="setVisitFilter('visited')"><i data-ic="check-circle" data-c="sm"></i>已吃過<b id="vcount-visited">0</b></div>
+    </div>
+    <div class="pills-row" id="tagFilterPills" style="margin-top:0;margin-bottom:8px;"></div>
+    <div class="field" style="margin-bottom:8px;"><i data-ic="search"></i><input type="text" id="favKeyword" placeholder="店名、地區、筆記" oninput="onFavFilter()" /></div>
+    <div class="toggles" style="margin:0 0 10px;">
+      <button class="tgl meal-btn" onclick="openMealModal()"></button>
+      <button class="tgl" data-k="closed" onclick="toggleFlag('closed')" aria-pressed="false"><i data-ic="clock" data-c="sm"></i>隱藏休息中</button>
+    </div>
+    <div class="action-row">
+      <button class="btn-random" id="favRandomBtn" onclick="pickRandom('fav')"></button>
+    </div>
+    <div class="select-bar" id="favSelectBar" style="display:none;">
+      <span id="favSelectedLabel"></span>
+      <div><span class="link-btn" onclick="selectAllFav()">全選</span><span class="link-btn mute" onclick="clearSelectedFav()">清空</span></div>
+    </div>
+    <div id="favListContainer"></div>
+  </div>
+
+  <!-- 分頁 3：新增 -->
+  <div class="page" id="page-add">
+    <div class="form-card accent">
+      <div class="form-title"><i data-ic="clipboard"></i>貼上 Google Maps 分享</div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="gmapsPasteInput" placeholder="分享文字或網址" />
+        <button class="btn-sage" onclick="parseGoogleMapsText()">帶入</button>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-group"><label><i data-ic="utensils"></i>店名 *</label>
+        <input type="text" id="newPlaceName" placeholder="例如：台南國華街無名乾麵" /></div>
+      <div class="form-group"><label><i data-ic="map-pin"></i>區域 / 地標</label>
+        <input type="text" id="newPlaceArea" placeholder="例如：忠孝新生、逢甲夜市、大安區" /></div>
+      <div class="form-group"><label><i data-ic="check-circle"></i>造訪狀態</label>
+        <select id="newPlaceVisited"><option value="false">還沒吃過</option><option value="true">已經吃過</option></select></div>
+      <div class="form-group"><label><i data-ic="layers"></i>分類</label>
+        <select id="newPlaceCat">
+          <option value="fast_food">速食 / 便當小吃</option><option value="restaurant">一般餐廳</option>
+          <option value="cafe">咖啡廳 / 甜點</option><option value="beverage">手搖飲 / 冰品</option>
+        </select></div>
+      <div class="form-group"><label><i data-ic="tag"></i>預算與情境</label>
+        <div class="tag-picker" id="newPlaceTags"></div></div>
+      <div class="form-group"><label><i data-ic="pencil"></i>私人筆記</label>
+        <input type="text" id="newPlaceNote" placeholder="必點、公休日…" /></div>
+      <button class="btn-sage wide" onclick="saveCustomPlace()"><i data-ic="bookmark"></i>儲存到口袋</button>
+    </div>
+  </div>
+
+  <!-- 分頁 4：管理 -->
+  <div class="page" id="page-manage">
+    <div class="form-card">
+      <div class="form-title"><i data-ic="layers"></i>備份與還原</div>
+      <div class="backup-info" id="backupInfo"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-primary" style="flex:1;height:46px;" onclick="exportData()"><i data-ic="download"></i>匯出</button>
+        <button class="btn-outline" style="flex:1;height:46px;" onclick="document.getElementById('importFile').click()"><i data-ic="upload"></i>匯入</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+      </div>
+    </div>
+    <div class="form-card">
+      <button class="btn-outline" style="width:100%;height:44px;" onclick="clearDrawnLog()"><i data-ic="trash"></i>重置抽籤紀錄</button>
+    </div>
+    <div class="form-title" style="margin:18px 2px 10px;"><i data-ic="ban"></i>踩雷黑名單</div>
+    <div id="blockListContainer"></div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <div class="nav-item active" id="nav-explore" onclick="switchPage('explore')"><span class="nav-ic"><i data-ic="compass" data-c="lg"></i></span><span>探索</span></div>
+  <div class="nav-item" id="nav-fav" onclick="switchPage('fav')"><span class="nav-ic"><i data-ic="bookmark" data-c="lg"></i><i class="nb" id="navFavCount">0</i></span><span>口袋</span></div>
+  <div class="nav-item" id="nav-add" onclick="switchPage('add')"><span class="nav-ic"><i data-ic="plus-circle" data-c="lg"></i></span><span>新增</span></div>
+  <div class="nav-item" id="nav-manage" onclick="switchPage('manage')"><span class="nav-ic"><i data-ic="sliders" data-c="lg"></i></span><span>管理</span></div>
+</nav>
+
+<!-- 雙北捷運輔助抽屜 -->
+<div class="modal-backdrop" id="mrtModal" onclick="if(event.target===this) closeModal('mrtModal')">
+  <div class="modal mrt-modal">
+    <button class="modal-x" onclick="closeModal('mrtModal')" aria-label="關閉"><i data-ic="x"></i></button>
+    <h3 class="m-title"><i data-ic="train"></i>雙北捷運沿線輔助</h3>
+    <select id="mrtLineSelect" onchange="onMrtLineChange()" style="display:none;">
+      <option value="BL" selected>板南線</option><option value="R">淡水信義線</option><option value="G">松山新店線</option>
+      <option value="O">中和新蘆線</option><option value="BR">文湖線</option><option value="Y">環狀線</option><option value="all">全線隨機</option>
+    </select>
+    <div class="chips" id="mrtChips">
+      <span class="chip active" data-v="BL" onclick="setMrtLine('BL')"><i class="dot" style="background:#0070bd"></i>板南</span>
+      <span class="chip" data-v="R" onclick="setMrtLine('R')"><i class="dot" style="background:#e3002c"></i>淡水信義</span>
+      <span class="chip" data-v="G" onclick="setMrtLine('G')"><i class="dot" style="background:#008659"></i>松山新店</span>
+      <span class="chip" data-v="O" onclick="setMrtLine('O')"><i class="dot" style="background:#f8b61c"></i>中和新蘆</span>
+      <span class="chip" data-v="BR" onclick="setMrtLine('BR')"><i class="dot" style="background:#c48c31"></i>文湖</span>
+      <span class="chip" data-v="Y" onclick="setMrtLine('Y')"><i class="dot" style="background:#e5c100"></i>環狀</span>
+      <span class="chip" data-v="all" onclick="setMrtLine('all')"><i data-ic="layers" data-c="sm"></i>全線隨機</span>
+    </div>
+    <div id="mrtMultiSelectSection">
+      <div class="mrt-hint"><span id="mrtMultiHint"></span><span class="link-btn" onclick="clearCheckedStations()">清空</span></div>
+      <div class="mrt-chips-wrap" id="mrtChipsContainer"></div>
+    </div>
+    <div class="mrt-card" id="mrtSinglePreviewBox">
+      <span class="radar"></span>
+      <div class="mrt-body">
+        <span id="mrtLineBadge">板南線</span>
+        <div id="mrtStationName">忠孝新生站</div>
+        <div id="mrtStationArea"></div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-outline" style="flex:1;height:46px;" id="mrtDrawBtn" onclick="drawRandomMrt()"></button>
+      <button class="btn-sage" style="flex:1.5;height:46px;" id="mrtConfirmBtn" onclick="confirmMrtSearch()"></button>
+    </div>
+  </div>
+</div>
+
+<!-- 抽籤結果 -->
+<div class="modal-backdrop" id="randomModal" onclick="if(event.target===this) closeModal('randomModal')">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('randomModal')" aria-label="關閉"><i data-ic="x"></i></button>
+    <div class="stage"><span class="ring"></span><span class="ring r2"></span><div class="stage-core"><i data-ic="dice" data-c="xl"></i></div></div>
+    <div id="randomResult">
+      <div class="pool" id="modalPoolBadge"></div>
+      <h2 id="modalTitle">店名</h2>
+      <div class="mi-row" id="modalInfo"></div>
+    </div>
+    <div class="skip-notice" id="skipNotice">
+      <span id="skipCountText"></span>
+      <span class="link-btn" onclick="resetSessionSkips()">恢復</span>
+    </div>
+    <div class="modal-grid">
+      <button class="btn-nav" id="modalNavBtn"><i data-ic="navigation"></i>導航</button>
+      <button class="btn-soft" id="modalReviewBtn"><i data-ic="book-open"></i>食記</button>
+      <button class="btn-exclude" id="modalExcludeBtn"><i data-ic="ban"></i>排除再抽</button>
+      <button class="btn-outline" id="modalRedrawBtn"><i data-ic="refresh"></i>重抽</button>
+    </div>
+  </div>
+</div>
+
+<!-- 標籤編輯 -->
+<div class="modal-backdrop" id="tagModal" onclick="if(event.target===this) closeModal('tagModal')">
+  <div class="modal tag-modal">
+    <button class="modal-x" onclick="closeModal('tagModal')" aria-label="關閉"><i data-ic="x"></i></button>
+    <h3 class="m-title"><i data-ic="tag"></i>預算與情境</h3>
+    <div class="tag-picker" id="tagModalPicker" style="margin-bottom:12px;"></div>
+    <div class="field" style="margin-bottom:12px;"><i data-ic="plus-circle"></i><input type="text" id="tagCustomInput" placeholder="自訂標籤（逗號分隔）" /></div>
+    <button class="btn-sage wide" onclick="saveFavTags()"><i data-ic="check"></i>儲存</button>
+  </div>
+</div>
+
+<!-- 用餐時間 -->
+<div class="modal-backdrop" id="mealModal" onclick="if(event.target===this) closeModal('mealModal')">
+  <div class="modal tag-modal">
+    <button class="modal-x" onclick="closeModal('mealModal')" aria-label="關閉"><i data-ic="x"></i></button>
+    <h3 class="m-title"><i data-ic="clock"></i>用餐時間</h3>
+    <div class="field" style="margin-bottom:10px;"><i data-ic="map-pin"></i>
+      <select id="mealDay">
+        <option value="today">今天</option><option value="tomorrow">明天</option>
+        <option value="0">週一</option><option value="1">週二</option><option value="2">週三</option><option value="3">週四</option>
+        <option value="4">週五</option><option value="5">週六</option><option value="6">週日</option>
+      </select></div>
+    <div class="field" style="margin-bottom:10px;"><i data-ic="clock"></i><input type="time" id="mealTimeInput" /></div>
+    <div class="chips" style="justify-content:flex-start;">
+      <span class="chip" data-t="08:00" onclick="setMealQuick(this)">早餐 08:00</span>
+      <span class="chip" data-t="12:00" onclick="setMealQuick(this)">午餐 12:00</span>
+      <span class="chip" data-t="18:30" onclick="setMealQuick(this)">晚餐 18:30</span>
+      <span class="chip" data-t="22:00" onclick="setMealQuick(this)">宵夜 22:00</span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-outline" style="flex:1;height:46px;" onclick="resetMealTime()"><i data-ic="refresh"></i>用現在</button>
+      <button class="btn-sage" style="flex:1.4;height:46px;" onclick="applyMealTime()"><i data-ic="check"></i>套用</button>
+    </div>
+  </div>
+</div>
+
+<!-- 通用對話框（取代 alert / confirm） -->
+<div class="modal-backdrop" id="dialogModal" style="z-index:300;" onclick="if(event.target===this) closeDialog(null)">
+  <div class="modal dlg" role="dialog" aria-modal="true">
+    <div class="dlg-msg" id="dialogMsg"></div>
+    <div class="dlg-actions" id="dialogActions"></div>
+  </div>
+</div>
+
+<script>
+  // ---------- Android 獨立全螢幕 App Manifest（單檔內嵌，無需額外檔案） ----------
+  (() => {
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#3B5B73"/><circle cx="256" cy="256" r="176" fill="none" stroke="#E8EFF4" stroke-opacity=".25" stroke-width="8"/><circle cx="256" cy="256" r="118" fill="none" stroke="#E8EFF4" stroke-opacity=".4" stroke-width="8"/><circle cx="256" cy="256" r="60" fill="none" stroke="#4D8076" stroke-width="10"/><path d="M256 256 L380 132" stroke="#E4EFEC" stroke-width="14" stroke-linecap="round"/><circle cx="256" cy="256" r="20" fill="#4D8076"/></svg>`;
+    const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+    const manifest = {
+      name: '全台美食雷達',
+      short_name: '美食雷達',
+      start_url: location.href,
+      scope: location.origin + location.pathname.replace(/[^/]*$/, ''),
+      display: 'standalone',
+      background_color: '#F1F5F8',
+      theme_color: '#3B5B73',
+      icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+    };
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+    document.head.appendChild(link);
+  })();
+
+  // ---------- 圖示工具 ----------
+  const ic = (n, c = '') => `<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  document.querySelectorAll('i[data-ic]').forEach(e => { e.outerHTML = ic(e.dataset.ic, e.dataset.c || ''); });
+
+  const PRESET_TAGS = ['💰 100元內', '🍚 飯類主食', '🍜 麵食小吃', '🔌 有插座不限時', '👤 一人友善', '🌙 宵夜可吃'];
+  const TAG_ICON = { '💰 100元內': 'coins', '🍚 飯類主食': 'bowl', '🍜 麵食小吃': 'utensils', '🔌 有插座不限時': 'plug', '👤 一人友善': 'user', '🌙 宵夜可吃': 'moon' };
+  const tagText = t => String(t).replace(/^[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/u, '');
+  const tagIcon = t => TAG_ICON[t] || 'tag';
+
+  const mrtStations = [
+    // ==================== BL 板南線（全線 23 站） ====================
+    { name: '頂埔站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '新北市土城區', lat: 24.9595, lon: 121.4190 },
+    { name: '永寧站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '新北市土城區', lat: 24.9669, lon: 121.4363 },
+    { name: '土城站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '新北市土城區', lat: 24.9732, lon: 121.4444 },
+    { name: '海山站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '新北市土城區', lat: 24.9857, lon: 121.4489 },
+    { name: '亞東醫院站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '新北市板橋區', lat: 24.9987, lon: 121.4526 },
+    { name: '府中站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '新北市板橋區', lat: 25.0089, lon: 121.4592 },
+    { name: '板橋站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '新北市板橋區', lat: 25.0143, lon: 121.4633 },
+    { name: '新埔站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '新北市板橋區', lat: 25.0232, lon: 121.4682 },
+    { name: '江子翠站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '新北市板橋區', lat: 25.0302, lon: 121.4725 },
+    { name: '龍山寺站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市萬華區', lat: 25.0353, lon: 121.5003 },
+    { name: '西門站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市萬華區 / 中正區', lat: 25.0422, lon: 121.5084 },
+    { name: '台北車站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市中正區', lat: 25.0468, lon: 121.5177 },
+    { name: '善導寺站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市中正區', lat: 25.0446, lon: 121.5240 },
+    { name: '忠孝新生站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市大安區 / 中正區', lat: 25.0418, lon: 121.5328 },
+    { name: '忠孝復興站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市大安區', lat: 25.0417, lon: 121.5441 },
+    { name: '忠孝敦化站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市大安區', lat: 25.0415, lon: 121.5503 },
+    { name: '國父紀念館站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市大安區 / 信義區', lat: 25.0413, lon: 121.5576 },
+    { name: '市政府站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市信義區', lat: 25.0411, lon: 121.5662 },
+    { name: '永春站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市信義區', lat: 25.0408, lon: 121.5760 },
+    { name: '後山埤站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市信義區 / 南港區', lat: 25.0448, lon: 121.5822 },
+    { name: '昆陽站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市南港區', lat: 25.0505, lon: 121.5932 },
+    { name: '南港站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市南港區', lat: 25.0520, lon: 121.6069 },
+    { name: '南港展覽館站', line: 'BL', lineName: '板南線', color: '#0070bd', area: '台北市南港區', lat: 25.0551, lon: 121.6176 },
+
+    // ==================== R 淡水信義線（全線 29 站） ====================
+    { name: '淡水站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '新北市淡水區', lat: 25.1679, lon: 121.4456 },
+    { name: '紅樹林站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '新北市淡水區', lat: 25.1545, lon: 121.4589 },
+    { name: '竹圍站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '新北市淡水區', lat: 25.1369, lon: 121.4595 },
+    { name: '關渡站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市北投區', lat: 25.1255, lon: 121.4670 },
+    { name: '忠義站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市北投區', lat: 25.1310, lon: 121.4734 },
+    { name: '復興崗站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市北投區', lat: 25.1375, lon: 121.4853 },
+    { name: '北投站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市北投區', lat: 25.1317, lon: 121.4987 },
+    { name: '新北投站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市北投區', lat: 25.1369, lon: 121.5030 },
+    { name: '奇岩站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市北投區', lat: 25.1254, lon: 121.5011 },
+    { name: '唭哩岸站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市北投區', lat: 25.1208, lon: 121.5064 },
+    { name: '石牌站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市北投區', lat: 25.1142, lon: 121.5158 },
+    { name: '明德站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市北投區', lat: 25.1098, lon: 121.5188 },
+    { name: '芝山站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市士林區', lat: 25.1029, lon: 121.5225 },
+    { name: '士林站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市士林區', lat: 25.0935, lon: 121.5262 },
+    { name: '劍潭站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市士林區', lat: 25.0842, lon: 121.5250 },
+    { name: '圓山站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市大同區', lat: 25.0713, lon: 121.5201 },
+    { name: '民權西路站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市大同區 / 中山區', lat: 25.0625, lon: 121.5198 },
+    { name: '雙連站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市大同區 / 中山區', lat: 25.0577, lon: 121.5206 },
+    { name: '中山站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市大同區 / 中山區', lat: 25.0527, lon: 121.5202 },
+    { name: '台北車站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市中正區', lat: 25.0468, lon: 121.5177 },
+    { name: '台大醫院站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市中正區', lat: 25.0420, lon: 121.5163 },
+    { name: '中正紀念堂站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市中正區', lat: 25.0339, lon: 121.5175 },
+    { name: '東門站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市大安區 / 中正區', lat: 25.0339, lon: 121.5288 },
+    { name: '大安森林公園站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市大安區', lat: 25.0335, lon: 121.5352 },
+    { name: '大安站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市大安區', lat: 25.0334, lon: 121.5429 },
+    { name: '信義安和站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市大安區', lat: 25.0331, lon: 121.5530 },
+    { name: '台北101/世貿站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市信義區', lat: 25.0330, lon: 121.5629 },
+    { name: '象山站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市信義區', lat: 25.0328, lon: 121.5700 },
+    { name: '廣慈/奉天宮站', line: 'R', lineName: '淡水信義線', color: '#e3002c', area: '台北市信義區', lat: 25.0379, lon: 121.5826 },
+
+    // ==================== G 松山新店線（全線 20 站） ====================
+    { name: '新店站', line: 'G', lineName: '松山新店線', color: '#008659', area: '新北市新店區', lat: 24.9578, lon: 121.5376 },
+    { name: '新店區公所站', line: 'G', lineName: '松山新店線', color: '#008659', area: '新北市新店區', lat: 24.9677, lon: 121.5414 },
+    { name: '七張站', line: 'G', lineName: '松山新店線', color: '#008659', area: '新北市新店區', lat: 24.9760, lon: 121.5429 },
+    { name: '小碧潭站', line: 'G', lineName: '松山新店線', color: '#008659', area: '新北市新店區', lat: 24.9725, lon: 121.5299 },
+    { name: '大坪林站', line: 'G', lineName: '松山新店線', color: '#008659', area: '新北市新店區', lat: 24.9828, lon: 121.5417 },
+    { name: '景美站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市文山區', lat: 24.9926, lon: 121.5409 },
+    { name: '萬隆站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市文山區', lat: 25.0019, lon: 121.5391 },
+    { name: '公館站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市中正區 / 大安區', lat: 25.0149, lon: 121.5342 },
+    { name: '台電大樓站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市中正區 / 大安區', lat: 25.0206, lon: 121.5281 },
+    { name: '古亭站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市中正區 / 大安區', lat: 25.0267, lon: 121.5227 },
+    { name: '中正紀念堂站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市中正區', lat: 25.0339, lon: 121.5175 },
+    { name: '小南門站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市中正區', lat: 25.0357, lon: 121.5105 },
+    { name: '西門站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市萬華區 / 中正區', lat: 25.0422, lon: 121.5084 },
+    { name: '北門站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市大同區', lat: 25.0495, lon: 121.5102 },
+    { name: '中山站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市大同區 / 中山區', lat: 25.0527, lon: 121.5202 },
+    { name: '松江南京站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市中山區', lat: 25.0519, lon: 121.5332 },
+    { name: '南京復興站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市中山區 / 松山區', lat: 25.0520, lon: 121.5435 },
+    { name: '台北小巨蛋站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市松山區', lat: 25.0517, lon: 121.5520 },
+    { name: '南京三民站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市松山區', lat: 25.0514, lon: 121.5639 },
+    { name: '松山站', line: 'G', lineName: '松山新店線', color: '#008659', area: '台北市松山區 / 信義區', lat: 25.0501, lon: 121.5773 },
+
+    // ==================== O 中和新蘆線（全線 26 站） ====================
+    { name: '南勢角站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市中和區', lat: 24.9901, lon: 121.5088 },
+    { name: '景安站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市中和區', lat: 24.9937, lon: 121.5046 },
+    { name: '永安市場站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市中和區 / 永和區', lat: 25.0024, lon: 121.5110 },
+    { name: '頂溪站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市永和區', lat: 25.0136, lon: 121.5154 },
+    { name: '古亭站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '台北市中正區 / 大安區', lat: 25.0267, lon: 121.5227 },
+    { name: '東門站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '台北市大安區 / 中正區', lat: 25.0339, lon: 121.5288 },
+    { name: '忠孝新生站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '台北市大安區 / 中正區', lat: 25.0418, lon: 121.5328 },
+    { name: '松江南京站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '台北市中山區', lat: 25.0519, lon: 121.5332 },
+    { name: '行天宮站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '台北市中山區', lat: 25.0593, lon: 121.5332 },
+    { name: '中山國小站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '台北市中山區', lat: 25.0627, lon: 121.5265 },
+    { name: '民權西路站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '台北市大同區 / 中山區', lat: 25.0625, lon: 121.5198 },
+    { name: '大橋頭站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '台北市大同區', lat: 25.0634, lon: 121.5127 },
+    { name: '三重國小站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市三重區', lat: 25.0706, lon: 121.4967 },
+    { name: '三和國中站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市三重區', lat: 25.0768, lon: 121.4864 },
+    { name: '徐匯中學站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市蘆洲區', lat: 25.0803, lon: 121.4802 },
+    { name: '三民高中站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市蘆洲區', lat: 25.0857, lon: 121.4731 },
+    { name: '蘆洲站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市蘆洲區', lat: 25.0916, lon: 121.4646 },
+    { name: '台北橋站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市三重區', lat: 25.0630, lon: 121.5003 },
+    { name: '菜寮站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市三重區', lat: 25.0599, lon: 121.4913 },
+    { name: '三重站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市三重區', lat: 25.0557, lon: 121.4842 },
+    { name: '先嗇宮站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市三重區', lat: 25.0463, lon: 121.4714 },
+    { name: '頭前庄站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市新莊區', lat: 25.0398, lon: 121.4614 },
+    { name: '新莊站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市新莊區', lat: 25.0362, lon: 121.4525 },
+    { name: '輔大站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市新莊區', lat: 25.0328, lon: 121.4359 },
+    { name: '丹鳳站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市新莊區', lat: 25.0289, lon: 121.4225 },
+    { name: '迴龍站', line: 'O', lineName: '中和新蘆線', color: '#f8b61c', area: '新北市新莊區 / 桃園龜山區', lat: 25.0218, lon: 121.4115 },
+
+    // ==================== BR 文湖線（全線 24 站） ====================
+    { name: '動物園站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市文山區', lat: 24.9981, lon: 121.5796 },
+    { name: '木柵站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市文山區', lat: 24.9982, lon: 121.5734 },
+    { name: '萬芳社區站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市文山區', lat: 24.9986, lon: 121.5684 },
+    { name: '萬芳醫院站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市文山區', lat: 24.9994, lon: 121.5577 },
+    { name: '辛亥站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市文山區', lat: 25.0051, lon: 121.5570 },
+    { name: '麟光站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市大安區 / 信義區', lat: 25.0186, lon: 121.5586 },
+    { name: '六張犁站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市大安區 / 信義區', lat: 25.0239, lon: 121.5527 },
+    { name: '科技大樓站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市大安區', lat: 25.0260, lon: 121.5435 },
+    { name: '大安站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市大安區', lat: 25.0334, lon: 121.5429 },
+    { name: '忠孝復興站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市大安區', lat: 25.0417, lon: 121.5441 },
+    { name: '南京復興站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市中山區 / 松山區', lat: 25.0520, lon: 121.5435 },
+    { name: '中山國中站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市中山區 / 松山區', lat: 25.0608, lon: 121.5440 },
+    { name: '松山機場站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市松山區', lat: 25.0634, lon: 121.5516 },
+    { name: '大直站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市中山區', lat: 25.0798, lon: 121.5469 },
+    { name: '劍南路站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市中山區', lat: 25.0848, lon: 121.5555 },
+    { name: '西湖站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市內湖區', lat: 25.0822, lon: 121.5669 },
+    { name: '港墘站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市內湖區', lat: 25.0801, lon: 121.5753 },
+    { name: '文德站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市內湖區', lat: 25.0785, lon: 121.5851 },
+    { name: '內湖站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市內湖區', lat: 25.0837, lon: 121.5944 },
+    { name: '大湖公園站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市內湖區', lat: 25.0838, lon: 121.6023 },
+    { name: '葫洲站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市內湖區', lat: 25.0725, lon: 121.6076 },
+    { name: '東湖站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市內湖區', lat: 25.0671, lon: 121.6114 },
+    { name: '南港軟體園區站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市南港區', lat: 25.0603, lon: 121.6161 },
+    { name: '南港展覽館站', line: 'BR', lineName: '文湖線', color: '#c48c31', area: '台北市南港區', lat: 25.0551, lon: 121.6176 },
+
+    // ==================== Y 環狀線（全線 14 站） ====================
+    { name: '大坪林站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市新店區', lat: 24.9828, lon: 121.5417 },
+    { name: '十四張站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市新店區', lat: 24.9845, lon: 121.5277 },
+    { name: '秀朗橋站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市中和區', lat: 24.9905, lon: 121.5252 },
+    { name: '景平站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市中和區', lat: 24.9919, lon: 121.5162 },
+    { name: '景安站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市中和區', lat: 24.9937, lon: 121.5046 },
+    { name: '中和站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市中和區', lat: 25.0022, lon: 121.4965 },
+    { name: '橋和站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市中和區', lat: 25.0048, lon: 121.4903 },
+    { name: '中原站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市中和區', lat: 25.0084, lon: 121.4842 },
+    { name: '板新站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市板橋區', lat: 25.0145, lon: 121.4722 },
+    { name: '板橋站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市板橋區', lat: 25.0143, lon: 121.4633 },
+    { name: '新埔民生站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市板橋區', lat: 25.0261, lon: 121.4668 },
+    { name: '頭前庄站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市新莊區', lat: 25.0398, lon: 121.4614 },
+    { name: '幸福站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市新莊區', lat: 25.0499, lon: 121.4602 },
+    { name: '新北產業園區站', line: 'Y', lineName: '環狀線', color: '#e5c100', area: '新北市新莊區', lat: 25.0616, lon: 121.4598 }
+  ];
+
+  // 站點分組（同名轉乘站合併為一筆，用於搜尋與自動完成）
+  const sn = name => name === '台北車站' ? '台北車' : name.replace(/站$/, '');
+  const normQ = q => q.replace(/\s+/g, '').replace(/臺/g, '台').replace(/站$/, '');
+  const stationGroups = (() => {
+    const m = new Map();
+    mrtStations.forEach(s => { if (!m.has(s.name)) m.set(s.name, { st: s, lines: [] }); m.get(s.name).lines.push(s); });
+    return Array.from(m.values());
+  })();
+
+  const PAGE = 30;
+  let activePage = 'explore';
+  let currentCoords = null;
+  let currentMultiCenters = null;
+  let currentSearchLabel = '';
+  let fetchedPlaces = [];
+  let selectedExploreIds = new Set();
+  let selectedFavIds = new Set();
+  let sessionSkippedIds = new Set();
+  let activeRandomMode = 'explore';
+  let activeFavTag = 'all';
+  let activeVisitFilter = 'all';
+  let parsedCoords = null;
+  let selectedMrt = mrtStations.find(s => s.line === 'BL' && s.name === '忠孝新生站');
+  let checkedStationNames = new Set();
+  let lastToggled = null;
+  let editingTagId = null;
+  let exploreShown = PAGE, favShown = PAGE;
+  let reqId = 0;
+  const flags = { closed: false, chain: false };
+  const placeIndex = new Map();
+
+  function loadJSON(key, fallback) {
+    try { const v = JSON.parse(localStorage.getItem(key)); return v === null || v === undefined ? fallback : v; } catch (e) { return fallback; }
+  }
+  let favList = loadJSON('food_fav', {});
+  let blockList = loadJSON('food_block', {});
+  let searchHistory = loadJSON('food_history', ['台南國華街', '逢甲夜市', '忠孝新生站']);
+  let drawnLog = loadJSON('food_drawn', {});
+  if (!favList || typeof favList !== 'object' || Array.isArray(favList)) favList = {};
+  if (!blockList || typeof blockList !== 'object' || Array.isArray(blockList)) blockList = {};
+  if (!Array.isArray(searchHistory)) searchHistory = [];
+
+  const typeMap = { restaurant: '餐廳', fast_food: '速食 / 小吃', cafe: '咖啡廳', beverage: '飲料店', ice_cream: '冰品甜點' };
+
+  function replay(el, c = 'rev') { if (!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
+  function escapeHtml(str) { return str ? String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])) : ''; }
+  function setLoc(text) {
+    document.getElementById('currentLocationLabel').innerHTML = text ? ic('map-pin', 'sm') + escapeHtml(text) : '';
+    document.getElementById('refreshBtn').style.display = text ? 'inline-flex' : 'none';
+  }
+  const miChip = (i, t) => `<span class="mi">${ic(i, 'sm')}${escapeHtml(t)}</span>`;
+  const getPlace = id => favList[id] || placeIndex.get(id);
+
+  // ---------- 通用對話框 ----------
+  let dialogResolve = null;
+  function uiDialog(msg, buttons) {
+    return new Promise(res => {
+      if (dialogResolve) dialogResolve(null);
+      dialogResolve = res;
+      document.getElementById('dialogMsg').innerText = msg;
+      const box = document.getElementById('dialogActions');
+      box._btns = buttons;
+      box.innerHTML = buttons.map((b, i) => `<button class="${b.cls || 'btn-outline'}" data-i="${i}">${escapeHtml(b.label)}</button>`).join('');
+      document.getElementById('dialogModal').classList.add('show');
+      const first = box.querySelector('button:last-child'); if (first) first.focus();
+    });
+  }
+  function closeDialog(v) {
+    document.getElementById('dialogModal').classList.remove('show');
+    const r = dialogResolve; dialogResolve = null; if (r) r(v);
+  }
+  document.getElementById('dialogActions').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    closeDialog(document.getElementById('dialogActions')._btns[+b.dataset.i].value);
+  });
+  const uiAlert = msg => uiDialog(msg, [{ label: '好', value: true, cls: 'btn-sage' }]);
+  const uiConfirm = async (msg, okLabel = '確定', danger = false) =>
+    (await uiDialog(msg, [{ label: '取消', value: false }, { label: okLabel, value: true, cls: danger ? 'btn-exclude' : 'btn-sage' }])) === true;
+
+  // ---------- 儲存 / 備份 ----------
+  function saveStorage() {
+    try {
+      localStorage.setItem('food_fav', JSON.stringify(favList));
+      localStorage.setItem('food_block', JSON.stringify(blockList));
+      localStorage.setItem('food_history', JSON.stringify(searchHistory));
+    } catch (e) {}
+    const n = Object.keys(favList).length;
+    const nb = document.getElementById('navFavCount');
+    nb.innerText = n;
+    nb.style.display = n ? 'grid' : 'none';
+    updateVisitCounts();
+  }
+
+  function updateVisitCounts() {
+    const all = Object.values(favList);
+    const visited = all.filter(p => !!p.visited).length;
+    document.getElementById('vcount-all').innerText = all.length;
+    document.getElementById('vcount-unvisited').innerText = all.length - visited;
+    document.getElementById('vcount-visited').innerText = visited;
+  }
+
+  const daysSince = ts => Math.floor((Date.now() - ts) / 86400000);
+  function updateBackupUI() {
+    const last = +localStorage.getItem('food_last_backup') || 0;
+    const info = document.getElementById('backupInfo');
+    info.innerHTML = ic('clock', 'sm') + (last ? `上次備份：${daysSince(last) === 0 ? '今天' : daysSince(last) + ' 天前'}` : '尚未備份（換手機前建議匯出保存）');
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), favList, blockList, searchHistory }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `美食口袋名單備份_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    try { localStorage.setItem('food_last_backup', String(Date.now())); } catch (e) {}
+    updateBackupUI();
+  }
+
+  const cleanMap = obj => {
+    const out = {};
+    if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+      Object.keys(obj).forEach(k => { const v = obj[k]; if (v && typeof v === 'object' && typeof v.id === 'string' && typeof v.name === 'string') out[k] = v; });
+    }
+    return out;
+  };
+
+  function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      let parsed;
+      try { parsed = JSON.parse(e.target.result); } catch (err) { await uiAlert('檔案格式錯誤'); return; }
+      const fav = cleanMap(parsed && parsed.favList), blk = cleanMap(parsed && parsed.blockList);
+      if (!parsed || (!Object.keys(fav).length && !Object.keys(blk).length && !(parsed.favList || parsed.blockList))) { await uiAlert('檔案格式錯誤'); return; }
+      const choice = await uiDialog(`備份內容：口袋 ${Object.keys(fav).length} 間、黑名單 ${Object.keys(blk).length} 間\n要如何還原？`, [
+        { label: '取消', value: null },
+        { label: '合併', value: 'merge', cls: 'btn-soft' },
+        { label: '覆蓋', value: 'replace', cls: 'btn-exclude' }
+      ]);
+      if (!choice) return;
+      const hist = Array.isArray(parsed.searchHistory) ? parsed.searchHistory.filter(x => typeof x === 'string') : [];
+      if (choice === 'replace') {
+        if (parsed.favList) favList = fav;
+        if (parsed.blockList) blockList = blk;
+        if (hist.length) searchHistory = hist.slice(0, 6);
+      } else {
+        favList = { ...favList, ...fav };
+        blockList = { ...blockList, ...blk };
+        searchHistory = [...new Set([...searchHistory, ...hist])].slice(0, 6);
+      }
+      saveStorage(); renderBlockList(); renderHistoryPills(); updateBackupUI();
+      await uiAlert('還原完成');
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  // ---------- 頁面 ----------
+  function switchPage(page) {
+    activePage = page;
+    ['explore', 'fav', 'add', 'manage'].forEach(p => {
+      document.getElementById('page-' + p).classList.toggle('active', p === page);
+      document.getElementById('nav-' + p).classList.toggle('active', p === page);
+    });
+    const titles = { explore: ['compass', '全台美食探索'], fav: ['bookmark', '口袋名單'], add: ['plus-circle', '新增私房'], manage: ['sliders', '黑名單與備份'] };
+    document.getElementById('pageTitle').innerHTML = ic(titles[page][0], 'lg') + titles[page][1];
+    window.scrollTo({ top: 0 });
+    if (page === 'fav') { favShown = PAGE; renderFav(); }
+    if (page === 'manage') { renderBlockList(); updateBackupUI(); }
+    if (page === 'add') renderNewTagPicker();
+  }
+
+  function renderHistoryPills() {
+    const container = document.getElementById('historyPills');
+    container.innerHTML = searchHistory.map((h, i) => `<span class="pill" data-hi="${i}">${ic('clock', 'sm')}${escapeHtml(h)}</span>`).join('');
+  }
+  document.getElementById('historyPills').addEventListener('click', e => {
+    const p = e.target.closest('[data-hi]'); if (!p) return;
+    quickSearchText(searchHistory[+p.dataset.hi]);
+  });
+
+  function addSearchHistory(label) {
+    if (!label || label.includes('、')) return;
+    searchHistory = [label, ...searchHistory.filter(x => x !== label)].slice(0, 6);
+    saveStorage();
+    renderHistoryPills();
+  }
+
+  function quickSearchText(text) {
+    document.getElementById('placeInput').value = text;
+    searchByPlace();
+  }
+
+  // ---------- 站名自動完成 / 本機站點優先 ----------
+  let suggestList = [], suggestActive = -1;
+  function renderSuggest() {
+    const el = document.getElementById('placeSuggest');
+    const q = normQ(document.getElementById('placeInput').value);
+    if (!q) { hideSuggest(); return; }
+    const rank = g => { const n = sn(g.st.name); return n === q ? 0 : n.startsWith(q) ? 1 : 2; };
+    suggestList = stationGroups.filter(g => sn(g.st.name).includes(q)).sort((a, b) => rank(a) - rank(b)).slice(0, 6);
+    if (!suggestList.length) { hideSuggest(); return; }
+    if (suggestActive >= suggestList.length) suggestActive = -1;
+    el.innerHTML = suggestList.map((g, i) => `<div class="sg-item ${i === suggestActive ? 'active' : ''}" role="option" data-i="${i}">
+      ${g.lines.map(l => `<i class="dot" style="background:${l.color}"></i>`).join('')}<span class="sg-name">${escapeHtml(g.st.name)}</span>
+      <span class="sg-line">${g.lines.map(l => escapeHtml(l.lineName)).join(' · ')}</span></div>`).join('');
+    el.classList.add('show');
+  }
+  function hideSuggest() { suggestActive = -1; document.getElementById('placeSuggest').classList.remove('show'); }
+  function hideSuggestSoon() { setTimeout(hideSuggest, 150); }
+  function pickSuggest(i) {
+    const g = suggestList[i]; if (!g) return;
+    hideSuggest();
+    document.getElementById('placeInput').value = g.st.name;
+    runSingleStationSearch(g.st);
+  }
+  document.getElementById('placeSuggest').addEventListener('pointerdown', e => {
+    const it = e.target.closest('.sg-item'); if (!it) return;
+    e.preventDefault(); pickSuggest(+it.dataset.i);
+  });
+  function onPlaceKey(e) {
+    const shown = document.getElementById('placeSuggest').classList.contains('show');
+    if (e.key === 'ArrowDown' && shown) { e.preventDefault(); suggestActive = (suggestActive + 1) % suggestList.length; renderSuggest(); }
+    else if (e.key === 'ArrowUp' && shown) { e.preventDefault(); suggestActive = (suggestActive - 1 + suggestList.length) % suggestList.length; renderSuggest(); }
+    else if (e.key === 'Escape') hideSuggest();
+    else if (e.key === 'Enter') { e.preventDefault(); if (shown && suggestActive >= 0) pickSuggest(suggestActive); else searchByPlace(); }
+  }
+
+  // ==================== 雙北捷運輔助功能 ====================
+  function openMrtModal() {
+    checkedStationNames.clear();
+    onMrtLineChange();
+    document.getElementById('mrtModal').classList.add('show');
+  }
+
+  function setMrtLine(v) {
+    document.getElementById('mrtLineSelect').value = v;
+    onMrtLineChange();
+  }
+
+  function onMrtLineChange() {
+    checkedStationNames.clear();
+    const lineFilter = document.getElementById('mrtLineSelect').value;
+    document.querySelectorAll('#mrtChips .chip').forEach(c => c.classList.toggle('active', c.dataset.v === lineFilter));
+    const multiSection = document.getElementById('mrtMultiSelectSection');
+    if (lineFilter === 'all') {
+      multiSection.style.display = 'none';
+    } else {
+      multiSection.style.display = 'block';
+      renderMrtChips();
+    }
+    drawRandomMrt();
+    updateMrtModalButtons();
+  }
+
+  function renderMrtChips() {
+    const lineFilter = document.getElementById('mrtLineSelect').value;
+    const stations = mrtStations.filter(s => s.line === lineFilter);
+    document.getElementById('mrtChipsContainer').innerHTML = stations.map(s => {
+      const isChecked = checkedStationNames.has(s.name);
+      return `<span class="mrt-chip ${isChecked ? 'checked' : ''}" data-name="${escapeHtml(s.name)}">${isChecked ? ic('check', 'sm') : ''}${escapeHtml(s.name)}</span>`;
+    }).join('');
+  }
+  document.getElementById('mrtChipsContainer').addEventListener('click', e => {
+    const c = e.target.closest('.mrt-chip'); if (c) toggleMrtChip(c.dataset.name);
+  });
+
+  function toggleMrtChip(name) {
+    if (checkedStationNames.has(name)) checkedStationNames.delete(name); else checkedStationNames.add(name);
+    renderMrtChips();
+    updateMrtModalButtons();
+  }
+
+  function clearCheckedStations() {
+    checkedStationNames.clear();
+    renderMrtChips();
+    updateMrtModalButtons();
+  }
+
+  function updateMrtModalButtons() {
+    const count = checkedStationNames.size;
+    const previewBox = document.getElementById('mrtSinglePreviewBox');
+    const drawBtn = document.getElementById('mrtDrawBtn');
+    const confirmBtn = document.getElementById('mrtConfirmBtn');
+    const hint = document.getElementById('mrtMultiHint');
+    if (count > 0) {
+      previewBox.style.display = 'none';
+      hint.innerHTML = `${ic('check-circle', 'sm')}已選 <strong style="color:var(--sage-d);">${count}</strong> 站`;
+      drawBtn.innerHTML = `${ic('dice')}從 ${count} 站盲抽`;
+      confirmBtn.innerHTML = count === 1
+        ? `${ic('search')}搜「${escapeHtml(Array.from(checkedStationNames)[0])}」`
+        : `${ic('search')}聯合搜 ${count} 站`;
+    } else {
+      previewBox.style.display = 'block';
+      hint.innerHTML = `${ic('train', 'sm')}勾選站點（可多選）`;
+      drawBtn.innerHTML = `${ic('dice')}換抽`;
+      confirmBtn.innerHTML = `${ic('search')}搜這站附近`;
+    }
+  }
+
+  function drawRandomMrt() {
+    const lineFilter = document.getElementById('mrtLineSelect').value;
+    const count = checkedStationNames.size;
+    if (count > 0) {
+      const pool = mrtStations.filter(s => s.line === lineFilter && checkedStationNames.has(s.name));
+      selectedMrt = pool[Math.floor(Math.random() * pool.length)];
+      closeModal('mrtModal');
+      runSingleStationSearch(selectedMrt);
+      return;
+    }
+    let pool = lineFilter === 'all'
+      ? stationGroups.map(g => g.st)
+      : mrtStations.filter(s => s.line === lineFilter);
+    selectedMrt = pool[Math.floor(Math.random() * pool.length)];
+    const badge = document.getElementById('mrtLineBadge');
+    badge.innerHTML = ic('train', 'sm') + selectedMrt.lineName;
+    badge.style.background = selectedMrt.color;
+    document.getElementById('mrtStationName').innerText = selectedMrt.name;
+    document.getElementById('mrtStationArea').innerHTML = ic('map-pin', 'sm') + escapeHtml(selectedMrt.area);
+    replay(document.querySelector('#mrtSinglePreviewBox .mrt-body'));
+  }
+
+  function confirmMrtSearch() {
+    closeModal('mrtModal');
+    const count = checkedStationNames.size;
+    const curLine = document.getElementById('mrtLineSelect').value;
+    if (count > 1) {
+      const selectedList = mrtStations.filter(s => s.line === curLine && checkedStationNames.has(s.name));
+      if (document.getElementById('radiusSelect').value === '2500') {
+        document.getElementById('radiusSelect').value = '500';
+      }
+      currentCoords = null;
+      currentMultiCenters = selectedList.map(s => ({ name: s.name, lat: s.lat, lon: s.lon }));
+      const labelNames = selectedList.map(s => sn(s.name)).join('、');
+      currentSearchLabel = labelNames;
+      document.getElementById('placeInput').value = labelNames;
+      setLoc(`聯合 ${count} 站：${labelNames}`);
+      fetchMultiCentersFood(currentMultiCenters);
+    } else if (count === 1) {
+      runSingleStationSearch(mrtStations.find(s => s.line === curLine && checkedStationNames.has(s.name)));
+    } else {
+      runSingleStationSearch(selectedMrt);
+    }
+  }
+
+  function runSingleStationSearch(station) {
+    if (document.getElementById('radiusSelect').value === '2500') {
+      document.getElementById('radiusSelect').value = '800';
+    }
+    currentMultiCenters = null;
+    currentCoords = { lat: station.lat, lon: station.lon };
+    currentSearchLabel = station.name;
+    document.getElementById('placeInput').value = station.name;
+    setLoc(station.name);
+    addSearchHistory(station.name);
+    fetchNearbyFood(station.lat, station.lon);
+  }
+
+  // ---------- 搜尋 ----------
+  async function fetchT(url, opts = {}, ms = 15000) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    try { return await fetch(url, { ...opts, signal: ctrl.signal }); } finally { clearTimeout(t); }
+  }
+
+  const searchCache = new Map(); const CACHE_TTL = 10 * 60 * 1000;
+  function cacheGet(key) { const c = searchCache.get(key); if (c && Date.now() - c.t < CACHE_TTL) return c.v; searchCache.delete(key); return null; }
+  function cacheSet(key, v) { searchCache.set(key, { t: Date.now(), v }); if (searchCache.size > 20) searchCache.delete(searchCache.keys().next().value); }
+
+  function refreshSearch() {
+    searchCache.clear();
+    if (currentMultiCenters && currentMultiCenters.length) fetchMultiCentersFood(currentMultiCenters);
+    else if (currentCoords) fetchNearbyFood(currentCoords.lat, currentCoords.lon);
+  }
+  const retryBtn = () => `<button class="btn-outline" onclick="refreshSearch()">${ic('refresh')}重試</button>`;
+
+  function useCurrentLocation() {
+    if (!navigator.geolocation) { uiAlert('此瀏覽器不支援定位功能'); return; }
+    const my = ++reqId;
+    setExploreStatus('定位中…');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        if (my !== reqId) return;
+        currentMultiCenters = null;
+        currentCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        currentSearchLabel = '';
+        setLoc(`目前位置 (${currentCoords.lat.toFixed(4)}, ${currentCoords.lon.toFixed(4)})`);
+        fetchNearbyFood(currentCoords.lat, currentCoords.lon);
+      },
+      () => { if (my === reqId) setExploreStatus('無法取得定位權限，請直接輸入地標或景點搜尋。'); },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  }
+
+  async function searchByPlace() {
+    hideSuggest();
+    let query = document.getElementById('placeInput').value.trim();
+    if (!query) return;
+    // 若符合內建雙北站點則秒開；否則交給 Photon 搜尋全台各地
+    const nq = normQ(query);
+    const exact = stationGroups.find(g => sn(g.st.name) === nq);
+    if (exact) { runSingleStationSearch(exact.st); return; }
+    if (nq.length >= 2) {
+      const part = stationGroups.filter(g => sn(g.st.name).includes(nq));
+      if (part.length === 1) { runSingleStationSearch(part[0].st); return; }
+    }
+    if (query.endsWith('區') && query.length <= 5) {
+      document.getElementById('radiusSelect').value = '2500';
+    }
+    const my = ++reqId;
+    setExploreStatus(`尋找「${escapeHtml(query)}」…`);
+    try {
+      const searchQuery = query.includes('台灣') ? query : `台灣 ${query}`;
+      const res = await fetchT(`https://photon.komoot.io/api/?q=${encodeURIComponent(searchQuery)}&limit=1`, {}, 8000);
+      const data = await res.json();
+      if (my !== reqId) return;
+      if (!data.features || data.features.length === 0) {
+        setExploreStatus(`找不到「${escapeHtml(query)}」，加上縣市名稱再試試（如：台南國華街）。`);
+        return;
+      }
+      const [lon, lat] = data.features[0].geometry.coordinates;
+      const props = data.features[0].properties;
+      currentMultiCenters = null;
+      currentCoords = { lat, lon };
+      currentSearchLabel = props.name || query;
+      setLoc(currentSearchLabel);
+      addSearchHistory(query);
+      fetchNearbyFood(lat, lon);
+    } catch (e) {
+      if (my === reqId) setExploreStatus(`無法取得位置，請稍後再試<button class="btn-outline" onclick="searchByPlace()">${ic('refresh')}重試</button>`);
+    }
+  }
+
+  function reSearchIfReady() {
+    if (currentMultiCenters && currentMultiCenters.length > 0) {
+      fetchMultiCentersFood(currentMultiCenters);
+    } else if (currentCoords) {
+      fetchNearbyFood(currentCoords.lat, currentCoords.lon);
+    }
+  }
+
+  const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  const AMEN = 'restaurant|fast_food|cafe|beverage|ice_cream';
+  const isChainTags = t => !!(t.brand || t['brand:wikidata'] || t['brand:zh'] || t['brand:en']);
+
+  function toPlace(el, lat, lon, areaLabel) {
+    const pLat = el.lat || (el.center && el.center.lat);
+    const pLon = el.lon || (el.center && el.center.lon);
+    const rawAmenity = el.tags.amenity;
+    return {
+      id: `${el.type}_${el.id}`,
+      name: el.tags['name:zh'] || el.tags.name,
+      area: areaLabel,
+      category: (rawAmenity === 'ice_cream') ? 'beverage' : rawAmenity,
+      cuisine: el.tags.cuisine || '',
+      opening_hours: el.tags.opening_hours || '',
+      chain: isChainTags(el.tags),
+      lat: pLat, lon: pLon,
+      dist: Math.round(calcDistance(lat, lon, pLat, pLon))
+    };
+  }
+
+  async function fetchMultiCentersFood(centers) {
+    const radius = document.getElementById('radiusSelect').value;
+    selectedExploreIds.clear();
+    sessionSkippedIds.clear();
+    const key = 'm|' + centers.map(c => c.name).sort().join(',') + '|' + radius;
+    const hit = cacheGet(key);
+    const my = ++reqId;
+    if (hit) { fetchedPlaces = hit.map(p => ({ ...p })); exploreShown = PAGE; renderExplore(); return; }
+    setExploreStatus(`聯合掃描 ${centers.length} 站…`);
+
+    const unionParts = centers.map(c =>
+      `node["amenity"~"${AMEN}"](around:${radius},${c.lat},${c.lon});way["amenity"~"${AMEN}"](around:${radius},${c.lat},${c.lon});`
+    ).join('');
+    const overpassQuery = `[out:json][timeout:25];(${unionParts});out center;`;
+
+    for (let ep of OVERPASS) {
+      try {
+        const res = await fetchT(ep, { method: 'POST', body: 'data=' + encodeURIComponent(overpassQuery) }, 28000);
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (my !== reqId) return;
+        const uniqueMap = new Map();
+        (json.elements || [])
+          .filter(el => el.tags && (el.tags['name:zh'] || el.tags.name))
+          .forEach(el => {
+            const id = `${el.type}_${el.id}`;
+            if (uniqueMap.has(id)) return;
+            const pLat = el.lat || (el.center && el.center.lat);
+            const pLon = el.lon || (el.center && el.center.lon);
+            let nearest = centers[0], minDist = Infinity;
+            centers.forEach(c => {
+              const d = calcDistance(c.lat, c.lon, pLat, pLon);
+              if (d < minDist) { minDist = d; nearest = c; }
+            });
+            uniqueMap.set(id, toPlace(el, nearest.lat, nearest.lon, nearest.name));
+          });
+        fetchedPlaces = Array.from(uniqueMap.values()).sort((a, b) => a.dist - b.dist);
+        cacheSet(key, fetchedPlaces.map(p => ({ ...p })));
+        exploreShown = PAGE;
+        renderExplore();
+        return;
+      } catch (e) { if (my !== reqId) return; }
+    }
+    if (my === reqId) setExploreStatus(`無法連線地圖伺服器${retryBtn()}`);
+  }
+
+  async function fetchNearbyFood(lat, lon) {
+    const radius = document.getElementById('radiusSelect').value;
+    selectedExploreIds.clear();
+    sessionSkippedIds.clear();
+    const key = `s|${lat.toFixed(4)}|${lon.toFixed(4)}|${radius}`;
+    const hit = cacheGet(key);
+    const my = ++reqId;
+    if (hit) { fetchedPlaces = hit.map(p => ({ ...p, area: currentSearchLabel })); exploreShown = PAGE; renderExplore(); return; }
+    setExploreStatus('雷達掃描中…');
+    const overpassQuery = `[out:json][timeout:20];(node["amenity"~"${AMEN}"](around:${radius},${lat},${lon});way["amenity"~"${AMEN}"](around:${radius},${lat},${lon}););out center;`;
+
+    for (let ep of OVERPASS) {
+      try {
+        const res = await fetchT(ep, { method: 'POST', body: 'data=' + encodeURIComponent(overpassQuery) }, 24000);
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (my !== reqId) return;
+        fetchedPlaces = (json.elements || [])
+          .filter(el => el.tags && (el.tags['name:zh'] || el.tags.name))
+          .map(el => toPlace(el, lat, lon, currentSearchLabel))
+          .sort((a, b) => a.dist - b.dist);
+        cacheSet(key, fetchedPlaces.map(p => ({ ...p })));
+        exploreShown = PAGE;
+        renderExplore();
+        return;
+      } catch (e) { if (my !== reqId) return; }
+    }
+    if (my === reqId) setExploreStatus(`無法連線地圖伺服器${retryBtn()}`);
+  }
+
+  function calcDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371e3, φ1 = lat1 * Math.PI / 180, φ2 = lat2 * Math.PI / 180;
+    const Δφ = (lat2 - lat1) * Math.PI / 180, Δλ = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(Δφ/2)**2 + Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ/2)**2;
+    return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  }
+
+  // ---------- 營業時間 ----------
+  const TPE_FMT = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+  function taipeiNow() {
+    const parts = TPE_FMT.formatToParts(new Date());
+    const g = t => parts.find(x => x.type === t).value;
+    let h = +g('hour'); if (h === 24) h = 0;
+    return { d: { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 }[g('weekday')], m: h * 60 + +g('minute') };
+  }
+
+  let mealTime = loadJSON('food_meal', null);
+  if (!mealTime || typeof mealTime.m !== 'number' || mealTime.m < 0 || mealTime.m >= 1440) mealTime = null;
+  const DAYN = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
+  const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  function evalNow() {
+    const t = taipeiNow();
+    if (!mealTime) return t;
+    const d = mealTime.day === 'today' ? t.d : mealTime.day === 'tomorrow' ? (t.d + 1) % 7 : (+mealTime.day % 7);
+    return { d, m: mealTime.m };
+  }
+  function mealLabel() {
+    if (!mealTime) return '現在';
+    const dl = mealTime.day === 'today' ? '今天' : mealTime.day === 'tomorrow' ? '明天' : DAYN[+mealTime.day % 7];
+    return `${dl} ${hhmm(mealTime.m)}`;
+  }
+  const openLabel = o => mealTime ? `${hhmm(mealTime.m)} ${o ? '營業' : '休息'}` : (o ? '營業中' : '休息中');
+  function refreshMealUI() {
+    document.querySelectorAll('.meal-btn').forEach(b => { b.innerHTML = ic('clock', 'sm') + '用餐：' + mealLabel(); b.classList.toggle('on', !!mealTime); });
+    document.querySelectorAll('.tgl[data-k="closed"]').forEach(b => { b.innerHTML = ic('clock', 'sm') + (mealTime ? `隱藏 ${hhmm(mealTime.m)} 休息` : '隱藏休息中'); });
+  }
+  function rerenderForMeal() {
+    refreshMealUI();
+    exploreShown = PAGE; favShown = PAGE;
+    renderExplore(); if (activePage === 'fav') renderFav();
+  }
+  function openMealModal() {
+    let day = 'today', m;
+    if (mealTime) { day = mealTime.day; m = mealTime.m; } else { m = taipeiNow().m; m = Math.min(1439, Math.ceil(m / 30) * 30); }
+    document.getElementById('mealDay').value = day;
+    document.getElementById('mealTimeInput').value = hhmm(m);
+    document.getElementById('mealModal').classList.add('show');
+  }
+  function setMealQuick(el) { document.getElementById('mealTimeInput').value = el.dataset.t; }
+  function applyMealTime() {
+    const v = document.getElementById('mealTimeInput').value;
+    const mm = v && v.match(/^(\d{1,2}):(\d{2})/);
+    if (!mm) { uiAlert('請選擇用餐時間'); return; }
+    mealTime = { day: document.getElementById('mealDay').value, m: +mm[1] * 60 + +mm[2] };
+    try { localStorage.setItem('food_meal', JSON.stringify(mealTime)); } catch (e) {}
+    closeModal('mealModal');
+    rerenderForMeal();
+  }
+  function resetMealTime() {
+    mealTime = null;
+    try { localStorage.removeItem('food_meal'); } catch (e) {}
+    closeModal('mealModal');
+    rerenderForMeal();
+  }
+  const DAYIDX = { Mo: 0, Tu: 1, We: 2, Th: 3, Fr: 4, Sa: 5, Su: 6 };
+  function parseDays(str) {
+    str = str.trim();
+    if (!str) return new Set([0, 1, 2, 3, 4, 5, 6]);
+    const set = new Set();
+    for (const part of str.split(',')) {
+      const m = part.trim().match(/^([A-Z][a-z])(?:\s*-\s*([A-Z][a-z]))?$/);
+      if (!m || !(m[1] in DAYIDX) || (m[2] && !(m[2] in DAYIDX))) return null;
+      const a = DAYIDX[m[1]], b = m[2] ? DAYIDX[m[2]] : a;
+      for (let d = a; ; d = (d + 1) % 7) { set.add(d); if (d === b) break; }
+    }
+    return set;
+  }
+  function isOpenNow(str, now) {
+    if (!str) return null;
+    const s = String(str).trim();
+    if (/^24\/7$/i.test(s)) return true;
+    const { d: today, m } = now || evalNow();
+    const yest = (today + 6) % 7;
+    const re = /^([A-Za-z,\-\s]*?)\s*((?:\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})(?:\s*,\s*\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})*|off|closed)$/i;
+    let openToday = false, carry = false, any = false;
+    for (const raw of s.split(';')) {
+      const rule = raw.trim();
+      if (!rule || /^(PH|SH)\b/i.test(rule)) continue;
+      const mm = rule.match(re); if (!mm) return null;
+      const days = parseDays(mm[1]); if (!days) return null;
+      any = true;
+      const body = mm[2].toLowerCase();
+      const ivs = (body === 'off' || body === 'closed') ? [] : body.split(',').map(x => {
+        const q = x.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+        return [+q[1] * 60 + +q[2], +q[3] * 60 + +q[4]];
+      });
+      if (days.has(today)) openToday = ivs.some(([a, b]) => a < b ? (m >= a && m < b) : m >= a);
+      if (days.has(yest)) carry = ivs.some(([a, b]) => a >= b && m < b);
+    }
+    return any ? (openToday || carry) : null;
+  }
+  const openBadge = p => {
+    const o = isOpenNow(p.opening_hours);
+    return o === true ? `<span class="badge badge-open">${ic('clock', 'sm')}${openLabel(true)}</span>`
+      : o === false ? `<span class="badge badge-closed">${ic('clock', 'sm')}${openLabel(false)}</span>` : '';
+  };
+
+  // ---------- 篩選與渲染 ----------
+  function toggleFlag(k) {
+    flags[k] = !flags[k];
+    document.querySelectorAll(`.tgl[data-k="${k}"]`).forEach(b => { b.classList.toggle('on', flags[k]); b.setAttribute('aria-pressed', flags[k]); });
+    exploreShown = PAGE; favShown = PAGE;
+    renderExplore(); if (activePage === 'fav') renderFav();
+  }
+  function onExploreFilter() { exploreShown = PAGE; renderExplore(); }
+  function onFavFilter() { favShown = PAGE; renderFav(); }
+
+  function getFilteredExplore() {
+    const cat = document.getElementById('categoryFilter').value;
+    const kw = document.getElementById('exploreKeyword').value.trim().toLowerCase();
+    return fetchedPlaces.filter(p => {
+      if (blockList[p.id]) return false;
+      if (cat === 'main_meal') {
+        if (p.category !== 'restaurant' && p.category !== 'fast_food') return false;
+      } else if (cat !== 'all' && p.category !== cat) {
+        return false;
+      }
+      if (kw && !p.name.toLowerCase().includes(kw) && !(p.cuisine || '').toLowerCase().includes(kw) && !(p.area || '').toLowerCase().includes(kw)) return false;
+      if (flags.closed && isOpenNow(p.opening_hours) === false) return false;
+      if (flags.chain && p.chain) return false;
+      return true;
+    });
+  }
+
+  function shuffleExplore() {
+    for (let i = fetchedPlaces.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [fetchedPlaces[i], fetchedPlaces[j]] = [fetchedPlaces[j], fetchedPlaces[i]];
+    }
+    exploreShown = PAGE;
+    renderExplore();
+  }
+
+  function updateExploreBar(items) {
+    const selectBar = document.getElementById('exploreSelectBar');
+    const btn = document.getElementById('exploreRandomBtn');
+    const activeSel = items.filter(p => selectedExploreIds.has(p.id)).length;
+    if (items.length > 0) {
+      selectBar.style.display = 'flex';
+      if (activeSel > 0) {
+        btn.innerHTML = `${ic('target')}從已選 ${activeSel} 間抽籤`;
+        btn.classList.add('custom-pool');
+        document.getElementById('exploreSelectedLabel').innerHTML = `${ic('check-circle', 'sm')}已選 <strong style="color:var(--sage-d);">${activeSel}</strong> 間`;
+      } else {
+        btn.innerHTML = `${ic('dice')}隨機抽一間`;
+        btn.classList.remove('custom-pool');
+        document.getElementById('exploreSelectedLabel').innerHTML = `${ic('target', 'sm')}勾選可指定抽籤池`;
+      }
+    } else {
+      selectBar.style.display = 'none';
+      btn.innerHTML = `${ic('dice')}隨機抽一間`;
+      btn.classList.remove('custom-pool');
+    }
+  }
+
+  function renderExplore() {
+    const items = getFilteredExplore();
+    updateExploreBar(items);
+    if (items.length === 0) {
+      setExploreStatus(fetchedPlaces.length === 0
+        ? `點擊上方「搜我目前所在位置」，或輸入全台任何地標開始探索`
+        : '沒有符合的店家，試試放寬篩選條件');
+      return;
+    }
+    const shown = items.slice(0, exploreShown);
+    let html = shown.map(p => renderPlaceCard(p, 'explore')).join('');
+    if (items.length > shown.length) html += `<button class="btn-outline more-btn" data-act="more" data-mode="explore">${ic('layers', 'sm')}顯示更多（${items.length - shown.length}）</button>`;
+    document.getElementById('exploreList').innerHTML = html;
+    lastToggled = null;
+  }
+
+  function setVisitFilter(status) {
+    activeVisitFilter = status;
+    ['all', 'unvisited', 'visited'].forEach(s => {
+      document.getElementById('vtab-' + s).classList.toggle('active', s === status);
+    });
+    document.getElementById('visitSeg').dataset.i = ['all', 'unvisited', 'visited'].indexOf(status);
+    selectedFavIds.clear();
+    favShown = PAGE;
+    renderFav();
+  }
+
+  function renderFavTagPills() {
+    const container = document.getElementById('tagFilterPills');
+    const allTags = ['all', ...PRESET_TAGS];
+    container.innerHTML = allTags.map(t => {
+      const label = t === 'all' ? ic('tag', 'sm') + '全部' : ic(tagIcon(t), 'sm') + escapeHtml(tagText(t));
+      return `<span class="pill ${activeFavTag === t ? 'active' : ''}" data-tag="${escapeHtml(t)}">${label}</span>`;
+    }).join('');
+  }
+  document.getElementById('tagFilterPills').addEventListener('click', e => {
+    const p = e.target.closest('[data-tag]'); if (p) setFavTag(p.dataset.tag);
+  });
+
+  function setFavTag(tag) {
+    activeFavTag = tag;
+    selectedFavIds.clear();
+    favShown = PAGE;
+    renderFavTagPills();
+    renderFav();
+  }
+
+  function getFilteredFav() {
+    const kw = document.getElementById('favKeyword').value.trim().toLowerCase();
+    return Object.values(favList).filter(p => {
+      if (activeVisitFilter === 'unvisited' && p.visited) return false;
+      if (activeVisitFilter === 'visited' && !p.visited) return false;
+      if (activeFavTag !== 'all' && !(p.tags || []).includes(activeFavTag)) return false;
+      if (kw && !p.name.toLowerCase().includes(kw) && !(p.area || '').toLowerCase().includes(kw) && !(p.note || '').toLowerCase().includes(kw)) return false;
+      if (flags.closed && isOpenNow(p.opening_hours) === false) return false;
+      return true;
+    });
+  }
+
+  function updateFavBar(items) {
+    const selectBar = document.getElementById('favSelectBar');
+    const btn = document.getElementById('favRandomBtn');
+    const activeSel = items.filter(p => selectedFavIds.has(p.id)).length;
+    if (items.length > 0) {
+      selectBar.style.display = 'flex';
+      if (activeSel > 0) {
+        btn.innerHTML = `${ic('target')}從已選 ${activeSel} 間抽籤`;
+        btn.classList.add('custom-pool');
+        document.getElementById('favSelectedLabel').innerHTML = `${ic('check-circle', 'sm')}已選 <strong style="color:var(--sage-d);">${activeSel}</strong> 間`;
+      } else {
+        btn.innerHTML = `${ic('dice')}從口袋抽一間`;
+        btn.classList.remove('custom-pool');
+        document.getElementById('favSelectedLabel').innerHTML = `${ic('target', 'sm')}勾選可縮小範圍`;
+      }
+    } else {
+      selectBar.style.display = 'none';
+      btn.innerHTML = `${ic('dice')}從口袋抽一間`;
+      btn.classList.remove('custom-pool');
+    }
+  }
+
+  function renderFav() {
+    updateVisitCounts();
+    renderFavTagPills();
+    const items = getFilteredFav();
+    updateFavBar(items);
+    const container = document.getElementById('favListContainer');
+    if (items.length === 0) {
+      container.innerHTML = `<div class="status-msg"><span class="radar"></span><div>這裡還空著</div><button class="btn-sage" onclick="switchPage('add')">${ic('plus-circle')}新增私房</button></div>`;
+      return;
+    }
+    const shown = items.slice(0, favShown);
+    let html = shown.map(p => renderPlaceCard(p, 'fav')).join('');
+    if (items.length > shown.length) html += `<button class="btn-outline more-btn" data-act="more" data-mode="fav">${ic('layers', 'sm')}顯示更多（${items.length - shown.length}）</button>`;
+    container.innerHTML = html;
+    lastToggled = null;
+  }
+
+  function toggleVisitedStatus(id) {
+    if (!favList[id]) return;
+    favList[id].visited = !favList[id].visited;
+    saveStorage();
+    renderFav();
+  }
+
+  function renderPlaceCard(p, mode) {
+    placeIndex.set(p.id, p);
+    const id = escapeHtml(p.id);
+    const isFav = !!favList[p.id];
+    const isVisited = isFav && !!favList[p.id].visited;
+    const isSelected = mode === 'explore' ? selectedExploreIds.has(p.id) : selectedFavIds.has(p.id);
+    const walkMin = p.dist !== undefined ? Math.max(1, Math.round(p.dist / 75)) : null;
+    const tagsHtml = (p.tags || []).map(t => `<span class="badge badge-tag">${ic(tagIcon(t), 'sm')}${escapeHtml(tagText(t))}</span>`).join('');
+
+    return `
+      <div class="card ${isSelected ? 'selected' : ''} ${lastToggled === p.id ? 'flash' : ''}" data-card="${id}" data-mode="${mode}">
+        <div class="card-top">
+          <input type="checkbox" class="pick-checkbox" aria-label="加入抽籤池" ${isSelected ? 'checked' : ''} data-act="select" data-mode="${mode}" data-id="${id}" />
+          <div class="grow">
+            <div class="card-title" data-act="select" data-mode="${mode}" data-id="${id}">${escapeHtml(p.name)}</div>
+            <div>
+              ${isFav ? (isVisited ? `<span class="badge badge-visited">${ic('check-circle', 'sm')}已吃過</span>` : `<span class="badge badge-unvisited">${ic('circle-dot', 'sm')}未造訪</span>`) : ''}
+              ${openBadge(p)}
+              ${p.area ? `<span class="badge">${ic('map-pin', 'sm')}${escapeHtml(p.area)}</span>` : ''}
+              <span class="badge">${typeMap[p.category] || '餐飲'}</span>
+              ${p.dist !== undefined ? `<span class="badge badge-dist">${ic('navigation', 'sm')}${p.dist}m · ${walkMin} 分</span>` : ''}
+              ${tagsHtml}
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          ${p.cuisine ? `<span>${ic('utensils', 'sm')}${escapeHtml(p.cuisine)}</span>` : ''}
+          ${p.opening_hours ? `<span>${ic('clock', 'sm')}${escapeHtml(p.opening_hours)}</span>` : ''}
+        </div>
+        ${isFav ? `<div class="note-wrap">${ic('pencil', 'sm')}<input type="text" class="note-box" placeholder="私人筆記" value="${escapeHtml(favList[p.id].note || '')}" data-act="note" data-id="${id}" /></div>` : ''}
+        <div class="card-actions">
+          <button class="btn-nav" data-act="nav" data-id="${id}">${ic('navigation')}導航</button>
+          <button class="btn-ic" title="食記 / 菜單" aria-label="食記" data-act="review" data-id="${id}">${ic('book-open')}</button>
+          <button class="btn-ic btn-fav ${isFav ? 'active' : ''}" title="${isFav ? '取消收藏' : '收藏'}" aria-label="收藏" data-act="fav" data-id="${id}">${ic('heart')}</button>
+          ${mode === 'explore'
+            ? `<button class="btn-ic btn-block" title="踩雷封鎖" aria-label="踩雷" data-act="block" data-id="${id}">${ic('ban')}</button>`
+            : `<button class="btn-ic ${isVisited ? 'on' : ''}" title="${isVisited ? '改為未吃' : '標記已吃過'}" aria-label="已吃過" data-act="visit" data-id="${id}">${ic('check-circle')}</button>
+               <button class="btn-ic" title="編輯標籤" aria-label="標籤" data-act="tags" data-id="${id}">${ic('tag')}</button>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (!el || el.tagName === 'INPUT') return;
+    const id = el.dataset.id, act = el.dataset.act;
+    const p = id ? getPlace(id) : null;
+    if (act === 'select') toggleSelect(el.dataset.mode, id);
+    else if (act === 'more') { if (el.dataset.mode === 'explore') { exploreShown += PAGE; renderExplore(); } else { favShown += PAGE; renderFav(); } }
+    else if (!p && act !== 'unblock') return;
+    else if (act === 'nav') openGoogleMaps(p.name, p.area || '', p.lat, p.lon);
+    else if (act === 'review') searchFoodReviews(p.name, p.area || '');
+    else if (act === 'fav') toggleFav(p);
+    else if (act === 'block') blockPlace(id, p.name);
+    else if (act === 'visit') toggleVisitedStatus(id);
+    else if (act === 'tags') editFavTags(id);
+    else if (act === 'unblock') unblockPlace(id);
+  });
+  document.addEventListener('change', e => {
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    if (el.dataset.act === 'select') toggleSelect(el.dataset.mode, el.dataset.id);
+    else if (el.dataset.act === 'note') updateNote(el.dataset.id, el.value);
+  });
+
+  function toggleSelect(mode, id) {
+    const set = mode === 'explore' ? selectedExploreIds : selectedFavIds;
+    if (set.has(id)) set.delete(id); else set.add(id);
+    sessionSkippedIds.clear();
+    lastToggled = id;
+    const p = mode === 'explore' ? placeIndex.get(id) : favList[id];
+    const card = Array.from(document.querySelectorAll(`[data-card][data-mode="${mode}"]`)).find(c => c.dataset.card === id);
+    if (card && p) card.outerHTML = renderPlaceCard(p, mode);
+    lastToggled = null;
+    mode === 'explore' ? updateExploreBar(getFilteredExplore()) : updateFavBar(getFilteredFav());
+  }
+
+  function selectAllExplore() { getFilteredExplore().forEach(p => selectedExploreIds.add(p.id)); renderExplore(); }
+  function clearSelectedExplore() { selectedExploreIds.clear(); renderExplore(); }
+  function selectAllFav() { getFilteredFav().forEach(p => selectedFavIds.add(p.id)); renderFav(); }
+  function clearSelectedFav() { selectedFavIds.clear(); renderFav(); }
+
+  function parseGoogleMapsText() {
+    const raw = document.getElementById('gmapsPasteInput').value.trim();
+    if (!raw) { uiAlert('請先貼上從 Google Maps 複製的分享內容！'); return; }
+    const nameMatch = raw.split(/https?:\/\//)[0].trim();
+    if (nameMatch) {
+      document.getElementById('newPlaceName').value = nameMatch.replace(/[-–|].*$/, '').trim();
+    }
+    const coordMatch = raw.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+    if (coordMatch) {
+      parsedCoords = { lat: parseFloat(coordMatch[1]), lon: parseFloat(coordMatch[2]) };
+    }
+    uiAlert('已帶入店名，可再補充區域與筆記後儲存。');
+  }
+
+  function renderNewTagPicker() {
+    document.getElementById('newPlaceTags').innerHTML = PRESET_TAGS.map(t =>
+      `<span class="tag-option" data-tag="${escapeHtml(t)}" onclick="this.classList.toggle('checked')">${ic(tagIcon(t), 'sm')}${escapeHtml(tagText(t))}</span>`
+    ).join('');
+  }
+
+  function saveCustomPlace() {
+    const name = document.getElementById('newPlaceName').value.trim();
+    if (!name) { uiAlert('請輸入店名！'); return; }
+    const area = document.getElementById('newPlaceArea').value.trim();
+    const visited = document.getElementById('newPlaceVisited').value === 'true';
+    const category = document.getElementById('newPlaceCat').value;
+    const note = document.getElementById('newPlaceNote').value.trim();
+    const tags = Array.from(document.querySelectorAll('#newPlaceTags .tag-option.checked')).map(el => el.dataset.tag);
+    const id = 'custom_' + Date.now();
+
+    favList[id] = {
+      id, name, area, category, note, tags, visited, isCustom: true,
+      lat: parsedCoords ? parsedCoords.lat : (currentCoords ? currentCoords.lat : null),
+      lon: parsedCoords ? parsedCoords.lon : (currentCoords ? currentCoords.lon : null)
+    };
+
+    parsedCoords = null;
+    document.getElementById('gmapsPasteInput').value = '';
+    document.getElementById('newPlaceName').value = '';
+    document.getElementById('newPlaceNote').value = '';
+    saveStorage();
+    switchPage('fav');
+  }
+
+  function editFavTags(id) {
+    const place = favList[id];
+    if (!place) return;
+    editingTagId = id;
+    const cur = place.tags || [];
+    const all = [...new Set([...PRESET_TAGS, ...cur])];
+    document.getElementById('tagModalPicker').innerHTML = all.map(t =>
+      `<span class="tag-option ${cur.includes(t) ? 'checked' : ''}" data-tag="${escapeHtml(t)}" onclick="this.classList.toggle('checked')">${ic(tagIcon(t), 'sm')}${escapeHtml(tagText(t))}</span>`
+    ).join('');
+    document.getElementById('tagCustomInput').value = '';
+    document.getElementById('tagModal').classList.add('show');
+  }
+
+  function saveFavTags() {
+    const place = favList[editingTagId];
+    if (!place) { closeModal('tagModal'); return; }
+    const checked = Array.from(document.querySelectorAll('#tagModalPicker .tag-option.checked')).map(el => el.dataset.tag);
+    const extra = document.getElementById('tagCustomInput').value.split(/[,，、]/).map(s => s.trim()).filter(Boolean);
+    place.tags = [...new Set([...checked, ...extra])];
+    saveStorage();
+    closeModal('tagModal');
+    renderFav();
+  }
+
+  async function toggleFav(place) {
+    if (favList[place.id]) {
+      if (place.isCustom && !(await uiConfirm(`確定要刪除私房店「${place.name}」嗎？`, '刪除', true))) return;
+      delete favList[place.id];
+      selectedFavIds.delete(place.id);
+    } else {
+      favList[place.id] = { ...place, note: '', tags: [], visited: false };
+    }
+    saveStorage();
+    activePage === 'explore' ? renderExplore() : renderFav();
+  }
+
+  function updateNote(id, text) {
+    if (favList[id]) { favList[id].note = text; saveStorage(); }
+  }
+
+  async function blockPlace(id, name) {
+    if (await uiConfirm(`將「${name}」加入黑名單？\n以後搜尋會自動隱藏。`, '加入黑名單', true)) {
+      blockList[id] = { id, name };
+      delete favList[id];
+      selectedExploreIds.delete(id);
+      saveStorage();
+      renderExplore();
+    }
+  }
+
+  function renderBlockList() {
+    const items = Object.values(blockList);
+    const container = document.getElementById('blockListContainer');
+    if (items.length === 0) {
+      container.innerHTML = `<div class="status-msg">${ic('ban', 'xl')}<div>黑名單是空的</div></div>`;
+      return;
+    }
+    container.innerHTML = items.map(p => `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px;">
+        <strong style="color:var(--ink-d);">${escapeHtml(p.name)}</strong>
+        <button class="btn-soft" data-act="unblock" data-id="${escapeHtml(p.id)}">${ic('undo', 'sm')}解除</button>
+      </div>
+    `).join('');
+  }
+
+  function unblockPlace(id) {
+    delete blockList[id];
+    saveStorage();
+    renderBlockList();
+  }
+
+  // ---------- 抽籤（近期抽過的店降低機率） ----------
+  const RECENT_MS = 7 * 86400000;
+  function weightedPick(pool) {
+    const now = Date.now();
+    const w = pool.map(p => (drawnLog[p.id] && now - drawnLog[p.id] < RECENT_MS) ? 0.2 : 1);
+    let r = Math.random() * w.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i]; }
+    return pool[pool.length - 1];
+  }
+  function recordDrawn(id) {
+    const now = Date.now();
+    drawnLog[id] = now;
+    Object.keys(drawnLog).forEach(k => { if (now - drawnLog[k] > 30 * 86400000) delete drawnLog[k]; });
+    try { localStorage.setItem('food_drawn', JSON.stringify(drawnLog)); } catch (e) {}
+  }
+  async function clearDrawnLog() {
+    if (!(await uiConfirm('重置後，所有店家的抽籤機率恢復一致。', '重置'))) return;
+    drawnLog = {};
+    try { localStorage.removeItem('food_drawn'); } catch (e) {}
+    uiAlert('已重置');
+  }
+
+  async function pickRandom(mode) {
+    activeRandomMode = mode;
+    const visible = mode === 'explore' ? getFilteredExplore() : getFilteredFav();
+    if (visible.length === 0) { uiAlert('目前清單沒有可抽籤的店家喔！'); return; }
+
+    const selSet = mode === 'explore' ? selectedExploreIds : selectedFavIds;
+    const customPool = visible.filter(p => selSet.has(p.id));
+    const isCustom = customPool.length > 0;
+    const basePool = isCustom ? customPool : visible;
+
+    let pool = basePool.filter(p => !sessionSkippedIds.has(p.id));
+    if (pool.length === 0) {
+      if (await uiConfirm('候選名單都已經被暫時排除一輪囉！\n要重置重新抽嗎？', '重置')) {
+        sessionSkippedIds.clear();
+        pool = basePool;
+      } else return;
+    }
+
+    const chosen = weightedPick(pool);
+    recordDrawn(chosen.id);
+    document.getElementById('modalPoolBadge').innerHTML = isCustom
+      ? `${ic('target', 'sm')}自選 ${basePool.length} 間中抽出`
+      : `${ic('radar', 'sm')}雷達鎖定`;
+    document.getElementById('modalTitle').innerText = chosen.name;
+    const walkMin = chosen.dist !== undefined ? Math.max(1, Math.round(chosen.dist / 75)) : null;
+    const open = isOpenNow(chosen.opening_hours);
+    document.getElementById('modalInfo').innerHTML = [
+      chosen.area ? miChip('map-pin', chosen.area) : '',
+      miChip('utensils', typeMap[chosen.category] || '餐飲'),
+      chosen.dist !== undefined ? miChip('navigation', `${chosen.dist}m · ${walkMin} 分`) : '',
+      open === true ? miChip('clock', openLabel(true)) : open === false ? miChip('clock', openLabel(false)) : '',
+      chosen.note ? miChip('pencil', chosen.note) : ''
+    ].join('');
+
+    const skipNotice = document.getElementById('skipNotice');
+    if (sessionSkippedIds.size > 0) {
+      skipNotice.style.display = 'flex';
+      document.getElementById('skipCountText').innerText = `已排除 ${sessionSkippedIds.size} 間`;
+    } else {
+      skipNotice.style.display = 'none';
+    }
+
+    document.getElementById('modalNavBtn').onclick = () => openGoogleMaps(chosen.name, chosen.area || '', chosen.lat, chosen.lon);
+    document.getElementById('modalReviewBtn').onclick = () => searchFoodReviews(chosen.name, chosen.area || '');
+    document.getElementById('modalExcludeBtn').onclick = () => { sessionSkippedIds.add(chosen.id); pickRandom(mode); };
+    document.getElementById('modalRedrawBtn').onclick = () => pickRandom(mode);
+    document.getElementById('randomModal').classList.add('show');
+    replay(document.getElementById('randomResult'));
+    replay(document.querySelector('#randomModal .stage-core'), 'roll');
+  }
+
+  function resetSessionSkips() {
+    sessionSkippedIds.clear();
+    pickRandom(activeRandomMode);
+  }
+
+  function openGoogleMaps(name, area, lat, lon) {
+    const keyword = area ? `${area} ${name}` : name;
+    let url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(keyword)}`;
+    if (lat && lon) url += `&center=${lat},${lon}`;
+    window.open(url, '_blank');
+  }
+
+  function searchFoodReviews(name, area) {
+    const query = area ? `${area} ${name} 推薦 菜單 食記` : `${name} 推薦 菜單 食記`;
+    window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+  function setExploreStatus(msg) { document.getElementById('exploreList').innerHTML = `<div class="status-msg"><span class="radar"></span><div>${msg}</div></div>`; }
+
+  // ---------- 無障礙：鍵盤與焦點 ----------
+  const A11Y_SEL = '.nav-item,.visit-tab,.pill,.chip,.link-btn,.tag-option,.mrt-chip,.card-title,.sg-item';
+  function a11y(root) {
+    if (!root.querySelectorAll) return;
+    const list = root.matches && root.matches(A11Y_SEL) ? [root, ...root.querySelectorAll(A11Y_SEL)] : root.querySelectorAll(A11Y_SEL);
+    list.forEach(el => { if (!el.hasAttribute('tabindex')) { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); } });
+  }
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) a11y(n); }))).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches(A11Y_SEL)) { e.preventDefault(); e.target.click(); }
+    if (e.key === 'Escape') {
+      if (document.getElementById('dialogModal').classList.contains('show')) closeDialog(null);
+      else ['tagModal', 'mrtModal', 'randomModal', 'mealModal'].forEach(closeModal);
+    }
+  });
+
+  // ---------- 初始化 ----------
+  a11y(document.body);
+  refreshMealUI();
+  saveStorage();
+  renderHistoryPills();
+  renderNewTagPicker();
+  switchPage('explore');
+  renderExplore();
+  updateBackupUI();
+</script>
+</body>
+</html>
