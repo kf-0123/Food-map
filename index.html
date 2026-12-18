@@ -131,6 +131,8 @@ button:active{transform:scale(.94)}
 .badge-unvisited{background:#fff;color:var(--ink);border:1px dashed #9FB4C4;font-weight:600}
 .badge-visited{background:var(--sage);color:#fff;font-weight:600}
 .badge-open{background:var(--sage-l);color:var(--sage-d);font-weight:600}
+.badge-stale{background:#FBEFD9;color:#8A5A12;font-weight:600}
+.osm-link{display:inline-flex;align-items:center;gap:5px;color:var(--sub);text-decoration:underline}
 .badge-closed{background:#EDF2F6;color:#8A9AA8;font-weight:600}
 .card-info{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--sub);margin:4px 0 2px}
 .card-info:empty{display:none}
@@ -1021,9 +1023,14 @@ button:active{transform:scale(.94)}
     try { return await fetch(url, { ...opts, signal: ctrl.signal }); } finally { clearTimeout(t); }
   }
 
-  const searchCache = new Map(); const CACHE_TTL = 10 * 60 * 1000;
+  const CACHE_TTL = 24 * 60 * 60 * 1000;
+  const searchCache = new Map((() => { try { return JSON.parse(localStorage.getItem('food_cache')) || []; } catch (e) { return []; } })());
   function cacheGet(key) { const c = searchCache.get(key); if (c && Date.now() - c.t < CACHE_TTL) return c.v; searchCache.delete(key); return null; }
-  function cacheSet(key, v) { searchCache.set(key, { t: Date.now(), v }); if (searchCache.size > 20) searchCache.delete(searchCache.keys().next().value); }
+  function cacheSet(key, v) {
+    searchCache.set(key, { t: Date.now(), v });
+    if (searchCache.size > 20) searchCache.delete(searchCache.keys().next().value);
+    try { localStorage.setItem('food_cache', JSON.stringify([...searchCache])); } catch (e) {}
+  }
 
   function refreshSearch() {
     searchCache.clear();
@@ -1147,9 +1154,53 @@ button:active{transform:scale(.94)}
       cuisine: el.tags.cuisine || '',
       opening_hours: el.tags.opening_hours || '',
       chain: isChainTags(el.tags),
+      edited: el.timestamp ? Date.parse(el.timestamp) : 0,
       lat: pLat, lon: pLon,
       dist: Math.round(calcDistance(lat, lon, pLat, pLon))
     };
+  }
+
+  // 先問第一台；1.5 秒沒回應（或失敗）就加問下一台，採用最先成功的結果
+  function raceOverpass(query, fails) {
+    return new Promise((resolve, reject) => {
+      const ctrls = [];
+      // 上次最快回應的伺服器排第一
+      let best = '';
+      try { best = localStorage.getItem('food_fast_ep') || ''; } catch (e) {}
+      const eps = [...OVERPASS].sort((a, b) => (b === best) - (a === best));
+      let next = 0, pending = 0, done = false, timer;
+      const launch = () => {
+        clearTimeout(timer);
+        if (done || next >= eps.length) return;
+        const ep = eps[next++], ctrl = new AbortController();
+        ctrls.push(ctrl);
+        pending++;
+        const limit = setTimeout(() => ctrl.abort(), 22000);
+        if (next < eps.length) timer = setTimeout(launch, 1500);
+        fetch(ep, { method: 'POST', body: new URLSearchParams({ data: query }), referrerPolicy: 'strict-origin-when-cross-origin', signal: ctrl.signal })
+          .then(async res => {
+            if (!res.ok) throw res.status;
+            const json = await res.json();
+            const elements = json.elements || [];
+            if (!elements.length && /error/i.test(json.remark || '')) throw '逾時';
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            try { localStorage.setItem('food_fast_ep', ep); } catch (e) {}
+            resolve(elements);
+            ctrls.forEach(c => { if (c !== ctrl) c.abort(); });
+          })
+          .catch(e => {
+            if (done) return;
+            fails.push(typeof e === 'number' || typeof e === 'string' ? e : e.name === 'AbortError' ? '逾時' : '連線失敗');
+            pending--;
+            if (next < eps.length) launch();
+            else if (!pending) reject();
+          })
+          .finally(() => clearTimeout(limit));
+      };
+      launch();
+    });
   }
 
   async function fetchNearbyFood(lat, lon) {
@@ -1167,31 +1218,21 @@ button:active{transform:scale(.94)}
     }
     setExploreStatus('Overpass 雷達掃描中…');
 
-    const overpassQuery = `[out:json][timeout:20];(node["amenity"~"${AMEN}"]["name"](around:${radius},${lat},${lon});way["amenity"~"${AMEN}"]["name"](around:${radius},${lat},${lon}););out center;`;
+    const overpassQuery = `[out:json][timeout:20];(node["amenity"~"${AMEN}"]["name"](around:${radius},${lat},${lon});way["amenity"~"${AMEN}"]["name"](around:${radius},${lat},${lon}););out center meta;`;
 
     const fails = [];
-    for (const ep of OVERPASS) {
-      try {
-        const res = await fetchT(ep, { method: 'POST', body: new URLSearchParams({ data: overpassQuery }), referrerPolicy: 'strict-origin-when-cross-origin' }, 22000);
-        if (my !== reqId) return;
-        if (!res.ok) { fails.push(res.status); continue; }
-        const json = await res.json();
-        if (my !== reqId) return;
-        const elements = json.elements || [];
-        // 伺服器逾時或記憶體不足時仍回 200，需改用下一台
-        if (!elements.length && /error/i.test(json.remark || '')) { fails.push('逾時'); continue; }
-        fetchedPlaces = elements
-          .filter(el => el.tags && (el.tags['name:zh'] || el.tags.name))
-          .map(el => toPlace(el, lat, lon, currentSearchLabel))
-          .sort((a, b) => a.dist - b.dist);
-        cacheSet(key, fetchedPlaces.map(p => ({ ...p })));
-        exploreShown = PAGE;
-        renderExplore();
-        return;
-      } catch (e) {
-        if (my !== reqId) return;
-        fails.push(e.name === 'AbortError' ? '逾時' : '連線失敗');
-      }
+    let elements;
+    try { elements = await raceOverpass(overpassQuery, fails); } catch (e) {}
+    if (my !== reqId) return;
+    if (elements) {
+      fetchedPlaces = elements
+        .filter(el => el.tags && (el.tags['name:zh'] || el.tags.name))
+        .map(el => toPlace(el, lat, lon, currentSearchLabel))
+        .sort((a, b) => a.dist - b.dist);
+      cacheSet(key, fetchedPlaces.map(p => ({ ...p })));
+      exploreShown = PAGE;
+      renderExplore();
+      return;
     }
     const hint = location.protocol === 'file:' ? '直接開啟本機檔案無法搜尋，請改用 GitHub Pages 網址開啟。'
       : fails.includes(429) ? '查詢太頻繁，請等 30 秒再試。' : '無法連線地圖伺服器，請稍後再試。';
@@ -1331,7 +1372,7 @@ button:active{transform:scale(.94)}
       if (flags.closed && isOpenNow(p.opening_hours) === false) return false;
       if (flags.chain && p.chain) return false;
       return true;
-    });
+    }).sort((a, b) => (staleLevel(a) === 2) - (staleLevel(b) === 2));
   }
 
   function shuffleExplore() {
@@ -1470,6 +1511,16 @@ button:active{transform:scale(.94)}
     renderFav();
   }
 
+  const YEAR_MS = 365 * 24 * 3600 * 1000;
+  const staleLevel = p => !p.edited ? 0 : (Date.now() - p.edited >= 2 * YEAR_MS ? 2 : Date.now() - p.edited >= YEAR_MS ? 1 : 0);
+  const osmUrl = id => { const m = /^(node|way)_(\d+)$/.exec(id); return m ? `https://www.openstreetmap.org/${m[1]}/${m[2]}` : ''; };
+  function staleBadge(p) {
+    const lv = staleLevel(p);
+    if (!lv) return '';
+    const y = Math.floor((Date.now() - p.edited) / YEAR_MS);
+    return `<span class="badge ${lv === 2 ? 'badge-stale' : ''}" title="此店的地圖資料已有一段時間沒人更新，可能已歇業">${ic('clock', 'sm')}資料 ${y} 年前更新</span>`;
+  }
+
   function renderPlaceCard(p, mode) {
     placeIndex.set(p.id, p);
     const id = escapeHtml(p.id);
@@ -1488,6 +1539,7 @@ button:active{transform:scale(.94)}
             <div>
               ${isFav ? (isVisited ? `<span class="badge badge-visited">${ic('check-circle', 'sm')}已吃過</span>` : `<span class="badge badge-unvisited">${ic('circle-dot', 'sm')}未造訪</span>`) : ''}
               ${openBadge(p)}
+              ${staleBadge(p)}
               ${p.area ? `<span class="badge">${ic('map-pin', 'sm')}${escapeHtml(p.area)}</span>` : ''}
               <span class="badge">${typeMap[p.category] || '餐飲'}</span>
               ${p.dist !== undefined ? `<span class="badge badge-dist">${ic('navigation', 'sm')}${p.dist}m · ${walkMin} 分</span>` : ''}
@@ -1498,14 +1550,16 @@ button:active{transform:scale(.94)}
         <div class="card-info">
           ${p.cuisine ? `<span>${ic('utensils', 'sm')}${escapeHtml(p.cuisine)}</span>` : ''}
           ${p.opening_hours ? `<span>${ic('clock', 'sm')}${escapeHtml(p.opening_hours)}</span>` : ''}
+          ${osmUrl(p.id) ? `<a class="osm-link" href="${osmUrl(p.id)}" target="_blank" rel="noopener">${ic('external', 'sm')}資料有誤？到 OSM 回報</a>` : ''}
         </div>
         ${isFav ? `<div class="note-wrap">${ic('pencil', 'sm')}<input type="text" class="note-box" placeholder="私人筆記" value="${escapeHtml(favList[p.id].note || '')}" data-act="note" data-id="${id}" /></div>` : ''}
         <div class="card-actions">
-          <button class="btn-nav" data-act="nav" data-id="${id}">${ic('navigation')}評論與導航</button>
+          <button class="btn-nav" data-act="nav" data-id="${id}">${ic('navigation')}Google 查營業・導航</button>
           <button class="btn-ic" title="食記 / 菜單" aria-label="食記" data-act="review" data-id="${id}">${ic('book-open')}</button>
           <button class="btn-ic btn-fav ${isFav ? 'active' : ''}" title="${isFav ? '取消收藏' : '收藏'}" aria-label="收藏" data-act="fav" data-id="${id}">${ic('heart')}</button>
           ${mode === 'explore'
-            ? `<button class="btn-ic btn-block" title="踩雷封鎖" aria-label="踩雷" data-act="block" data-id="${id}">${ic('ban')}</button>`
+            ? `<button class="btn-ic" title="已歇業，不再顯示" aria-label="已歇業" data-act="closed" data-id="${id}">${ic('x')}</button>
+               <button class="btn-ic btn-block" title="踩雷封鎖" aria-label="踩雷" data-act="block" data-id="${id}">${ic('ban')}</button>`
             : `<button class="btn-ic ${isVisited ? 'on' : ''}" title="${isVisited ? '改為未吃' : '標記已吃過'}" aria-label="已吃過" data-act="visit" data-id="${id}">${ic('check-circle')}</button>
                <button class="btn-ic" title="編輯標籤" aria-label="標籤" data-act="tags" data-id="${id}">${ic('tag')}</button>`
           }
@@ -1526,6 +1580,7 @@ button:active{transform:scale(.94)}
     else if (act === 'review') searchFoodReviews(p.name, p.area || '');
     else if (act === 'fav') toggleFav(p);
     else if (act === 'block') blockPlace(id, p.name);
+    else if (act === 'closed') closePlace(id, p.name);
     else if (act === 'visit') toggleVisitedStatus(id);
     else if (act === 'tags') editFavTags(id);
     else if (act === 'unblock') unblockPlace(id);
@@ -1648,6 +1703,16 @@ button:active{transform:scale(.94)}
     }
   }
 
+  async function closePlace(id, name) {
+    if (await uiConfirm(`「${name}」已經歇業了嗎？\n標記後以後搜尋不會再顯示。`, '已歇業', true)) {
+      blockList[id] = { id, name, reason: 'closed' };
+      delete favList[id];
+      selectedExploreIds.delete(id);
+      saveStorage();
+      renderExplore();
+    }
+  }
+
   function renderBlockList() {
     const items = Object.values(blockList);
     const container = document.getElementById('blockListContainer');
@@ -1657,7 +1722,7 @@ button:active{transform:scale(.94)}
     }
     container.innerHTML = items.map(p => `
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px;">
-        <strong style="color:var(--ink-d);">${escapeHtml(p.name)}</strong>
+        <strong style="color:var(--ink-d);">${escapeHtml(p.name)}${p.reason === 'closed' ? ' <span class="badge">已歇業</span>' : ''}</strong>
         <button class="btn-soft" data-act="unblock" data-id="${escapeHtml(p.id)}">${ic('undo', 'sm')}解除</button>
       </div>
     `).join('');
