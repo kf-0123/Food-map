@@ -881,7 +881,7 @@ button:active{transform:scale(.94)}
       document.getElementById('page-' + p).classList.toggle('active', p === page);
       document.getElementById('nav-' + p).classList.toggle('active', p === page);
     });
-    const titles = { explore: ['compass', '全台美食探索'], fav: ['bookmark', '口袋名單'], add: ['plus-circle', '新增私房'], manage: ['sliders', '資料與備份'] };
+    const titles = { explore: ['compass', '覓食小雷達'], fav: ['bookmark', '口袋名單'], add: ['plus-circle', '新增私房'], manage: ['sliders', '資料與備份'] };
     document.getElementById('pageTitle').innerHTML = ic(titles[page][0], 'lg') + titles[page][1];
     window.scrollTo({ top: 0 });
     if (page === 'fav') { favShown = PAGE; renderFav(); }
