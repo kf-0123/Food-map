@@ -39,10 +39,27 @@ background-image:linear-gradient(rgba(59,91,115,.045) 1px,transparent 1px),linea
 
 input[type=text],select,input[type=time]{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--text);font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
 input[type=text]:focus,select:focus,input[type=time]:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(77,128,118,.15)}
+select.dd-native{display:none}
 select{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B8294' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
 .field{position:relative}
 .field>.ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--sub);pointer-events:none;width:16px;height:16px}
 .field input,.field select{padding-left:34px}
+
+/* 自訂下拉選單 */
+.dd{position:relative;width:100%}
+.dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-weight:500;background:#fff;color:var(--text);text-align:left;white-space:normal;box-shadow:none}
+.dd-btn:active{transform:none}
+.field .dd-btn{padding-left:34px}
+.dd-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-btn .ic{color:var(--sub);transition:transform .2s var(--ease)}
+.dd-btn:focus-visible,.dd.open .dd-btn{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(77,128,118,.15)}
+.dd.open .dd-btn .ic{transform:rotate(180deg)}
+.dd-menu{position:fixed;z-index:400;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(42,68,88,.18);padding:5px;max-height:min(300px,52vh);overflow:auto;overscroll-behavior:contain;animation:ddIn .14s ease}
+.dd-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border-radius:9px;font-size:14.5px;color:var(--text);cursor:pointer}
+.dd-item.active{background:var(--ink-l)}
+.dd-item.sel{background:var(--sage-l);color:var(--sage-d);font-weight:700}
+.dd-item.sel .ic{color:var(--sage-d)}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
 button{font-family:inherit;border:0;border-radius:12px;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .16s var(--ease),background .2s,color .2s,box-shadow .2s,border-color .2s}
 button:active{transform:scale(.94)}
@@ -343,7 +360,9 @@ button:active{transform:scale(.94)}
             <option value="all">全部類別</option>
             <option value="cafe">咖啡甜點</option>
             <option value="restaurant">一般餐廳</option>
-            <option value="fast_food">速食小吃</option>
+            <option value="fast_food">速食</option>
+            <option value="bento">便當</option>
+            <option value="snack">小吃</option>
             <option value="beverage">飲料冰品</option>
           </select>
         </div>
@@ -426,8 +445,8 @@ button:active{transform:scale(.94)}
         <select id="newPlaceVisited"><option value="false">還沒吃過</option><option value="true">已經吃過</option></select></div>
       <div class="form-group"><label><i data-ic="layers"></i>分類</label>
         <select id="newPlaceCat">
-          <option value="fast_food">速食 / 便當小吃</option><option value="restaurant">一般餐廳</option>
-          <option value="cafe">咖啡廳 / 甜點</option><option value="beverage">手搖飲 / 冰品</option>
+          <option value="fast_food">速食</option><option value="bento">便當</option><option value="snack">小吃</option>
+          <option value="restaurant">一般餐廳</option><option value="cafe">咖啡廳 / 甜點</option><option value="beverage">手搖飲 / 冰品</option>
         </select></div>
       <div class="form-group"><label><i data-ic="tag"></i>預算與情境</label>
         <div class="tag-picker" id="newPlaceTags"></div></div>
@@ -439,14 +458,6 @@ button:active{transform:scale(.94)}
 
   <!-- 分頁 4：管理 -->
   <div class="page" id="page-manage">
-    <div class="form-card accent">
-      <div class="form-title"><i data-ic="train"></i>內建車站與出口資料庫</div>
-      <div class="tdx-stat" id="tdxStatBox"></div>
-      <p style="font-size:12px;color:var(--sub);margin:0;line-height:1.5;">
-        目前內建雙北捷運全部路線（板南、文湖、松山新店、中和新蘆、淡水信義、環狀、三鶯），含車站與出口座標。
-      </p>
-    </div>
-
     <div class="form-card">
       <div class="form-title"><i data-ic="layers"></i>口袋與黑名單備份</div>
       <div class="backup-info" id="backupInfo"></div>
@@ -562,8 +573,8 @@ button:active{transform:scale(.94)}
   const ic = (n, c = '') => `<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   document.querySelectorAll('i[data-ic]').forEach(e => { e.outerHTML = ic(e.dataset.ic, e.dataset.c || ''); });
 
-  const PRESET_TAGS = ['💰 100元內', '🍚 飯類主食', '🍜 麵食小吃', '🔌 有插座不限時', '👤 一人友善', '🌙 宵夜可吃'];
-  const TAG_ICON = { '💰 100元內': 'coins', '🍚 飯類主食': 'bowl', '🍜 麵食小吃': 'utensils', '🔌 有插座不限時': 'plug', '👤 一人友善': 'user', '🌙 宵夜可吃': 'moon' };
+  const PRESET_TAGS = ['💰 200元內', '🔌 有插座不限時', '👤 一人友善', '🌙 宵夜可吃'];
+  const TAG_ICON = { '💰 200元內': 'coins', '🔌 有插座不限時': 'plug', '👤 一人友善': 'user', '🌙 宵夜可吃': 'moon' };
   const tagText = t => String(t).replace(/^[\p{Extended_Pictographic}️‍]+\s*/u, '');
   const tagIcon = t => TAG_ICON[t] || 'tag';
 
@@ -616,11 +627,14 @@ button:active{transform:scale(.94)}
   let searchHistory = loadJSON('food_history', ['忠孝新生', '板橋車站', '樹林車站']);
   let drawnLog = loadJSON('food_drawn', {});
   if (!favList || typeof favList !== 'object' || Array.isArray(favList)) favList = {};
+  // 舊標籤「100元內」改名為「200元內」
+  const fixOldTags = o => { Object.values(o || {}).forEach(p => { if (p && Array.isArray(p.tags)) p.tags = p.tags.map(t => t === '💰 100元內' ? '💰 200元內' : t); }); return o; };
+  fixOldTags(favList);
   if (!blockList || typeof blockList !== 'object' || Array.isArray(blockList)) blockList = {};
   if (!Array.isArray(searchHistory)) searchHistory = [];
   searchHistory = searchHistory.slice(0, 5);
 
-  const typeMap = { restaurant: '餐廳', fast_food: '速食 / 小吃', cafe: '咖啡廳', beverage: '飲料店', ice_cream: '冰品甜點' };
+  const typeMap = { restaurant: '餐廳', fast_food: '速食', bento: '便當', snack: '小吃', cafe: '咖啡廳', beverage: '飲料店', ice_cream: '冰品甜點' };
 
   function escapeHtml(str) { return str ? String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])) : ''; }
   function setLoc(text) {
@@ -786,13 +800,6 @@ button:active{transform:scale(.94)}
     fetchNearbyFood(lat, lon);
   }
 
-  function updateTdxStatUI() {
-    const counts = { '北捷': 0, '新北捷': 0 };
-    stationData.forEach(s => { if (counts[s.system] !== undefined) counts[s.system]++; });
-    document.getElementById('tdxStatBox').innerText =
-      `已內建：共 ${stationData.length} 筆路線站點（北捷 ${counts['北捷']}｜新北捷 ${counts['新北捷']}）`;
-  }
-
   // ---------- 儲存 / 備份 ----------
   function saveStorage() {
     try {
@@ -859,11 +866,11 @@ button:active{transform:scale(.94)}
       if (!choice) return;
       const hist = Array.isArray(parsed.searchHistory) ? parsed.searchHistory.filter(x => typeof x === 'string') : [];
       if (choice === 'replace') {
-        if (parsed.favList) favList = fav;
+        if (parsed.favList) favList = fixOldTags(fav);
         if (parsed.blockList) blockList = blk;
         if (hist.length) searchHistory = hist.slice(0, 5);
       } else {
-        favList = { ...favList, ...fav };
+        favList = { ...favList, ...fixOldTags(fav) };
         blockList = { ...blockList, ...blk };
         searchHistory = [...new Set([...searchHistory, ...hist])].slice(0, 5);
       }
@@ -885,7 +892,7 @@ button:active{transform:scale(.94)}
     document.getElementById('pageTitle').innerHTML = ic(titles[page][0], 'lg') + titles[page][1];
     window.scrollTo({ top: 0 });
     if (page === 'fav') { favShown = PAGE; renderFav(); }
-    if (page === 'manage') { renderBlockList(); updateBackupUI(); updateTdxStatUI(); }
+    if (page === 'manage') { renderBlockList(); updateBackupUI(); }
     if (page === 'add') renderNewTagPicker();
   }
 
@@ -1027,12 +1034,12 @@ button:active{transform:scale(.94)}
   }
 
   const CACHE_TTL = 24 * 60 * 60 * 1000;
-  const searchCache = new Map((() => { try { return JSON.parse(localStorage.getItem('food_cache')) || []; } catch (e) { return []; } })());
+  const searchCache = new Map((() => { try { return JSON.parse(localStorage.getItem('food_cache2')) || []; } catch (e) { return []; } })());
   function cacheGet(key) { const c = searchCache.get(key); if (c && Date.now() - c.t < CACHE_TTL) return c.v; searchCache.delete(key); return null; }
   function cacheSet(key, v) {
     searchCache.set(key, { t: Date.now(), v });
     if (searchCache.size > 20) searchCache.delete(searchCache.keys().next().value);
-    try { localStorage.setItem('food_cache', JSON.stringify([...searchCache])); } catch (e) {}
+    try { localStorage.setItem('food_cache2', JSON.stringify([...searchCache])); } catch (e) {}
   }
 
   function refreshSearch() {
@@ -1084,7 +1091,7 @@ button:active{transform:scale(.94)}
     }
 
     if (query.endsWith('區') && query.length <= 5) {
-      document.getElementById('radiusSelect').value = '2500';
+      setSelect('radiusSelect', '2500');
     }
 
     const my = ++reqId;
@@ -1145,6 +1152,21 @@ button:active{transform:scale(.94)}
   const AMEN = 'restaurant|fast_food|cafe|beverage|ice_cream';
   const isChainTags = t => !!(t.brand || t['brand:wikidata'] || t['brand:zh'] || t['brand:en']);
 
+  // 把 OSM 的 fast_food / restaurant 再細分成 速食、便當、小吃
+  function classifyPlace(t, amen) {
+    if (amen === 'ice_cream' || amen === 'beverage') return 'beverage';
+    if (amen === 'cafe') return 'cafe';
+    const nm = t['name:zh'] || t.name || '', cu = (t.cuisine || '').toLowerCase();
+    if (/便當|自助餐|飯盒|排骨飯|雞腿飯/.test(nm) || /bento/.test(cu)) return 'bento';
+    if (amen === 'fast_food') {
+      if (/burger|pizza|chicken|sandwich|hot_dog|donut|fried|fast_food/.test(cu) ||
+          /漢堡|披薩|炸雞|麥當勞|肯德基|摩斯|漢堡王|頂呱呱|丹丹|拿坡里|必勝客|達美樂|麥味登|拉亞|subway|kfc|mcdonald|burger/i.test(nm)) return 'fast_food';
+      return 'snack';
+    }
+    if (amen === 'restaurant' && /小吃|麵攤|麵店|滷肉飯|水餃|鍋貼|餛飩|粥|蚵仔煎/.test(nm)) return 'snack';
+    return amen;
+  }
+
   function toPlace(el, lat, lon, areaLabel) {
     const pLat = el.lat || (el.center && el.center.lat);
     const pLon = el.lon || (el.center && el.center.lon);
@@ -1153,7 +1175,7 @@ button:active{transform:scale(.94)}
       id: `${el.type}_${el.id}`,
       name: el.tags['name:zh'] || el.tags.name,
       area: areaLabel,
-      category: (rawAmenity === 'ice_cream') ? 'beverage' : rawAmenity,
+      category: classifyPlace(el.tags, rawAmenity),
       cuisine: el.tags.cuisine || '',
       opening_hours: el.tags.opening_hours || '',
       chain: isChainTags(el.tags),
@@ -1287,7 +1309,7 @@ button:active{transform:scale(.94)}
   function openMealModal() {
     let day = 'today', m;
     if (mealTime) { day = mealTime.day; m = mealTime.m; } else { m = taipeiNow().m; m = Math.min(1439, Math.ceil(m / 30) * 30); }
-    document.getElementById('mealDay').value = day;
+    setSelect('mealDay', day);
     document.getElementById('mealTimeInput').value = hhmm(m);
     document.getElementById('mealModal').classList.add('show');
   }
@@ -1367,7 +1389,7 @@ button:active{transform:scale(.94)}
     return fetchedPlaces.filter(p => {
       if (blockList[p.id]) return false;
       if (cat === 'main_meal') {
-        if (p.category !== 'restaurant' && p.category !== 'fast_food') return false;
+        if (!['restaurant', 'fast_food', 'bento', 'snack'].includes(p.category)) return false;
       } else if (cat !== 'all' && p.category !== cat) {
         return false;
       }
@@ -1861,7 +1883,94 @@ button:active{transform:scale(.94)}
   switchPage('explore');
   renderExplore();
   updateBackupUI();
-  updateTdxStatUI();
+
+  // ---------- 自訂下拉選單（取代瀏覽器內建樣式） ----------
+  const ddClosers = [];
+  // 程式內部改變下拉值時使用，讓畫面文字同步
+  function setSelect(id, v) { const el = document.getElementById(id); el.value = v; if (el._sync) el._sync(); }
+  function enhanceSelect(sel) {
+    if (sel._dd) return;
+    sel._dd = true;
+    const wrap = document.createElement('div');
+    wrap.className = 'dd';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dd-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.innerHTML = `<span class="dd-label"></span>${ic('chevron-down', 'sm')}`;
+    wrap.appendChild(btn);
+    sel.after(wrap);
+    sel.classList.add('dd-native');
+    sel.setAttribute('aria-hidden', 'true');
+    sel.tabIndex = -1;
+    const label = btn.firstChild;
+    const sync = () => { const o = sel.options[sel.selectedIndex]; label.textContent = o ? o.textContent : ''; };
+    sync();
+    sel._sync = sync;
+
+    let menu = null, idx = -1;
+    const onDoc = e => { if (menu && !menu.contains(e.target) && !wrap.contains(e.target)) close(); };
+    const onScroll = e => { if (menu && !menu.contains(e.target)) close(); };
+    function close() {
+      if (!menu) return;
+      menu.remove(); menu = null;
+      wrap.classList.remove('open');
+      document.removeEventListener('mousedown', onDoc, true);
+      window.removeEventListener('resize', close);
+      window.removeEventListener('scroll', onScroll, true);
+    }
+    ddClosers.push(close);
+    function mark(i) {
+      idx = Math.max(0, Math.min(sel.options.length - 1, i));
+      [...menu.children].forEach((el, k) => el.classList.toggle('active', k === idx));
+      const el = menu.children[idx];
+      if (el.offsetTop < menu.scrollTop) menu.scrollTop = el.offsetTop - 5;
+      else if (el.offsetTop + el.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = el.offsetTop + el.offsetHeight - menu.clientHeight + 5;
+    }
+    function choose(i) {
+      const changed = i !== sel.selectedIndex;
+      sel.selectedIndex = i; sync(); close();
+      if (changed) sel.dispatchEvent(new Event('change', { bubbles: true }));
+      btn.focus({ preventScroll: true });
+    }
+    function open() {
+      if (menu) return close();
+      ddClosers.forEach(f => f());
+      menu = document.createElement('div');
+      menu.className = 'dd-menu';
+      menu.setAttribute('role', 'listbox');
+      [...sel.options].forEach((o, i) => {
+        const it = document.createElement('div');
+        it.className = 'dd-item' + (i === sel.selectedIndex ? ' sel' : '');
+        it.setAttribute('role', 'option');
+        it.innerHTML = `<span>${escapeHtml(o.textContent)}</span>${i === sel.selectedIndex ? ic('check', 'sm') : ''}`;
+        it.addEventListener('click', () => choose(i));
+        menu.appendChild(it);
+      });
+      document.body.appendChild(menu);
+      const r = btn.getBoundingClientRect();
+      menu.style.width = r.width + 'px';
+      menu.style.left = Math.max(8, Math.min(r.left, innerWidth - r.width - 8)) + 'px';
+      const h = menu.offsetHeight;
+      menu.style.top = ((r.bottom + 6 + h > innerHeight - 8 && r.top > h + 14) ? r.top - h - 6 : r.bottom + 6) + 'px';
+      wrap.classList.add('open');
+      mark(sel.selectedIndex);
+      document.addEventListener('mousedown', onDoc, true);
+      window.addEventListener('resize', close);
+      window.addEventListener('scroll', onScroll, true);
+    }
+    btn.addEventListener('click', open);
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { close(); return; }
+      if (!['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) return;
+      e.preventDefault();
+      if (!menu) { open(); return; }
+      if (e.key === 'ArrowDown') mark(idx + 1);
+      else if (e.key === 'ArrowUp') mark(idx - 1);
+      else choose(idx);
+    });
+  }
+  document.querySelectorAll('select').forEach(enhanceSelect);
 </script>
 </body>
 </html>
