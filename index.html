@@ -111,10 +111,10 @@ button:active{transform:scale(.94)}
 .search-box{display:flex;gap:6px}
 .filter-divider{height:1px;background:var(--line);margin:8px 0}
 
-.compact-filter-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
-.compact-filter-row .btn-adv{grid-column:1/-1;width:100%}
-@media (min-width:480px){.compact-filter-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.compact-filter-row .btn-adv{grid-column:auto;width:auto}}
-.btn-adv{height:40px;padding:0 10px;border-radius:12px;background:#fff;color:var(--ink);border:1.5px solid var(--line);font-size:12px}
+.compact-filter-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center}
+.btn-adv{position:relative;width:42px;height:42px;padding:0;border-radius:12px;background:#fff;color:var(--ink);border:1.5px solid var(--line);font-size:12px}
+.adv-dot{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--sage);color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;line-height:1}
+.btn-adv.on .adv-dot{display:inline-flex}
 .btn-adv.on{background:var(--sage-l);color:var(--sage-d);border-color:var(--sage)}
 .adv-box{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .adv-box.open{display:block;animation:pageIn .2s ease}
@@ -130,7 +130,7 @@ button:active{transform:scale(.94)}
 .action-row{display:flex;gap:8px;margin-bottom:10px}
 .btn-random{flex:2.4;padding:13px 10px;font-size:15px;background:linear-gradient(135deg,var(--ink),var(--ink-d));color:#fff;box-shadow:0 6px 16px rgba(59,91,115,.24)}
 .btn-random.custom-pool{background:linear-gradient(135deg,var(--sage),var(--sage-d));box-shadow:0 6px 16px rgba(77,128,118,.28)}
-.btn-shuffle{flex:1;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-shuffle{flex:0 0 56px;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .select-bar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:12px;padding:7px 12px;margin-bottom:10px;font-size:12px;color:var(--sub)}
 .select-bar>span:first-child{display:inline-flex;align-items:center;gap:6px}
 .link-btn{color:var(--sage-d);font-weight:700;cursor:pointer;margin-left:12px}
@@ -309,10 +309,10 @@ button:active{transform:scale(.94)}
 
       <!-- 模式 1：任意地點 -->
       <div class="mode-pane active" id="pane-any">
-        <button class="btn-gps-hero" onclick="useCurrentLocation()"><i data-ic="crosshair"></i>搜我目前所在位置</button>
+        <button class="btn-gps-hero" onclick="useCurrentLocation()"><i data-ic="crosshair"></i>定位我附近</button>
         <div class="search-box">
           <div class="field grow"><i data-ic="search"></i>
-            <input type="text" id="placeInput" placeholder="輸入路名、學校、百貨、夜市或車站..." autocomplete="off" oninput="renderSuggest()" onfocus="renderSuggest()" onblur="hideSuggestSoon()" onkeydown="onPlaceKey(event)" />
+            <input type="text" id="placeInput" placeholder="搜尋地點" autocomplete="off" oninput="renderSuggest()" onfocus="renderSuggest()" onblur="hideSuggestSoon()" onkeydown="onPlaceKey(event)" />
             <div class="suggest" id="placeSuggest" role="listbox"></div>
           </div>
           <button class="btn-sage" onclick="searchByPlace()">搜尋</button>
@@ -350,10 +350,10 @@ button:active{transform:scale(.94)}
       <div class="compact-filter-row">
         <div class="field"><i data-ic="radar"></i>
           <select id="radiusSelect" onchange="reSearchIfReady()">
-            <option value="300">300m · 4分</option>
-            <option value="500" selected>500m · 7分</option>
-            <option value="800">800m · 10分</option>
-            <option value="2500">2500m · 區</option>
+            <option value="300">300m</option>
+            <option value="500" selected>500m</option>
+            <option value="800">800m</option>
+            <option value="2500">2.5km</option>
           </select>
         </div>
         <div class="field"><i data-ic="utensils"></i>
@@ -368,8 +368,8 @@ button:active{transform:scale(.94)}
             <option value="beverage">飲料冰品</option>
           </select>
         </div>
-        <button class="btn-adv" id="advFilterBtn" onclick="toggleAdvFilter()">
-          <i data-ic="sliders" data-c="sm"></i><span id="advFilterLabel">篩選</span>
+        <button class="btn-adv" id="advFilterBtn" onclick="toggleAdvFilter()" title="篩選" aria-label="篩選">
+          <i data-ic="sliders"></i><span class="adv-dot" id="advFilterLabel"></span>
         </button>
       </div>
 
@@ -394,7 +394,7 @@ button:active{transform:scale(.94)}
 
     <div class="action-row">
       <button class="btn-random" id="exploreRandomBtn" onclick="pickRandom('explore')"></button>
-      <button class="btn-shuffle" onclick="shuffleExplore()"><i data-ic="shuffle"></i>洗牌</button>
+      <button class="btn-shuffle" onclick="shuffleExplore()" title="洗牌" aria-label="洗牌"><i data-ic="shuffle"></i></button>
     </div>
 
     <div class="select-bar" id="exploreSelectBar" style="display:none;">
@@ -700,7 +700,7 @@ button:active{transform:scale(.94)}
     const count = (kw ? 1 : 0) + (mealTime ? 1 : 0) + (flags.closed ? 1 : 0) + (flags.chain ? 1 : 0);
     const btn = document.getElementById('advFilterBtn');
     btn.classList.toggle('on', count > 0);
-    document.getElementById('advFilterLabel').innerText = count > 0 ? `篩選(${count})` : '篩選';
+    document.getElementById('advFilterLabel').innerText = count > 0 ? count : '';
   }
 
   // ---------- 車站出口渲染 ----------
@@ -1438,7 +1438,7 @@ button:active{transform:scale(.94)}
     updateExploreBar(items);
     if (items.length === 0) {
       setExploreStatus(fetchedPlaces.length === 0
-        ? `點「搜我目前所在位置」或切換上方「車站出口」開始探索`
+        ? `點「定位我附近」或切換「車站出口」開始探索`
         : '沒有符合的店家，試試放寬篩選或點上方「在 Google Maps 查看此區域全部美食」');
       return;
     }
@@ -1545,7 +1545,7 @@ button:active{transform:scale(.94)}
     const lv = staleLevel(p);
     if (!lv) return '';
     const y = Math.floor((Date.now() - p.edited) / YEAR_MS);
-    return `<span class="badge ${lv === 2 ? 'badge-stale' : ''}" title="此店的地圖資料已有一段時間沒人更新，可能已歇業">${ic('clock', 'sm')}資料 ${y} 年前更新</span>`;
+    return `<span class="badge ${lv === 2 ? 'badge-stale' : ''}" title="此店的地圖資料已有一段時間沒人更新，可能已歇業">${ic('clock', 'sm')}${y} 年前</span>`;
   }
 
   function renderPlaceCard(p, mode) {
