@@ -991,7 +991,7 @@ button:active{transform:scale(.94)}
   }
 
   function hideSuggest() { suggestActive = -1; document.getElementById('placeSuggest').classList.remove('show'); }
-  function hideSuggestSoon() { setTimeout(hideSuggest, 150); }
+  function hideSuggestSoon() { setTimeout(hideSuggest, 300); }
 
   function pickSuggest(i) {
     const item = suggestList[i]; if (!item) return;
@@ -1015,9 +1015,13 @@ button:active{transform:scale(.94)}
     }
   }
 
-  document.getElementById('placeSuggest').addEventListener('pointerdown', e => {
+  // 按下時不讓輸入框失焦；放開（click）後才選取，避免點擊「穿透」到底下的按鈕
+  const sugBox = document.getElementById('placeSuggest');
+  sugBox.addEventListener('mousedown', e => e.preventDefault());
+  sugBox.addEventListener('click', e => {
     const it = e.target.closest('.sg-item'); if (!it) return;
-    e.preventDefault(); pickSuggest(+it.dataset.i);
+    e.preventDefault(); e.stopPropagation();
+    pickSuggest(+it.dataset.i);
   });
 
   function onPlaceKey(e) {
